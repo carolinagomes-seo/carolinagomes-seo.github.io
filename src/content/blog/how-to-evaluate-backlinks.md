@@ -1,7 +1,7 @@
 ---
 title: 'How to evaluate a backlink opportunity (beyond DR and DA)'
 seoTitle: 'How to evaluate a backlink opportunity'
-description: 'A practical checklist to evaluate backlink opportunities using topical relevance, real organic traffic, editorial standards, link placement, and cost—not just DR or DA.'
+description: 'A practical checklist to evaluate backlink opportunities using topical relevance, real organic traffic, editorial standards, link placement, and cost - not just DR or DA.'
 pubDate: 2026-12-21
 category: 'SEO basics'
 image: '../../assets/black-and-white-puzzle-pieces.jpg'
