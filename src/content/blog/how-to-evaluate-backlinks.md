@@ -13,7 +13,7 @@ draft: false
 
 **To evaluate a backlink opportunity properly, look past third-party authority scores like DR and DA and check five real signals: topical relevance, real organic traffic, editorial standards, link placement, and whether the opportunity is worth the effort or cost.** Domain metrics are a quick starting filter, never the final decision.
 
-> **About the author:** I'm Ana Carolina Gomes, an SEO & GEO specialist who has worked in off-page SEO and link building since 2023. Across international, high-competition markets, my team and I build 250+ links per quarter—and strict vetting is the single habit that improved our link quality while cutting cost per link by around 25%.
+> **About the author:** I'm Ana Carolina Gomes, an SEO & GEO specialist who has worked in off-page SEO and link building since 2023. In my previous role across international, high-competition markets, my team and I built 250+ links per quarter. Strict vetting was the single habit that improved our link quality while cutting cost per link by around 25%.
 
 **In this post, you'll learn:**
 
@@ -28,7 +28,7 @@ draft: false
 > - DR and DA are third-party estimates, not Google ranking factors, and they are easy to inflate.
 > - Evaluate both the domain and the specific page where your link will appear.
 > - A smaller, relevant site with real readers usually beats a high-DR site with zero audience overlap.
-> - Check your own destination page before doing outreach—links rarely save weak content.
+> - Check your own destination page before doing outreach, because links rarely save weak content.
 > - Always open the site and read a few recent posts before saying yes.
 
 ## Why aren't DR and DA enough to evaluate a backlink?
@@ -38,7 +38,7 @@ DR (Ahrefs' Domain Rating) and DA (Moz's Domain Authority) only estimate the str
 Relying on DR or DA as your main filter creates two expensive mistakes:
 
 - **Saying yes to inflated sites.** Some domains artificially push up their DR with low-quality links or expired-domain redirects, then sell guest posts to anyone who will pay. They look strong in a spreadsheet and worthless in Google's eyes.
-- **Skipping great smaller sites.** Niche blogs, local publications, and specialist newsletters often have modest domain scores (DR 20–40) but real audiences, high topical relevance, and strict editorial standards.
+- **Skipping great smaller sites.** Niche blogs, local publications, and specialist newsletters often have modest domain scores (DR 20 to 40) but real audiences, high topical relevance, and strict editorial standards.
 
 Use DR or DA only to sort a long prospect list. Once a site passes that rough filter, switch to real quality signals.
 
@@ -50,7 +50,7 @@ Here is the 7-step checklist I use to vet prospects before spending time or budg
 
 ### 1. Check topical relevance (domain and page level)
 
-Start with the simplest question: does this website—and specifically the page where your link will sit—make sense next to your topic?
+Start with the simplest question: does this website (and specifically the page where your link will sit) make sense next to your topic?
 
 - **Domain relevance:** Does the site consistently cover your industry or a closely related one?
 - **Page relevance:** Even on a broad publication (like a news outlet or business magazine), the specific article needs a clear connection to your target page.
@@ -65,7 +65,7 @@ A site that ranks in Google and brings in real visitors has already passed Googl
 When checking traffic:
 
 - **Look at the trend, not just one number.** Steady or growing organic traffic is a good sign. A sharp, sudden cliff often points to a Google core update hit or spam action.
-- **Check what keywords the site ranks for.** Make sure its traffic comes from relevant topics in your target country or language—not random viral posts or unrelated terms.
+- **Check what keywords the site ranks for.** Make sure its traffic comes from relevant topics in your target country or language, not random viral posts or unrelated terms.
 - **Treat third-party traffic numbers as estimates.** Tools like Ahrefs or Semrush are directional, not exact. Pair their estimates with a quick manual check of whether the site shows up in Google for its own topics.
 
 ### 3. Inspect editorial standards and site quality
@@ -75,7 +75,7 @@ Open the site and read three to five recent articles. You can spot a real public
 Look for:
 
 - **Original, well-edited content** written for humans, not thin summaries churned out to hold links.
-- **Clear authors and brand identity:** Real bylines, an "About" page, contact details, and consistent entities—the same trust signals Google looks for under E-E-A-T, which I break down in [What is SEO? A simple, complete guide for beginners](/blog/what-is-seo/).
+- **Clear authors and brand identity:** Real bylines, an "About" page, contact details, and consistent entities. These are the same trust signals Google looks for under E-E-A-T, which I break down in [What is SEO? A simple, complete guide for beginners](/blog/what-is-seo/).
 - **Healthy outbound link habits:** Normal sites link out to cite sources, studies, or genuinely helpful tools. Sites where almost every post links to a different commercial landing page with exact-match anchor text are usually selling placements.
 
 ### 4. Verify link placement, anchor text, and rel attributes
@@ -84,7 +84,7 @@ Where and how your link appears matters almost as much as which site hosts it.
 
 - **Placement:** An editorial link inside the main body of a relevant article carries far more context than a link buried in a footer, sidebar, author bio, or generic directory.
 - **Anchor text:** Natural phrasing (your brand name, the title of your resource, or a descriptive phrase) looks trustworthy to both readers and search engines. Avoid forcing exact-match commercial keywords across multiple sites.
-- **Link attribute (`rel`):** Check whether the link will be a standard editorial link or carry `rel="nofollow"`, `rel="sponsored"`, or `rel="ugc"`. Nofollow and sponsored links generally do not pass ranking value, though they can still bring referral traffic and brand visibility—especially for AI search and GEO—if the site has a strong audience.
+- **Link attribute (`rel`):** Check whether the link will be a standard editorial link or carry `rel="nofollow"`, `rel="sponsored"`, or `rel="ugc"`. Nofollow and sponsored links generally do not pass ranking value, though they can still bring referral traffic and brand visibility (especially for AI search and GEO) if the site has a strong audience.
 
 ### 5. Confirm the linking page can be indexed
 
@@ -92,7 +92,7 @@ A backlink on a page that Google cannot crawl or index will not help your rankin
 
 - The site's recent articles actually appear in Google's index.
 - The page is not blocked by a `noindex` tag or `robots.txt`.
-- The article is linked internally from the site's blog, category pages, or navigation—not sitting as an orphan page nobody can reach.
+- The article is linked internally from the site's blog, category pages, or navigation, not sitting as an orphan page nobody can reach.
 
 ### 6. Check your own destination page
 
@@ -105,7 +105,7 @@ As I learned when building my own site (see [How I built a free SEO portfolio wi
 
 ### 7. Weigh acquisition cost against strategic value
 
-Every backlink has a cost—whether that is outreach hours, writing a guest article, creating original data, or managing a partnership. Ask yourself if the effort matches the upside.
+Every backlink has a cost, whether that is outreach hours, writing a guest article, creating original data, or managing a partnership. Ask yourself if the effort matches the upside.
 
 A smaller, highly relevant niche publication that takes one thoughtful email to earn is often a better investment than chasing a massive publication with weak audience fit or a steep production cost.
 
@@ -140,7 +140,7 @@ Logging rejected domains saves hours over a quarter, especially when multiple pe
 
 ## Can you evaluate backlink opportunities with free tools?
 
-Yes—you can run most of this checklist without a paid SEO suite, especially if you are vetting a manageable list of prospects. Paid tools speed up bulk filtering, but manual review catches what metrics miss.
+Yes. You can run most of this checklist without a paid SEO suite, especially if you are vetting a manageable list of prospects. Paid tools speed up bulk filtering, but manual review catches what metrics miss.
 
 Here is a quick free routine (for the full setup, see [Free SEO tools in 2026: the stack I actually use](/blog/free-seo-tools/)):
 
@@ -159,7 +159,7 @@ There is no universal minimum. A DR 25 site in your exact niche with real organi
 
 ### Is a backlink from a low-traffic site ever worth it?
 
-Sometimes. A brand-new niche publication, a specialist newsletter, or an industry association page may have modest search traffic today while still offering high topical relevance, real audience trust, and strong editorial context. Just make sure the site is genuinely active and growing—not a dead domain.
+Sometimes. A brand-new niche publication, a specialist newsletter, or an industry association page may have modest search traffic today while still offering high topical relevance, real audience trust, and strong editorial context. Just make sure the site is genuinely active and growing, not a dead domain.
 
 ### Should you ignore nofollow or sponsored links?
 
@@ -171,9 +171,9 @@ Once you have a checklist, vetting a single website takes about two to five minu
 
 ## Final thoughts: where should you start?
 
-Start by building a one-page vetting sheet with the seven checks above and applying it to your next 10 prospects. You will quickly notice how many high-DR sites fail basic editorial and traffic checks—and how many overlooked, relevant sites stand out.
+Start by building a one-page vetting sheet with the seven checks above and applying it to your next 10 prospects. You will quickly notice how many high-DR sites fail basic editorial and traffic checks, and how many overlooked, relevant sites stand out.
 
-If you want to see how vetting fits into a complete off-page workflow, read [What is link building, and how does it work?](/blog/what-is-link-building/), or [connect with me on LinkedIn](https://www.linkedin.com/) to compare notes.
+If you want to see how vetting fits into a complete off-page workflow, read [What is link building, and how does it work?](/blog/what-is-link-building/), or [connect with me on LinkedIn](https://www.linkedin.com/in/anacpsg/) to compare notes.
 
 ## Sources
 
