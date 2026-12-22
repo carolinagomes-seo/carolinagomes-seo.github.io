@@ -54,23 +54,25 @@ export const SKILL_AREAS: SkillArea[] = [
 const SKILL_AREAS_PT: SkillArea[] = [
 	{
 		title: 'SEO e GEO',
-		description: 'Tornar o conteúdo fácil de encontrar, entender e citar, tanto para buscadores quanto para respostas de IA.',
+		description:
+			'Estruturar conteúdos fáceis de encontrar, entender e citar, tanto nos buscadores quanto em respostas de IA.',
 		items: [
-			'SEO On-page',
+			'SEO on-page',
 			'Pesquisa de palavras-chave e intenção de busca',
 			'Dados estruturados (JSON-LD)',
-			'Generative Engine Optimization (GEO)',
-			'Answer Engine Optimization (AEO)',
+			'GEO (Generative Engine Optimization)',
+			'AEO (Answer Engine Optimization)',
 			'Google AI Overviews',
 		],
 	},
 	{
-		title: 'Autoridade e Digital PR',
-		description: 'Construir autoridade de marca por meio de links, menções na mídia e parcerias de longo prazo.',
+		title: 'Autoridade de marca e Digital PR',
+		description:
+			'Construir autoridade de marca por meio de backlinks, menções na mídia e parcerias de longo prazo.',
 		items: [
 			'Link building',
 			'Digital PR',
-			'Outreach',
+			'Outreach e prospecção de mídia',
 			'Negociação com parceiros',
 			'Análise competitiva de backlinks',
 			'Briefings de conteúdo',
@@ -82,7 +84,7 @@ const SKILL_AREAS_PT: SkillArea[] = [
 		items: ['Claude Code', 'Python (openpyxl)', 'Engenharia de prompts', 'ChatGPT', 'Gemini', 'Perplexity'],
 	},
 	{
-		title: 'Ferramentas e analytics',
+		title: 'Ferramentas e análise de dados',
 		description: 'As plataformas que uso no dia a dia para pesquisa, monitoramento e relatórios.',
 		items: ['Ahrefs', 'Semrush', 'Google Search Console', 'Google Analytics', 'Excel'],
 	},
@@ -96,8 +98,8 @@ export const LEARNING: SkillArea = {
 
 const LEARNING_PT: SkillArea = {
 	title: 'Estudando atualmente',
-	description: 'Onde estou investindo meu tempo de estudo agora.',
-	items: ['SEO Técnico', 'SQL', 'BigQuery', 'Looker Studio'],
+	description: 'Temas em que estou investindo meu tempo de estudo no momento.',
+	items: ['SEO técnico', 'SQL', 'BigQuery', 'Looker Studio'],
 };
 
 export const CERTIFICATIONS_INTRO = {
@@ -107,7 +109,7 @@ export const CERTIFICATIONS_INTRO = {
 
 const CERTIFICATIONS_INTRO_PT = {
 	title: 'Certificações',
-	description: 'Cursos concluídos.',
+	description: 'Cursos e especializações concluídos em SEO, Digital PR e IA.',
 };
 
 export const CERTIFICATIONS: Certification[] = [
