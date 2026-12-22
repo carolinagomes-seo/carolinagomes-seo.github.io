@@ -55,7 +55,7 @@ const SKILL_AREAS_PT: SkillArea[] = [
 	{
 		title: 'SEO e GEO',
 		description:
-			'Estruturar conteúdos fáceis de encontrar, entender e citar, tanto nos buscadores quanto em respostas de IA.',
+			'Otimização de sites e conteúdos para aumentar a visibilidade nos mecanismos de busca e as chances de aparecer nas respostas geradas por IA.',
 		items: [
 			'SEO on-page',
 			'Pesquisa de palavras-chave e intenção de busca',
@@ -68,24 +68,26 @@ const SKILL_AREAS_PT: SkillArea[] = [
 	{
 		title: 'Autoridade de marca e Digital PR',
 		description:
-			'Construir autoridade de marca por meio de backlinks, menções na mídia e parcerias de longo prazo.',
+			'Estratégias para fortalecer a presença e a autoridade de marcas na web, conquistando backlinks, menções na mídia e parcerias relevantes.',
 		items: [
 			'Link building',
 			'Digital PR',
-			'Outreach e prospecção de mídia',
-			'Negociação com parceiros',
-			'Análise competitiva de backlinks',
+			'Outreach e prospecção de veículos de mídia',
+			'Negociação e relacionamento com parceiros',
+			'Análise de perfis de backlinks',
 			'Briefings de conteúdo',
 		],
 	},
 	{
 		title: 'IA e automação',
-		description: 'Criar fluxos que tornam as operações de SEO mais rápidas, consistentes e seguras.',
+		description:
+			'Uso de inteligência artificial e automação para simplificar processos, otimizar tarefas e tornar as operações de SEO mais eficientes.',
 		items: ['Claude Code', 'Python (openpyxl)', 'Engenharia de prompts', 'ChatGPT', 'Gemini', 'Perplexity'],
 	},
 	{
 		title: 'Ferramentas e análise de dados',
-		description: 'As plataformas que uso no dia a dia para pesquisa, monitoramento e relatórios.',
+		description:
+			'Plataformas que utilizo para pesquisa de palavras-chave, análise de concorrentes, monitoramento de desempenho e geração de relatórios.',
 		items: ['Ahrefs', 'Semrush', 'Google Search Console', 'Google Analytics', 'Excel'],
 	},
 ];
@@ -97,8 +99,8 @@ export const LEARNING: SkillArea = {
 };
 
 const LEARNING_PT: SkillArea = {
-	title: 'Estudando atualmente',
-	description: 'Temas em que estou investindo meu tempo de estudo no momento.',
+	title: 'Em desenvolvimento',
+	description: 'Conhecimentos que estou aprofundando atualmente para ampliar minha atuação em SEO e análise de dados.',
 	items: ['SEO técnico', 'SQL', 'BigQuery', 'Looker Studio'],
 };
 
@@ -108,8 +110,8 @@ export const CERTIFICATIONS_INTRO = {
 };
 
 const CERTIFICATIONS_INTRO_PT = {
-	title: 'Certificações',
-	description: 'Cursos e especializações concluídos em SEO, Digital PR e IA.',
+	title: 'Certificações e cursos',
+	description: 'Cursos e especializações que complementam minha experiência em SEO, Digital PR e inteligência artificial.',
 };
 
 export const CERTIFICATIONS: Certification[] = [
