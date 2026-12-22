@@ -10,9 +10,9 @@ export const CASE_TYPES = {
 } as const;
 
 export const CASE_TYPES_PT = {
-	professional: 'Profissional',
-	course: 'Curso',
-	personal: 'Pessoal',
+	professional: 'Profissionais',
+	course: 'De curso',
+	personal: 'Pessoais',
 } as const;
 
 // Label used on a case study's own page
