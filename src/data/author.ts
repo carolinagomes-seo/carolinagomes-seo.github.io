@@ -2,6 +2,8 @@
 import portrait from '../assets/ana-carolina-gomes-color.jpg';
 import { CERTIFICATIONS, SKILL_AREAS } from './skills';
 
+export type Locale = 'en' | 'pt';
+
 export const AUTHOR = {
 	name: 'Ana Carolina Gomes',
 	// Short brand name. Always in full, never shortened to "Carolina"
@@ -21,8 +23,23 @@ export const AUTHOR = {
 	cvUrl: '/Ana-Carolina-Gomes-CV.pdf',
 	// From the Skills page data
 	knowsAbout: [...new Set(SKILL_AREAS.flatMap((area) => [area.title, ...area.items]))],
+	knowsLanguage: ['en', 'pt-BR'],
 	credentials: CERTIFICATIONS,
 };
+
+const AUTHOR_PT = {
+	...AUTHOR,
+	jobTitle: 'Especialista em SEO & GEO',
+	location: 'Belo Horizonte, Brasil',
+	shortBio:
+		'Quase quatro anos em SEO atuando com conteúdo, on-page e off-page, principalmente em mercados internacionais altamente competitivos, com foco em link building e Digital PR.',
+	aboutUrl: '/pt/about/',
+	caseStudiesUrl: '/pt/case-studies/',
+};
+
+export function getAuthor(locale: Locale = 'en') {
+	return locale === 'pt' ? AUTHOR_PT : AUTHOR;
+}
 
 // About page facts (desktop sidebar and mobile sections both read these).
 // Dates are years only, no months and no "Present".
@@ -33,17 +50,48 @@ export const EXPERIENCE = [
 	{ role: 'Marketing Intern', company: 'BrunSker Tecnologia', dates: '2022' },
 ];
 
+const EXPERIENCE_PT = [
+	{ role: 'Especialista em SEO Off-Page', company: 'Grupo internacional de mídia online', dates: '2024 – 2026' },
+	{ role: 'Especialista Júnior em SEO Off-Page', company: 'Grupo internacional de mídia online', dates: '2023 – 2024' },
+	{ role: 'Estagiária de SEO', company: 'GShield', dates: '2023' },
+	{ role: 'Estagiária de Marketing', company: 'BrunSker Tecnologia', dates: '2022' },
+];
+
+export function getExperience(locale: Locale = 'en') {
+	return locale === 'pt' ? EXPERIENCE_PT : EXPERIENCE;
+}
+
 export const EDUCATION = {
 	degree: 'Higher Education Degree (CST) in Marketing',
 	school: 'Universidade Estácio de Sá',
 	dates: '2022 – 2024',
 };
 
+const EDUCATION_PT = {
+	degree: 'Tecnólogo (CST) em Marketing',
+	school: 'Universidade Estácio de Sá',
+	dates: '2022 – 2024',
+};
+
+export function getEducation(locale: Locale = 'en') {
+	return locale === 'pt' ? EDUCATION_PT : EDUCATION;
+}
+
 export const LANGUAGES = [
 	{ name: 'Portuguese', level: 'native' },
 	{ name: 'English', level: 'C1' },
 	{ name: 'Spanish', level: 'A1' },
 ];
+
+const LANGUAGES_PT = [
+	{ name: 'Português', level: 'nativo' },
+	{ name: 'Inglês', level: 'C1' },
+	{ name: 'Espanhol', level: 'A1' },
+];
+
+export function getLanguages(locale: Locale = 'en') {
+	return locale === 'pt' ? LANGUAGES_PT : LANGUAGES;
+}
 
 // Schema ids (relative; SchemaGraph makes them absolute with Astro.site)
 export const PERSON_ID = '/about/#person';
