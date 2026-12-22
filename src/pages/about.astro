@@ -11,6 +11,7 @@ import { pageTitle } from '../utils/title';
 const title = pageTitle('About: SEO and GEO specialist');
 const description =
 	'Ana Carolina Gomes is an SEO & GEO specialist in Belo Horizonte, Brazil, focused on link building, Digital PR and AI-assisted SEO workflows.';
+const alternates = { en: '/about/', pt: '/pt/about/' };
 
 // Numbers row (phones)
 const numbers = [
@@ -40,10 +41,10 @@ const schema = [
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} schema={schema} />
+		<BaseHead title={title} description={description} schema={schema} alternates={alternates} />
 	</head>
 	<body>
-		<Header />
+		<Header alternates={alternates} />
 		<main id="main" class="page">
 			<!-- The page's only H1. Reads "About" on tablet and desktop, hidden visually on phones,
 			     where the profile name below takes its place. -->
