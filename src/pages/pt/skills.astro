@@ -3,9 +3,18 @@ import BaseHead from '../../components/BaseHead.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Collapsible from '../../components/Collapsible.astro';
-import { CERTIFICATIONS, CERTIFICATIONS_INTRO, LEARNING, SKILL_AREAS } from '../../data/skills';
+import {
+	CERTIFICATIONS,
+	getCertificationsIntro,
+	getLearning,
+	getSkillAreas,
+} from '../../data/skills';
 import { breadcrumb, pageNode } from '../../utils/schema';
 import { pageTitle } from '../../utils/title';
+
+const skillAreas = getSkillAreas('pt');
+const learning = getLearning('pt');
+const certificationsIntro = getCertificationsIntro('pt');
 
 // Closed-section summary on phones: the first 3 skills, then "+N" for the rest
 const areaSummary = (items: string[]) =>
@@ -41,14 +50,14 @@ const schema = [
 					Com o que trabalho, agrupado por área.{' '}
 					<span class="d-only">Para ver como essas habilidades funcionam na prática, confira os</span>
 					<span class="m-only">Veja na prática nos</span>{' '}
-					<a href="/case-studies/">estudos de caso</a>.
+					<a href="/pt/case-studies/">estudos de caso</a>.
 				</p>
 			</header>
 
 			<!-- Phones: the same data as collapsible sections -->
 			<div class="m-sections m-only">
 				{
-					SKILL_AREAS.map((area, i) => (
+					skillAreas.map((area, i) => (
 						<Collapsible title={area.title} summary={areaSummary(area.items)} open={i === 0} truncate>
 							<p class="m-desc">{area.description}</p>
 							<ul class="m-tags">
@@ -60,11 +69,11 @@ const schema = [
 					))
 				}
 
-				<Collapsible title={LEARNING.title} summary={LEARNING.items.join(', ')} truncate>
-					<p class="m-desc">{LEARNING.description}</p>
+				<Collapsible title={learning.title} summary={learning.items.join(', ')} truncate>
+					<p class="m-desc">{learning.description}</p>
 					<ul class="m-tags m-learning">
 						{
-							LEARNING.items.map((item) => (
+							learning.items.map((item) => (
 								<li>
 									<span class="dot" aria-hidden="true" />
 									{item}
@@ -75,11 +84,11 @@ const schema = [
 				</Collapsible>
 
 				<Collapsible
-					title={CERTIFICATIONS_INTRO.title}
+					title={certificationsIntro.title}
 					summary={CERTIFICATIONS.map((c) => `${c.issuer} ${c.year}`).join(' · ')}
 					truncate
 				>
-					<p class="m-desc m-desc-certs">{CERTIFICATIONS_INTRO.description}</p>
+					<p class="m-desc m-desc-certs">{certificationsIntro.description}</p>
 					<div class="m-certs">
 						{
 							CERTIFICATIONS.map((cert) =>
@@ -115,7 +124,7 @@ const schema = [
 			<!-- Tablet and desktop -->
 			<div class="rows d-only">
 				{
-					SKILL_AREAS.map((area) => (
+					skillAreas.map((area) => (
 						<section class="row">
 							<div class="head">
 								<h2>{area.title}</h2>
@@ -132,12 +141,12 @@ const schema = [
 
 				<section class="row">
 					<div class="head">
-						<h2>{LEARNING.title}</h2>
-						<p>{LEARNING.description}</p>
+						<h2>{learning.title}</h2>
+						<p>{learning.description}</p>
 					</div>
 					<ul class="tags learning">
 						{
-							LEARNING.items.map((item) => (
+							learning.items.map((item) => (
 								<li>
 									<span class="dot" aria-hidden="true" />
 									{item}
@@ -149,8 +158,8 @@ const schema = [
 
 				<section class="row">
 					<div class="head">
-						<h2>{CERTIFICATIONS_INTRO.title}</h2>
-						<p>{CERTIFICATIONS_INTRO.description}</p>
+						<h2>{certificationsIntro.title}</h2>
+						<p>{certificationsIntro.description}</p>
 					</div>
 					<div class="certs">
 						{
