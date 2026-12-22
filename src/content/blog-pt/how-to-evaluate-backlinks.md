@@ -1,20 +1,20 @@
 ---
 title: 'Como avaliar uma oportunidade de backlink (além de DR e DA)'
-seoTitle: 'Como avaliar um backlink (além de DR)'
-description: 'Um checklist prático para avaliar oportunidades de backlink usando relevância temática, tráfego orgânico real, padrões editoriais, posicionamento e custo, não apenas DR ou DA.'
+seoTitle: 'Como avaliar um backlink (além de DR e DA)'
+description: 'Checklist prático para avaliar backlinks além de DR e DA: relevância, tráfego real, padrões editoriais, indexação, posicionamento, página de destino e custo.'
 pubDate: 2026-12-21
+updatedDate: 2026-12-22
 category: 'SEO básico'
 image: '../../assets/black-and-white-puzzle-pieces.jpg'
 imageAlt: 'Foto aérea em preto e branco de peças de quebra-cabeça de papelão texturizado em branco espalhadas sobre uma superfície cinza-clara'
 imageCredit: 'Markus Winkler no Unsplash'
 imageCreditUrl: 'https://unsplash.com/pt-br/fotografias/quebra-cabeca-branco-e-preto-aYPtEknQmXE'
 translationSlug: 'how-to-evaluate-backlinks'
-draft: false
 ---
 
-**Para avaliar uma oportunidade de backlink corretamente, olhe além das notas de autoridade de terceiros como DR e DA e verifique cinco sinais reais: relevância temática, tráfego orgânico real, padrões editoriais, posicionamento do link e se a oportunidade vale o esforço ou o custo.** Métricas de domínio são um filtro inicial rápido, nunca a decisão final.
+**Para avaliar uma oportunidade de backlink corretamente, olhe além das notas de autoridade de terceiros como DR e DA e verifique os sinais reais que importam: relevância temática, tráfego orgânico real, padrões editoriais, posicionamento do link e custo-benefício. O checklist completo abaixo tem sete passos e inclui ainda checagem de indexação e revisão da página de destino.** Métricas de domínio são um filtro inicial rápido, nunca a decisão final.
 
-> **Sobre a autora:** Sou Ana Carolina Gomes, especialista em SEO & GEO que atua com SEO off-page e link building desde 2023. Em minha experiência anterior em mercados internacionais de alta competitividade, minha equipe e eu conquistamos mais de 250 links por trimestre. Uma avaliação rigorosa foi o hábito que mais elevou a qualidade dos nossos links enquanto reduziu o custo por link em cerca de 25%.
+> **Sobre a autora:** Sou Ana Carolina Gomes, especialista em SEO e GEO que atua com SEO off-page e link building desde 2023. Em minha experiência anterior em mercados internacionais de alta competitividade, minha equipe e eu conquistamos mais de 250 links por trimestre. Uma avaliação rigorosa foi o hábito que mais elevou a qualidade dos nossos links enquanto reduziu o custo por link em cerca de 25%.
 
 **Neste artigo, você vai aprender:**
 
@@ -85,7 +85,7 @@ Onde e como o seu link aparece importa quase tanto quanto qual site o hospeda.
 
 - **Posicionamento:** um link editorial no corpo principal de um artigo relevante carrega muito mais contexto do que um link escondido no rodapé, barra lateral, bio de autor ou diretório genérico.
 - **Texto âncora:** expressões naturais (o nome da sua marca, o título do seu material ou uma frase descritiva) parecem confiáveis tanto para leitores quanto para buscadores. Evite forçar palavras-chave comerciais de correspondência exata em vários sites.
-- **Atributo do link (`rel`):** verifique se o link será editorial padrão ou se terá `rel="nofollow"`, `rel="sponsored"` ou `rel="ugc"`. Links nofollow e sponsored geralmente não transmitem autoridade de ranqueamento, mas ainda podem gerar tráfego de referência e visibilidade de marca (especialmente para busca com IA e GEO) se o site tiver uma audiência forte.
+- **Atributo do link (`rel`):** verifique se o link será editorial padrão ou se terá `rel="nofollow"`, `rel="sponsored"` ou `rel="ugc"`. Segundo as [diretrizes de qualificação de links externos do Google](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links), links nofollow e sponsored geralmente não transmitem autoridade de ranqueamento, mas ainda podem gerar tráfego de referência e visibilidade de marca (especialmente para busca com IA e GEO) se o site tiver uma audiência forte.
 
 ### 5. Confirme se a página de origem pode ser indexada
 
@@ -112,15 +112,15 @@ Uma publicação de nicho menor e altamente relevante, conquistada com um bom e-
 
 ## Como identificar rapidamente uma fazenda de links ou site de baixa qualidade?
 
-Você consegue filtrar a maioria das oportunidades ruins em dois minutos comparando sinais editoriais reais com pegadas comuns de fazendas de links.
+Você consegue filtrar boa parte das oportunidades ruins em dois minutos comparando sinais editoriais reais com pegadas comuns de fazendas de links. O Google classifica esses padrões como spam em suas [políticas de busca](https://developers.google.com/search/docs/essentials/spam-policies).
 
 | Verificação | Bom sinal | Sinal de alerta (descartar) |
 | --- | --- | --- |
 | **Foco temático** | Nicho claro ou categorias editoriais consistentes | Publica posts desconexos sobre cripto, cassinos, receitas e tecnologia no mesmo blog |
-| **Tráfego orgânico** | Tráfego estável ou crescente vindo de termos relevantes | Tráfego orgânico próximo de zero mesmo com DR/DA alto, ou queda brusca |
+| **Tráfego orgânico** | Tráfego estável ou crescente vindo de termos relevantes | Tráfego orgânico próximo de zero mesmo com DR ou DA altos, ou queda brusca |
 | **Artigos recentes** | Escritos por autores identificados com visão real ou dados | Posts rasos e genéricos publicados diariamente sem autor real |
 | **Links externos** | Linka com parcimônia para fontes e referências confiáveis | Quase todo artigo tem links comerciais com âncora otimizada para empresas sem relação |
-| **Sinais de monetização** | Diretrizes editoriais claras e presença de marca real | Banners chamativos de "Escreva para nós" / "Preços de guest post" ou dezenas de tags sponsored |
+| **Sinais de monetização** | Diretrizes editoriais claras e presença de marca real | Banners chamativos de "Escreva para nós" / "Preços de guest post" ou dezenas de posts marcados como `sponsored` |
 | **Indexação** | Posts recentes aparecem rápido na Busca do Google | Páginas ausentes do índice do Google ou escondidas como URLs órfãs |
 
 Uma regra prática simples: se você ficaria desconfortável em mostrar aquela publicação para um cliente ou potencial comprador, não vá atrás dela.
@@ -172,12 +172,11 @@ Quando você já tem um checklist, avaliar um site leva cerca de dois a cinco mi
 
 ## Considerações finais: por onde começar?
 
-Comece montando uma folha simples de avaliação com os sete critérios acima e aplique-a nos seus próximos 10 prospectos. Você vai notar rapidamente quantos sites de DR alto falham em checagens básicas de tráfego e qualidade editorial, e quantos sites menores e relevantes passam despercebidos.
+Comece montando uma folha simples de avaliação com os sete critérios acima e aplique-a nos seus próximos dez prospectos. Você vai notar rapidamente quantos sites de DR alto falham em checagens básicas de tráfego e qualidade editorial, e quantos sites menores e relevantes passam despercebidos.
 
 Se quiser ver como essa avaliação se encaixa em um fluxo completo de off-page, leia [O que é link building e como funciona?](/pt/blog/what-is-link-building/) ou [conecte-se comigo no LinkedIn](https://www.linkedin.com/in/anacpsg/) para trocar ideias.
 
 ## Fontes
 
-- BacklinkBucks: [How to Evaluate Whether a Backlink Opportunity Is Worth Pursuing](https://backlinkbucks.com/blogs/backlinking-resources/evaluate-backlink-opportunity-worth-pursuing)
 - Google Search Central: [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies)
 - Google Search Central: [Qualify your outbound links to Google](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)
