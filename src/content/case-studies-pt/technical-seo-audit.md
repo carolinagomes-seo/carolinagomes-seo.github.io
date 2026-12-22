@@ -1,6 +1,6 @@
 ---
 title: 'Auditoria de SEO técnico e on-page'
-description: 'Auditoria completa do site cobrindo rastreabilidade, indexação, arquitetura do site e elementos on-page, com correções priorizadas.'
+description: 'Auditoria completa cobrindo rastreabilidade, indexação, arquitetura de informação e elementos on-page, com correções priorizadas.'
 type: 'personal'
 order: 4
 status:
