@@ -17,6 +17,7 @@ const description =
 	'Practical guides to SEO, brand visibility and AI search by Ana Carolina Gomes, with real examples from her work in competitive markets.';
 const intro =
 	"What I've learned building SEO and brand authority in some of the toughest markets online, explained for anyone who wants to learn SEO.";
+const alternates = { en: '/blog/', pt: '/pt/blog/' };
 
 // Topics: every category with at least one published post, by post count, then A–Z
 const counts = new Map<string, number>();
@@ -51,10 +52,10 @@ const schema = [
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} schema={schema} />
+		<BaseHead title={title} description={description} schema={schema} alternates={alternates} />
 	</head>
 	<body>
-		<Header />
+		<Header alternates={alternates} />
 		<main id="main" class="page">
 			<header class="page-intro">
 				<h1>Blog</h1>
