@@ -1,6 +1,6 @@
 ---
 // Layout for every blog post: breadcrumb, title, byline, cover, table of contents, author box
-// and the BlogPosting schema. Author details come from src/data/author.ts, so the visible
+// and the BlogPosting schema. author details come from src/data/author.ts, so the visible
 // byline and the JSON-LD always match.
 // Bilingual: the language comes from the URL (/pt/... = Brazilian Portuguese, else English).
 import type { MarkdownHeading } from 'astro';
@@ -8,7 +8,7 @@ import { Image, getImage } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { AUTHOR } from '../data/author';
+import { getauthor } from '../data/author';
 import { formatDate, isoDate } from '../utils/date';
 import { postUrl, type Post } from '../utils/posts';
 import { pageTitle } from '../utils/title';
@@ -31,6 +31,7 @@ const { title, seoTitle, description, pubDate, updatedDate, category, tags, imag
 
 // ---------- Language ----------
 const locale = Astro.currentLocale === 'pt' ? 'pt' : 'en';
+const author = getauthor(locale);
 const htmlLang = locale === 'pt' ? 'pt-BR' : 'en';
 const homeHref = locale === 'pt' ? '/pt/' : '/';
 const blogHref = locale === 'pt' ? '/pt/blog/' : '/blog/';
@@ -45,7 +46,7 @@ const labels = {
 		minRead: 'min read',
 		onThisPage: 'On this page',
 		photo: 'Photo',
-		aboutAuthor: 'About the author',
+		aboutauthor: 'About the author',
 		writtenBy: 'Written by',
 		aboutMe: 'About me',
 		caseStudies: 'Case studies',
@@ -59,7 +60,7 @@ const labels = {
 		minRead: 'min de leitura',
 		onThisPage: 'Neste artigo',
 		photo: 'Foto',
-		aboutAuthor: 'Sobre a autora',
+		aboutauthor: 'Sobre a autora',
 		writtenBy: 'Escrito por',
 		aboutMe: 'Sobre mim',
 		caseStudies: 'Estudos de caso',
@@ -155,11 +156,11 @@ if (faq.length > 0) {
 			<p class="lede">{description}</p>
 
 			<div class="byline">
-				<a class="author-link" href={AUTHOR.aboutUrl} rel="author">
-					<Image src={AUTHOR.photo} alt="" width={48} height={48} densities={[1, 2, 3]} />
+				<a class="author-link" href={author.aboutUrl} rel="author">
+					<Image src={author.photo} alt="" width={48} height={48} densities={[1, 2, 3]} />
 					<span class="author-text">
-						<span class="author-name">{AUTHOR.name}</span>
-						<span class="author-role">{AUTHOR.jobTitle}</span>
+						<span class="author-name">{author.name}</span>
+						<span class="author-role">{author.jobTitle}</span>
 					</span>
 				</a>
 				<p class="dates">
@@ -222,16 +223,16 @@ if (faq.length > 0) {
 			</div>
 
 			<aside class="author-box" aria-label={labels.aboutAuthor}>
-				<Image src={AUTHOR.photo} alt="" width={80} height={80} densities={[1, 2, 3]} />
+				<Image src={author.photo} alt="" width={80} height={80} densities={[1, 2, 3]} />
 				<div class="box-text">
 					<p class="box-label">{labels.writtenBy}</p>
-					<p class="box-name">{AUTHOR.name}</p>
-					<p class="box-role">{AUTHOR.jobTitle} · {AUTHOR.location}</p>
-					<p class="box-bio">{AUTHOR.shortBio}</p>
+					<p class="box-name">{author.name}</p>
+					<p class="box-role">{author.jobTitle} · {author.location}</p>
+					<p class="box-bio">{author.shortBio}</p>
 					<p class="box-links">
-						<a href={AUTHOR.aboutUrl}>{labels.aboutMe}</a>
-						<a href={AUTHOR.caseStudiesUrl}>{labels.caseStudies}</a>
-						<a href={AUTHOR.linkedinUrl} rel="me">LinkedIn</a>
+						<a href={author.aboutUrl}>{labels.aboutMe}</a>
+						<a href={author.caseStudiesUrl}>{labels.caseStudies}</a>
+						<a href={author.linkedinUrl} rel="me">LinkedIn</a>
 					</p>
 				</div>
 			</aside>
@@ -406,7 +407,7 @@ if (faq.length > 0) {
 		text-decoration-thickness: 1px;
 	}
 
-	/* ---------- Author box ---------- */
+	/* ---------- author box ---------- */
 	.author-box {
 		display: grid;
 		grid-template-columns: 80px minmax(0, 1fr);
