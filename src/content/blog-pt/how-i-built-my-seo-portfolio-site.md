@@ -3,6 +3,7 @@ title: 'Como construí um portfólio de SEO gratuito com Astro e GitHub Pages'
 seoTitle: 'Portfólio de SEO gratuito com Astro'
 description: 'Como construí meu portfólio de SEO em cinco dias por R$ 0 com Astro e GitHub Pages: 12 passos, os erros que corrigi e a configuração de SEO, schema e GEO.'
 pubDate: 2026-10-10
+updatedDate: 2026-12-22
 category: 'SEO técnico'
 image: '../../assets/website-wireframe-sketches-black-and-white.jpg'
 imageAlt: 'Foto em preto e branco de rascunhos de wireframe desenhados à mão para um layout de site desktop e duas telas de celular, sombreados em aquarela no papel'
@@ -13,15 +14,24 @@ translationSlug: 'how-i-built-my-seo-portfolio-site'
 
 **Construí meu portfólio de SEO como um site estático em Astro, hospedado gratuitamente no GitHub Pages e publicado automaticamente com GitHub Actions.** Levou cinco dias, de 6 a 10 de outubro de 2026, incluindo a correção de erros de deploy e um rebranding. E o custo total? Zero.
 
-Sou Ana Carolina Gomes, especialista em SEO & GEO. Eu nunca tinha usado Node.js nem um gerador de sites estáticos antes deste projeto, e o construí com a ajuda do Claude, um assistente de IA. Este artigo cobre o processo completo: os passos, as decisões, os erros e o que eu faria diferente. O resultado está no ar em [carolinagomes-seo.github.io](/pt/), o site que você está lendo agora.
+> **Sobre a autora:** Sou Ana Carolina Gomes, especialista em SEO e GEO. Eu nunca tinha usado Node.js nem um gerador de sites estáticos antes deste projeto, e o construí com a ajuda do Claude Code, um assistente de IA para programação. Este artigo cobre o processo completo: os passos, as decisões, os erros e o que eu faria diferente. O resultado está no ar em [carolinagomes-seo.github.io](https://carolinagomes-seo.github.io/), o site que você está lendo agora.
 
-**Principais pontos**
+**Neste artigo, você vai ver:**
 
-- Um site estático dá controle total sobre SEO técnico de graça.
-- Escolha seu nome e endereço antes de escrever qualquer código. Cada mudança de URL significa começar do zero no Search Console.
-- A maioria dos meus erros veio de caminhos de arquivos, nomes e um arquivo no lugar errado, não de código.
-- Projete primeiro para celular (*mobile-first*), com um objetivo claro para a primeira tela.
-- Uma entidade de autora clara, repetida no texto, no schema e no LinkedIn, ajuda buscadores e ferramentas de IA a conectar o seu trabalho a você.
+- Por que escolhi um site estático em vez de Wix ou Webflow
+- Por que Astro e GitHub Pages, e não Vercel
+- O passo a passo de 12 etapas para construir e publicar
+- Como projetei as páginas para visitantes e buscadores
+- O que deu errado e como corrigi
+- Como configurei SEO técnico, schema e GEO
+
+> **Principais pontos**
+>
+> - Um site estático dá controle total sobre SEO técnico de graça.
+> - Escolha seu nome e endereço antes de escrever qualquer código. Cada mudança de URL significa começar do zero no Search Console.
+> - A maioria dos meus erros veio de caminhos de arquivos, nomes e um arquivo no lugar errado, não de código.
+> - Projete primeiro para celular (*mobile-first*), com um objetivo claro para a primeira tela.
+> - Uma entidade de autora clara, repetida no texto, no schema e no LinkedIn, ajuda buscadores e ferramentas de IA a conectar o seu trabalho a você.
 
 | Projeto | Resumo rápido |
 | :--- | :--- |
@@ -80,7 +90,7 @@ Você precisa de quatro itens gratuitos: Node.js, Git, uma conta no GitHub e um 
 
 Antes de instalar qualquer coisa, decida duas coisas: o nome da sua marca e o endereço final. Aprendi isso do jeito difícil, como você vai ver na seção de erros.
 
-## Como construir e publicar um site Astro no GitHub Pages, passo a passo?
+## Como construir e publicar um site Astro no GitHub Pages em 12 passos?
 
 Você cria um projeto Astro, envia para um repositório no GitHub com o seu nome de usuário e deixa um fluxo do GitHub Actions compilar e publicar o site a cada push. Estes são os 12 passos que segui, da escolha da plataforma até pedir a indexação ao Google. O [guia oficial de deploy no GitHub Pages do Astro](https://docs.astro.build/en/guides/deploy/github/) detalha os passos 4 a 7.
 
@@ -120,7 +130,7 @@ Cada página passou então pelos mesmos sete passos:
 4. Escolher uma e refinar com ajustes pequenos e específicos.
 5. Padronizar o espaçamento em uma escala de 8px.
 6. Escrever uma especificação de implementação para o Claude Code com tamanhos, cores, textos, acessibilidade e schema exatos.
-7. Construir, testar em larguras de 360 a 2560px e validar o schema no [Teste de Pesquisa Aprimorada](https://search.google.com/test/rich-results) do Google.
+7. Construir, testar em larguras de 360 a 2.560px e validar o schema no [Teste de Pesquisa Aprimorada](https://search.google.com/test/rich-results) do Google.
 
 **O celular ganhou sua própria ordem, não um desktop menor.** Minha primeira home mobile empilhava todas as seções do desktop e tinha cerca de 3.000px de altura. A versão final ficou com cerca de 1.400px, praticamente a metade. Decidi o que quem visita precisa na primeira tela (quem eu sou, dois botões e artigos recentes) e cortei ou reordenei o resto. A foto grande virou um avatar pequeno ao lado do meu nome, e o menu virou um botão flutuante fácil de alcançar com um polegar.
 
@@ -144,7 +154,7 @@ A maioria dos meus problemas veio de caminhos de arquivos, nomes e um arquivo no
 | E-mail pessoal em site público | Usei o endereço errado na primeira versão | Substituí em todos os arquivos com localizar e substituir no VS Code |
 | Nome de marca já em uso | Não pesquisei o nome antes de construir | Fiz rebranding para meu próprio nome, o que exigiu novo usuário, endereço e propriedade no Search Console |
 
-O redesign teve seus próprios erros, quase todos por exagerar. Adicionei cartões brancos pesados e uma faixa de contato escura, depois voltei para linhas minimalistas. Mudei um layout que já funcionava e precisei reverter. Meu primeiro filtro do blog era um dropdown que cobria os artigos, então troquei por um botão que abre a lista na própria página. A solução em todos os casos foi a mesma: mudar uma coisa de cada vez.
+O redesign teve seus próprios erros, quase todos por exagero. Adicionei cartões brancos pesados e uma faixa de contato escura, depois voltei para linhas minimalistas. Mudei um layout que já funcionava e precisei reverter. Meu primeiro filtro do blog era um dropdown que cobria os artigos, então troquei por um botão que abre a lista na própria página. A solução em todos os casos foi a mesma: mudar uma coisa de cada vez.
 
 ## Como configurei o SEO técnico e o schema?
 
@@ -177,12 +187,12 @@ O Search Console confirmou as trilhas de navegação ("1 item válido detectado"
 
 **Compartilhamento**
 
-- Cards Open Graph e X com imagem de compartilhamento de 1200 × 630.
+- Cards Open Graph e X com imagem de compartilhamento de 1.200 × 630.
 - Favicon personalizado em SVG e ICO.
 
 ## O que fiz para GEO e busca com IA?
 
-Para GEO, foquei em deixar o site fácil de ler, confiar e citar por ferramentas de IA: respostas diretas, estrutura clara e autoria única. São os mesmos hábitos recomendados pelo [guia de GEO da Reply](https://www.reply.com/en/digital-experience/geo-content-optimization) e pela [Geeky Tech](https://www.geekytech.co.uk/geo-in-different-content-types-blogs-guides-docs/) para conteúdo de blog.
+Para GEO (otimização para mecanismos generativos, ou *generative engine optimization*), foquei em deixar o site fácil de ler, confiar e citar por ferramentas de IA: respostas diretas, estrutura clara e autoria única. São os mesmos hábitos recomendados pelo [guia de GEO da Reply](https://www.reply.com/en/digital-experience/geo-content-optimization) e pela [Geeky Tech](https://www.geekytech.co.uk/geo-in-different-content-types-blogs-guides-docs/) para conteúdo de blog.
 
 - **Escrita com resposta primeiro (*answer-first*).** O primeiro parágrafo de cada artigo entrega a resposta completa, como no topo deste texto.
 - **Subtítulos em formato de pergunta** e um sumário "Nesta página", para que tanto leitores quanto ferramentas de IA possam ir direto ao ponto.
@@ -191,9 +201,9 @@ Para GEO, foquei em deixar o site fácil de ler, confiar e citar por ferramentas
 - **Crawlers de IA permitidos** no `robots.txt`.
 - **Bing Webmaster Tools**, porque o índice do Bing alimenta o Copilot e outras ferramentas de busca com IA, não apenas o próprio Bing.
 
-Em seguida, assim que as páginas estiverem indexadas, vou testar no ChatGPT, Perplexity e Gemini as perguntas que este blog responde para ver quais fontes eles citam. Isso mostra o nível que preciso superar.
+Em seguida, assim que as páginas estiverem indexadas, vou testar no ChatGPT, Perplexity e Gemini as perguntas que este blog responde (por exemplo, "como construir um portfólio de SEO?" e "o que é Astro?") para ver quais fontes eles citam. Isso mostra o nível que preciso alcançar.
 
-## O que eu faria diferente?
+## O que eu faria diferente se começasse hoje?
 
 A maior lição: defina seu nome e seu endereço antes de escrever qualquer código. Esta é a ordem que eu seguiria da próxima vez.
 
