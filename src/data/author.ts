@@ -29,7 +29,7 @@ export const AUTHOR = {
 
 const AUTHOR_PT = {
 	...AUTHOR,
-	jobTitle: 'Especialista em SEO & GEO',
+	jobTitle: 'Especialista em SEO e GEO',
 	location: 'Belo Horizonte, Brasil',
 	shortBio:
 		'Quase quatro anos em SEO atuando com conteúdo, on-page e off-page, principalmente em mercados internacionais altamente competitivos, com foco em link building e Digital PR.',
