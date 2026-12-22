@@ -58,15 +58,15 @@ const schema = [
 		<Header alternates={alternates} />
 		<main id="main" class="page">
 			<header class="page-intro">
-				<h1>Estudos de caso</h1>
+				<h1>Cases</h1>
 				<p>
-					Projetos profissionais, estudos de curso e iniciativas pessoais. Cada caso apresenta o
-					desafio, a estratégia, a execução e os resultados alcançados. Nomes de clientes e dados
-					sensíveis são omitidos quando necessário.
+					Projetos profissionais, trabalhos de curso e iniciativas pessoais. Cada case mostra o
+					desafio, a estratégia, a execução e os resultados. Nomes de clientes e dados sensíveis são
+					omitidos quando necessário.
 				</p>
 			</header>
 
-			<div class="filters" role="group" aria-label="Filtrar estudos de caso">
+			<div class="filters" role="group" aria-label="Filtrar cases">
 				{
 					filters.map((filter) => (
 						<button type="button" data-filter={filter.value} aria-pressed={filter.value === 'all' ? 'true' : 'false'}>
@@ -148,7 +148,7 @@ const schema = [
 				});
 				buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.filter === type)));
 				if (announce && status) {
-					status.textContent = `${shown} ${shown === 1 ? 'estudo de caso exibido' : 'estudos de caso exibidos'}`;
+					status.textContent = `${shown} ${shown === 1 ? 'case exibido' : 'cases exibidos'}`;
 				}
 			}
 
