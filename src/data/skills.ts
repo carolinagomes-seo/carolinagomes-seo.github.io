@@ -55,7 +55,7 @@ const SKILL_AREAS_PT: SkillArea[] = [
 	{
 		title: 'SEO e GEO',
 		description:
-			'Otimização de sites e conteúdos para aumentar a visibilidade nos mecanismos de busca e as chances de aparecer nas respostas geradas por IA.',
+			'Otimização de sites e conteúdos para ampliar a visibilidade orgânica nos mecanismos de busca e a presença em respostas geradas por IA.',
 		items: [
 			'SEO on-page',
 			'Pesquisa de palavras-chave e intenção de busca',
@@ -68,7 +68,7 @@ const SKILL_AREAS_PT: SkillArea[] = [
 	{
 		title: 'Autoridade de marca e Digital PR',
 		description:
-			'Estratégias para fortalecer a presença e a autoridade de marcas na web, conquistando backlinks, menções na mídia e parcerias relevantes.',
+			'Estratégias para fortalecer a autoridade e a presença digital de marcas por meio de backlinks, menções na mídia e parcerias estratégicas.',
 		items: [
 			'Link building',
 			'Digital PR',
@@ -81,13 +81,13 @@ const SKILL_AREAS_PT: SkillArea[] = [
 	{
 		title: 'IA e automação',
 		description:
-			'Uso de inteligência artificial e automação para simplificar processos, otimizar tarefas e tornar as operações de SEO mais eficientes.',
+			'Aplicação de inteligência artificial e automação para otimizar processos, agilizar tarefas e aumentar a eficiência das operações de SEO.',
 		items: ['Claude Code', 'Python (openpyxl)', 'Engenharia de prompts', 'ChatGPT', 'Gemini', 'Perplexity'],
 	},
 	{
 		title: 'Ferramentas e análise de dados',
 		description:
-			'Plataformas que utilizo para pesquisa de palavras-chave, análise de concorrentes, monitoramento de desempenho e geração de relatórios.',
+			'Plataformas utilizadas em pesquisas de palavras-chave, análises de concorrência, acompanhamento de resultados e elaboração de relatórios.',
 		items: ['Ahrefs', 'Semrush', 'Google Search Console', 'Google Analytics', 'Excel'],
 	},
 ];
@@ -98,41 +98,4 @@ export const LEARNING: SkillArea = {
 	items: ['Technical SEO', 'SQL', 'BigQuery', 'Looker Studio'],
 };
 
-const LEARNING_PT: SkillArea = {
-	title: 'Em desenvolvimento',
-	description: 'Conhecimentos que estou aprofundando atualmente para ampliar minha atuação em SEO e análise de dados.',
-	items: ['SEO técnico', 'SQL', 'BigQuery', 'Looker Studio'],
-};
-
-export const CERTIFICATIONS_INTRO = {
-	title: 'Certifications',
-	description: 'Courses completed.',
-};
-
-const CERTIFICATIONS_INTRO_PT = {
-	title: 'Certificações e cursos',
-	description: 'Cursos e especializações que complementam minha experiência em SEO, Digital PR e inteligência artificial.',
-};
-
-export const CERTIFICATIONS: Certification[] = [
-	{
-		name: 'GenAI for SEO: A Hands-On Playbook',
-		issuer: 'IBM',
-		year: '2026',
-		url: 'https://www.coursera.org/account/accomplishments/verify/QT4B6JBXIM1C',
-	},
-	{ name: 'Mastering Digital PR with Brian Dean', issuer: 'Semrush', year: '2025' },
-	{ name: 'Content Optimization Masterclass', issuer: 'Surfer', year: '2025' },
-];
-
-export function getSkillAreas(locale: 'en' | 'pt' = 'en'): SkillArea[] {
-	return locale === 'pt' ? SKILL_AREAS_PT : SKILL_AREAS;
-}
-
-export function getLearning(locale: 'en' | 'pt' = 'en'): SkillArea {
-	return locale === 'pt' ? LEARNING_PT : LEARNING;
-}
-
-export function getCertificationsIntro(locale: 'en' | 'pt' = 'en') {
-	return locale === 'pt' ? CERTIFICATIONS_INTRO_PT : CERTIFICATIONS_INTRO;
-}
+const LEARNING_PT: SkillArea[] = undefined as never;
