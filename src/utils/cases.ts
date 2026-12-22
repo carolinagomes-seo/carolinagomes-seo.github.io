@@ -11,7 +11,7 @@ export const CASE_TYPES = {
 
 export const CASE_TYPES_PT = {
 	professional: 'Profissionais',
-	course: 'De curso',
+	course: 'Acadêmicos',
 	personal: 'Pessoais',
 } as const;
 
@@ -23,8 +23,8 @@ export const CASE_TYPE_LONG = {
 } as const;
 
 export const CASE_TYPE_LONG_PT = {
-	professional: 'Experiência profissional',
-	course: 'Projeto de curso',
+	professional: 'Projeto profissional',
+	course: 'Projeto acadêmico',
 	personal: 'Projeto pessoal',
 } as const;
 
