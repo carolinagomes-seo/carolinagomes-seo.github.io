@@ -1,6 +1,6 @@
 ---
-title: 'Aquisição de links multimercado e Digital PR'
-description: 'Estruturação e escala de um programa de outreach e parcerias de mídia em mercados internacionais, equilibrando qualidade dos links e custo de aquisição.'
+title: 'Link building e Digital PR em mercados internacionais'
+description: 'Estruturação e escala de um programa de outreach e parcerias de mídia em mercados internacionais, equilibrando qualidade dos backlinks e custo de aquisição.'
 type: 'professional'
 order: 1
 metric:
