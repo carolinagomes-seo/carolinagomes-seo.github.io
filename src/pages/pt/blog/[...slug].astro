@@ -1,0 +1,42 @@
+---
+import { render } from 'astro:content';
+import BlogPost from '../../../layouts/BlogPost.astro';
+import { getPosts, postUrl, type Post } from '../../../utils/posts';
+
+// Published posts only (drafts are excluded)
+export async function getStaticPaths() {
+	const posts = await getPosts('pt');
+	const enPosts = await getPosts('en');
+	const enIds = new Set(enPosts.map((p) => p.id));
+
+	return posts.map((post) => {
+		const match =
+			(post.data.translationSlug && enIds.has(post.data.translationSlug)
+				? post.data.translationSlug
+				: undefined) ??
+			enPosts.find((p) => p.data.translationSlug === post.id)?.id ??
+			(enIds.has(post.id) ? post.id : undefined);
+
+		const ptPath = postUrl(post, 'pt');
+		const alternates = match ? { en: `/blog/${match}/`, pt: ptPath } : undefined;
+
+		return {
+			params: { slug: post.id },
+			props: { post, alternates },
+		};
+	});
+}
+
+interface Props {
+	post: Post;
+	alternates?: { en?: string; pt?: string };
+}
+
+const { post, alternates } = Astro.props;
+// "headings" feeds the table of contents
+const { Content, headings } = await render(post);
+---
+
+<BlogPost post={post} headings={headings} path={postUrl(post, 'pt')} alternates={alternates}>
+	<Content />
+</BlogPost>
