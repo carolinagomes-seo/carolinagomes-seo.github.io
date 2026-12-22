@@ -14,6 +14,7 @@ const areaSummary = (items: string[]) =>
 const title = pageTitle('SEO, GEO and Digital PR skills');
 const description =
 	'SEO, GEO, link building, Digital PR and AI automation skills of Ana Carolina Gomes, with the tools she uses and the certifications she holds.';
+const alternates = { en: '/skills/', pt: '/pt/skills/' };
 
 // Page + breadcrumb. The skills and certifications themselves are on the Person
 // (knowsAbout, hasCredential), printed on the About page.
@@ -29,10 +30,10 @@ const schema = [
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} schema={schema} />
+		<BaseHead title={title} description={description} schema={schema} alternates={alternates} />
 	</head>
 	<body>
-		<Header />
+		<Header alternates={alternates} />
 		<main id="main" class="page">
 			<header class="page-intro">
 				<h1>Skills</h1>
