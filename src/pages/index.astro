@@ -13,6 +13,7 @@ import { pageTitle } from '../utils/title';
 const title = pageTitle('SEO and brand visibility specialist');
 const description =
 	'How brands get found, trusted and cited in search: projects and notes from practice by Ana Carolina Gomes, SEO specialist in Belo Horizonte, Brazil.';
+const alternates = { en: '/', pt: '/pt/' };
 
 const EMAIL = AUTHOR.email;
 const LINKEDIN = AUTHOR.linkedinUrl;
@@ -52,10 +53,10 @@ const latest = (await getPosts()).slice(0, 2);
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} schema={schema} />
+		<BaseHead title={title} description={description} schema={schema} alternates={alternates} />
 	</head>
 	<body>
-		<Header />
+		<Header alternates={alternates} />
 		<main id="main" class="home">
 			<!-- Hero (on phones: author row, headline, short intro, buttons) -->
 			<section class="container hero" aria-labelledby="hero-title">
@@ -71,7 +72,8 @@ const latest = (await getPosts()).slice(0, 2);
 						/>
 						<div class="m-author-text">
 							<span class="m-author-name">Ana Carolina Gomes</span>
-							<span class="m-author-role">{AUTHOR.jobTitle}</span>						</div>
+							<span class="m-author-role">{AUTHOR.jobTitle}</span>
+						</div>
 					</div>
 					<p class="eyebrow d-only">{AUTHOR.name} · {AUTHOR.jobTitle} · {AUTHOR.location}</p>
 					<h1 id="hero-title">How brands get found, trusted and cited in search.</h1>
@@ -100,7 +102,8 @@ const latest = (await getPosts()).slice(0, 2);
 						sizes="(max-width: 1023px) calc(100vw - 96px), (min-width: 1600px) 456px, (min-width: 1280px) 416px, 360px"
 						loading="eager"
 						fetchpriority="high"
-					/>				</figure>
+					/>
+				</figure>
 			</section>
 
 			<!-- From the blog (phones only; wider screens show "Latest notes" further down) -->
