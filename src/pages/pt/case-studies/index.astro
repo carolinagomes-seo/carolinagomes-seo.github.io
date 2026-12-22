@@ -10,7 +10,7 @@ const cases = await getCaseStudies('pt');
 
 const title = pageTitle('Estudos de caso de SEO e Digital PR');
 const description =
-	'Estudos de caso de SEO por Ana Carolina Gomes: link building e Digital PR em mercados internacionais, fluxos com IA e projetos de curso e pessoais.';
+	'Estudos de caso de SEO por Ana Carolina Gomes: link building e Digital PR em mercados internacionais, fluxos com IA e projetos práticos.';
 const alternates = { en: '/case-studies/', pt: '/pt/case-studies/' };
 
 // Filter buttons, with counts from the data
@@ -60,9 +60,9 @@ const schema = [
 			<header class="page-intro">
 				<h1>Estudos de caso</h1>
 				<p>
-					Trabalhos profissionais, projetos de curso e projetos pessoais. Cada um mostra o desafio, a
-					estratégia, como foi executado e os resultados. Nomes de clientes e números sensíveis são
-					omitidos quando necessário.
+					Projetos profissionais, estudos de curso e iniciativas pessoais. Cada caso apresenta o
+					desafio, a estratégia, a execução e os resultados alcançados. Nomes de clientes e dados
+					sensíveis são omitidos quando necessário.
 				</p>
 			</header>
 
@@ -99,7 +99,7 @@ const schema = [
 										<p class="desc">{entry.data.description}</p>
 										{hasPage(entry) && (
 											<span class="read" aria-hidden="true">
-												Ler estudo de caso
+												Ver estratégia e resultados
 												<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
 													<path d="M5 12h14M13 6l6 6-6 6" />
 												</svg>
