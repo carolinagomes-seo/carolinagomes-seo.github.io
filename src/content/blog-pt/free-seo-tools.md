@@ -3,6 +3,7 @@ title: 'Ferramentas gratuitas de SEO em 2026: o stack que eu realmente uso'
 seoTitle: 'Ferramentas gratuitas de SEO em 2026'
 description: 'As ferramentas gratuitas de SEO que uso no meu site em 2026: Search Console, Bing Webmaster Tools, GA4, Ahrefs, Screaming Frog e como checar visibilidade em IA.'
 pubDate: 2026-11-04
+updatedDate: 2026-12-22
 category: 'Ferramentas de SEO'
 image: '../../assets/free-seo-tools-laptop-dock-keyboard-black-and-white.jpg'
 imageAlt: 'Close-up em preto e branco de um notebook no escuro, com uma fileira de ícones de aplicativos na tela e teclas retroiluminadas em primeiro plano'
@@ -13,9 +14,9 @@ translationSlug: 'free-seo-tools'
 
 **Você consegue cobrir os fundamentos de SEO em 2026 sem pagar nada.** Google Search Console, Bing Webmaster Tools, Google Analytics 4, PageSpeed Insights e as ferramentas gratuitas do Ahrefs mostram como os buscadores enxergam o seu site, quão rápido ele é, quem linka para você e até com que frequência ferramentas de IA citam suas páginas. Ferramentas pagas economizam tempo e trazem dados de concorrentes, mas não são o lugar por onde você deve começar.
 
-> **Sobre a autora:** Sou Ana Carolina Gomes, especialista em SEO. Em outubro de 2026, lancei meu próprio site de portfólio e configurei todas as ferramentas deste guia nele, com custo total zero. Tudo o que está abaixo vem dessa configuração prática, incluindo o que não funcionou de primeira.
+> **Sobre a autora:** Sou Ana Carolina Gomes, especialista em SEO. Em outubro de 2026, lancei meu próprio site de portfólio e configurei todas as ferramentas deste guia nele, com custo zero. Tudo o que está abaixo vem dessa configuração prática, incluindo o que não funcionou de primeira.
 
-**Neste artigo, você vai aprender:**
+**Neste guia, você vai aprender:**
 
 - Quais ferramentas gratuitas de SEO você realmente precisa e em que ordem
 - As ferramentas gratuitas para SEO técnico, pesquisa de palavras-chave e backlinks
@@ -26,7 +27,7 @@ translationSlug: 'free-seo-tools'
 > **Principais pontos**
 >
 > - Comece pelo Google Search Console e pelo Bing Webmaster Tools. São gratuitos e vêm direto dos buscadores.
-> - O Bing Webmaster Tools agora mostra com que frequência o Copilot cita suas páginas, o que o torna uma ferramenta gratuita de GEO.
+> - O Bing Webmaster Tools agora mostra com que frequência o Copilot cita suas páginas, o que o torna uma ferramenta gratuita de GEO (otimização para mecanismos generativos, ou generative engine optimization).
 > - Versões gratuitas de ferramentas pagas funcionam melhor para o seu próprio site; os limites aparecem nos dados de concorrentes.
 > - Um site pequeno consegue rodar uma auditoria técnica completa de graça.
 > - Gratuito não significa sem esforço: a configuração leva tempo, e alguns relatórios levam semanas para preencher.
@@ -54,7 +55,7 @@ O **Google Search Console** é onde você envia seu sitemap, confere se as pági
 
 O **Bing Webmaster Tools** leva poucos minutos para configurar se você já usa o Search Console, porque dá para importar o site direto dele. Vale a pena por dois motivos: o Bing alimenta o Microsoft Copilot e, desde fevereiro de 2026, oferece um relatório de Desempenho em IA (mais detalhes abaixo).
 
-**O que aconteceu quando configurei os dois:** o Google indexou minha página inicial, a página do blog e os dois primeiros artigos em poucos dias. Com o sitemap foi diferente: o Search Console exibiu "Não foi possível buscar" (*Couldn't fetch*) por dias, mesmo com o arquivo válido e abrindo normalmente. O que aprendi com isso:
+**O que aconteceu quando configurei os dois:** o Google indexou minha página inicial, a página do blog e os dois primeiros artigos em poucos dias. Com o sitemap foi diferente: o Search Console exibiu "Não foi possível buscar" (*Couldn't fetch*) por dias, mesmo com o arquivo válido e abrindo normalmente. O Bing importou o site em minutos pelo Search Console e indexou as mesmas páginas sem drama. O que aprendi com isso:
 
 - Confira se você enviou a URL exata do sitemap. Meu site em Astro usa `sitemap-index.xml`, não `sitemap.xml`.
 - Teste a URL do sitemap com a ferramenta de Inspeção de URL. Se o Google conseguir acessá-la, o arquivo está correto.
@@ -97,7 +98,7 @@ Para o seu próprio site, o Ahrefs Webmaster Tools é a ferramenta gratuita de b
 
 | Ferramenta | O que ela mostra | Limite gratuito |
 | --- | --- | --- |
-| Google Search Console, relatório de Links | Quem linka para você e suas páginas mais linkadas | Apenas o seu site; o [Ahrefs observa](https://ahrefs.com/webmaster-tools) que exibe até os 1.000 principais links |
+| Google Search Console, relatório de Links | Quem linka para você e suas páginas mais linkadas | Apenas o seu site; o relatório exibe até os 1.000 principais links |
 | [Ahrefs Webmaster Tools](https://ahrefs.com/webmaster-tools), Site Explorer | Todos os backlinks conhecidos, tipos de link (nofollow, UGC, sponsored) e links quebrados | Apenas sites verificados; até 1.000 backlinks visíveis por vez |
 | [Ahrefs Backlink Checker](https://ahrefs.com/backlink-checker) | Uma amostra de backlinks de qualquer site | Apenas os principais resultados |
 | [Google Alerts](https://www.google.com/alerts) | Novas menções à sua marca ou tema | Gratuito |
@@ -124,9 +125,9 @@ Comece simples: um relatório mensal com impressões, cliques, páginas principa
 
 ## Como verificar sua visibilidade em IA de graça?
 
-A única ferramenta gratuita com dados reais de citações em IA em 2026 é o relatório AI Performance do Bing Webmaster Tools. Para ChatGPT, Perplexity e Gemini, o método gratuito continua sendo um teste manual.
+A ferramenta gratuita mais direta hoje com dados reais de citações em IA é o relatório AI Performance do Bing Webmaster Tools. Para ChatGPT, Perplexity e Gemini, o método gratuito continua sendo um teste manual.
 
-**Relatório AI Performance do Bing:** a Microsoft o lançou em preview público em fevereiro de 2026. Segundo o [guia da Momentic](https://momenticmarketing.com/blog/bing-wmt-ai-performance-report), ele mostra:
+**Relatório AI Performance do Bing:** a Microsoft o lançou em prévia pública em fevereiro de 2026. Segundo o [guia da Momentic](https://momenticmarketing.com/blog/bing-wmt-ai-performance-report), ele mostra:
 
 - Quantas vezes seu site foi citado em respostas de IA no Microsoft Copilot, nos resumos de IA do Bing e em algumas integrações parceiras
 - Quais das suas páginas foram citadas
@@ -134,9 +135,9 @@ A única ferramenta gratuita com dados reais de citações em IA em 2026 é o re
 
 Ele não mostra cliques e não cobre Google, ChatGPT ou Perplexity. Ainda assim, é a visão gratuita mais clara de como um sistema de IA utiliza o seu conteúdo.
 
-**Um teste manual para todo o restante:** é isso que faço uma vez por mês:
+**Um teste manual para todo o restante:** é o que faço uma vez por mês:
 
-1. Escreva de 10 a 20 perguntas que o seu conteúdo responde, do jeito que uma pessoa real perguntaria.
+1. Escreva de 10 a 20 perguntas que o seu conteúdo responde, do jeito que uma pessoa real perguntaria (por exemplo, "qual a melhor ferramenta gratuita de SEO?", "como ver o Search Console?").
 2. Faça as mesmas perguntas no ChatGPT, Perplexity e Gemini.
 3. Registre em uma planilha se o seu site ou marca apareceu e quais fontes foram citadas no lugar.
 4. Repita com as mesmas perguntas todo mês para conseguir comparar a evolução.
@@ -148,7 +149,7 @@ Ele não mostra cliques e não cobre Google, ChatGPT ou Perplexity. Ainda assim,
 Deixei de fora qualquer coisa que custasse dinheiro ou tempo sem mudar uma decisão em um site pequeno. Ferramentas gratuitas têm limites, e saber quando não usar uma delas faz parte de usá-las bem.
 
 - **Exportação em massa do Search Console para o BigQuery:** envia seus dados brutos do Search Console para o Google Cloud, o que é ótimo para sites grandes. Quando tentei configurar, o Google Cloud pediu um pré-pagamento para começar (confira os [preços do Google Cloud](https://cloud.google.com/pricing) para o seu país). Para um portfólio com poucas páginas, os relatórios padrão são mais do que suficientes, então parei por aí.
-- **Uma suíte paga de SEO:** planos pagos trazem dados de concorrentes e limites maiores; o Ahrefs, por exemplo, começa em US$ 29/mês no plano Starter. Para o meu próprio site, as versões gratuitas já mostram tudo de que preciso.
+- **Uma suíte paga de SEO:** planos pagos trazem dados de concorrentes e limites maiores; o Ahrefs, por exemplo, começa em US$ 29 por mês no plano Starter. Para o meu próprio site, as versões gratuitas já mostram tudo de que preciso.
 - **Um rastreador de posições separado:** a posição média do Search Console é suficiente até você ter dezenas de palavras-chave que valham acompanhamento diário.
 
 Minha regra: faça upgrade quando um limite gratuito impedir uma tarefa que você faz toda semana, nunca antes.
