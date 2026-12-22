@@ -1,7 +1,7 @@
 ---
 title: 'O que é SEO? Um guia simples e completo para iniciantes'
 seoTitle: 'O que é SEO? Guia para iniciantes'
-description: 'Aprenda o que é SEO, como os buscadores funcionam, os três tipos de SEO, E-E-A-T e a diferença entre SEO e GEO, com exemplos reais do meu trabalho.'
+description: 'Aprenda o que é SEO, como funcionam os mecanismos de busca, os principais pilares do SEO, o conceito de E-E-A-T e as diferenças entre SEO e GEO, com exemplos práticos.'
 pubDate: 2026-10-07
 category: 'SEO básico'
 image: '../../assets/seo-traffic-report-analysis.jpg'
