@@ -1,0 +1,133 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getAuthor, getLanguages } from '../../data/author';
+import { breadcrumb, pageNode } from '../../utils/schema';
+import { pageTitle } from '../../utils/title';
+
+const author = getAuthor('pt');
+const languages = getLanguages('pt');
+
+const title = pageTitle('Contato: vagas e projetos de SEO e GEO');
+const description =
+	'Entre em contato com Ana Carolina Gomes, especialista em SEO e GEO, sobre vagas e projetos de SEO, Digital PR ou visibilidade de marca, por e-mail ou LinkedIn.';
+const alternates = { en: '/contact/', pt: '/pt/contact/' };
+
+// Working languages: the ones at C1 or native level
+const working = languages.filter((l) => l.level === 'nativo' || l.level === 'C1').map((l) => l.name);
+
+const schema = [
+	pageNode(Astro.site, { path: '/pt/contact/', name: 'Contato', description, type: 'ContactPage' }),
+	breadcrumb(Astro.site, [
+		['Início', '/pt/'],
+		['Contato', '/pt/contact/'],
+	]),
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<BaseHead title={title} description={description} schema={schema} alternates={alternates} />
+	</head>
+	<body>
+		<Header alternates={alternates} />
+		<main id="main" class="page">
+			<header class="page-intro">
+				<h1>Vamos conversar</h1>
+				<p>Estou sempre aberta a conversar sobre projetos em que busca, conteúdo e marca caminham juntos.</p>
+			</header>
+
+			<dl class="channels">
+				<div>
+					<dt>E-mail</dt>
+					<dd><a href={`mailto:${author.email}`}>{author.email}</a></dd>
+				</div>
+				<div>
+					<dt>LinkedIn</dt>
+					<dd>
+						<a href={author.linkedinUrl} target="_blank" rel="noopener noreferrer me">
+							{author.linkedinUrl.replace(/^https:\/\/www\./, '')}<span class="sr-only"> (abre em uma nova aba)</span>
+						</a>
+					</dd>
+				</div>
+				<div>
+					<dt>Baseada em</dt>
+					<dd>{author.location} (UTC−3)</dd>
+				</div>
+				<div>
+					<dt>Idiomas de trabalho</dt>
+					<dd>{working.join(' e ')}</dd>
+				</div>
+			</dl>
+
+			<div class="actions">
+				<a class="btn" href={author.cvUrl} download>Baixar currículo<span class="sr-only"> (PDF)</span></a>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	/* Page padding and the intro (.page, .page-intro) come from global.css */
+
+	.channels {
+		max-width: 720px;
+		margin: 64px 0 0;
+		border-top: 1px solid var(--line);
+	}
+
+	.channels div {
+		display: grid;
+		grid-template-columns: 200px minmax(0, 1fr);
+		gap: 4px 24px;
+		align-items: baseline;
+		padding: 24px 0;
+		border-bottom: 1px solid var(--line);
+	}
+
+	dt {
+		color: var(--meta);
+		font-size: 14px;
+	}
+
+	dd {
+		margin: 0;
+		color: var(--ink);
+		font-size: 20px;
+		letter-spacing: -0.01em;
+		line-height: 1.4;
+		overflow-wrap: anywhere;
+	}
+
+	dd a {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 4px;
+	}
+
+	.actions {
+		margin-top: 40px;
+	}
+
+	@media (max-width: 767px) {
+		.channels {
+			margin-top: 32px;
+		}
+
+		.channels div {
+			grid-template-columns: 1fr;
+			padding: 16px 0;
+		}
+
+		dd {
+			font-size: 17px;
+		}
+
+		.actions {
+			margin-top: 32px;
+		}
+	}
+</style>
