@@ -1,0 +1,279 @@
+---
+// A case study page (only cases with a written body get one). Same reading layout as blog posts.
+import { getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseHead from '../../../components/BaseHead.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import { CASE_TYPE_LONG_PT, caseUrl, getCaseStudies, hasPage, type CaseStudy } from '../../../utils/cases';
+import { formatDate, isoDate } from '../../../utils/date';
+import { readingDuration, readingTime, wordCount } from '../../../utils/readingTime';
+import { absolute, authorRef, breadcrumb, caseStudiesNode, ids } from '../../../utils/schema';
+import { pageTitle } from '../../../utils/title';
+
+export async function getStaticPaths() {
+	const cases = (await getCaseStudies('pt')).filter(hasPage);
+	const enCases = (await getCaseStudies('en')).filter(hasPage);
+	const enIds = new Set(enCases.map((entry) => entry.id));
+
+	return cases.map((entry) => {
+		const match =
+			(entry.data.translationSlug && enIds.has(entry.data.translationSlug)
+				? entry.data.translationSlug
+				: undefined) ??
+			enCases.find((p) => p.data.translationSlug === entry.id)?.id ??
+			(enIds.has(entry.id) ? entry.id : undefined);
+
+		const ptPath = caseUrl(entry, 'pt');
+		const alternates = match ? { en: `/case-studies/${match}/`, pt: ptPath } : undefined;
+
+		return {
+			params: { slug: entry.id },
+			props: { entry, alternates },
+		};
+	});
+}
+
+interface Props {
+	entry: CaseStudy;
+	alternates?: { en?: string; pt?: string };
+}
+
+const { entry, alternates } = Astro.props;
+const { Content } = await render(entry);
+const { title, seoTitle, description, metaDescription = description, metric, status, tools, pubDate, updatedDate, image, imageAlt, report } = entry.data;
+const type = CASE_TYPE_LONG_PT[entry.data.type];
+const result = metric ? `${metric.value} ${metric.label}` : status ? `${status.label}: ${status.note}` : '';
+
+// Social / schema image: a 1200px JPG of the case's own image, or the default social image
+const shareImage = image ? await getImage({ src: image, width: 1200, format: 'jpg' }) : undefined;
+const share = shareImage
+	? {
+			src: shareImage.src,
+			width: Number(shareImage.attributes.width),
+			height: Number(shareImage.attributes.height),
+		}
+	: { src: '/og-default.png', width: 1200, height: 630 };
+
+// Article + breadcrumb, added to the site graph
+const pageUrl = absolute(Astro.site, caseUrl(entry, 'pt'));
+const collectionUrl = absolute(Astro.site, '/pt/case-studies/');
+const ptCaseStudiesNode = {
+	...caseStudiesNode(Astro.site),
+	'@id': `${collectionUrl}#collection`,
+	url: collectionUrl,
+	name: 'Estudos de caso',
+	inLanguage: 'pt-BR',
+};
+
+const schema = [
+	{
+		'@type': 'Article',
+		'@id': `${pageUrl}#article`,
+		headline: title,
+		description: metaDescription,
+		image: {
+			'@type': 'ImageObject',
+			url: absolute(Astro.site, share.src),
+			width: share.width,
+			height: share.height,
+		},
+		datePublished: pubDate.toISOString(),
+		dateModified: (updatedDate ?? pubDate).toISOString(),
+		author: authorRef(Astro.site),
+		publisher: { '@id': ids(Astro.site).person },
+		mainEntityOfPage: pageUrl,
+		isPartOf: { '@id': ptCaseStudiesNode['@id'] },
+		articleSection: type,
+		keywords: tools,
+		wordCount: wordCount(entry.body),
+		timeRequired: readingDuration(entry.body),
+		inLanguage: 'pt-BR',
+	},
+	ptCaseStudiesNode,
+	breadcrumb(Astro.site, [
+		['Início', '/pt/'],
+		['Estudos de caso', '/pt/case-studies/'],
+		[title, caseUrl(entry, 'pt')],
+	]),
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<BaseHead
+			title={pageTitle(seoTitle ?? title)}
+			description={metaDescription}
+			image={share.src}
+			imageWidth={share.width}
+			imageHeight={share.height}
+			imageAlt={imageAlt}
+			type="article"
+			article={{ publishedTime: pubDate, modifiedTime: updatedDate ?? pubDate }}
+			schema={schema}
+			alternates={alternates}
+		/>
+	</head>
+	<body>
+		<Header alternates={alternates} />
+		<main id="main" class="case">
+			<nav class="crumbs" aria-label="Trilha de navegação">
+				<ol>
+					<li><a href="/pt/case-studies/">Estudos de caso</a></li>
+					<li><span aria-hidden="true">›</span> {type}</li>
+				</ol>
+			</nav>
+
+			<h1>{title}</h1>
+			<p class="lede">{description}</p>
+
+			<dl class="facts">
+				{
+					result && (
+						<div>
+							<dt>Resultado</dt>
+							<dd>{result}</dd>
+						</div>
+					)
+				}
+				<div>
+					<dt>Ferramentas</dt>
+					<dd>{tools.join(', ')}</dd>
+				</div>
+				<div>
+					<dt>Publicado em</dt>
+					<dd>
+						<time datetime={isoDate(pubDate)}>{formatDate(pubDate, 'short', 'pt')}</time> · {readingTime(entry.body)} min de leitura
+						{
+							updatedDate && (
+								<>
+									{' '}
+									· Atualizado em <time datetime={isoDate(updatedDate)}>{formatDate(updatedDate, 'short', 'pt')}</time>
+								</>
+							)
+						}
+					</dd>
+				</div>
+			</dl>
+
+			{
+				report && (
+					<p class="report">
+						<a class="btn btn-primary" href={report} download>
+							Baixar o estudo de caso completo<span class="sr-only"> (PDF)</span>
+						</a>
+					</p>
+				)
+			}
+
+			<article class="prose body">
+				<Content />
+			</article>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.case {
+		padding-bottom: 64px;
+	}
+
+	.crumbs ol {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 0;
+		padding: 0;
+		color: var(--meta);
+		font-size: 14px;
+		list-style: none;
+	}
+
+	.crumbs a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+
+	h1 {
+		max-width: 880px;
+		margin: 24px 0 0;
+		font-size: var(--fs-title);
+		letter-spacing: -0.03em;
+		line-height: 1.05;
+	}
+
+	.lede {
+		max-width: 720px;
+		margin: 24px 0 0;
+		color: var(--muted);
+		font-size: 20px;
+		line-height: 1.5;
+	}
+
+	/* Facts bar: same lines as a blog post's byline */
+	.facts {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 24px;
+		margin: 32px 0 0;
+		padding: 24px 0;
+		border-top: 1px solid var(--line);
+		border-bottom: 1px solid var(--line);
+	}
+
+	.facts dt {
+		color: var(--meta);
+		font-size: 13px;
+	}
+
+	.facts dd {
+		margin: 4px 0 0;
+		color: var(--ink);
+		font-size: 15px;
+		line-height: 1.45;
+	}
+
+	.report {
+		margin: 32px 0 0;
+	}
+
+	.body {
+		max-width: 680px;
+		margin: 64px auto 0;
+	}
+
+	@media (max-width: 1023px) {
+
+		.body {
+			max-width: none;
+		}
+	}
+
+	@media (max-width: 767px) {
+		.case {
+			padding-top: 24px;
+			padding-bottom: 0;
+		}
+
+
+		.lede {
+			font-size: 17px;
+		}
+
+		.facts {
+			grid-template-columns: 1fr;
+			gap: 16px;
+		}
+
+		.report .btn {
+			width: 100%;
+		}
+
+		.body {
+			margin-top: 40px;
+		}
+	}
+</style>
