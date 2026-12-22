@@ -1,0 +1,475 @@
+---
+import { Image } from 'astro:assets';
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Collapsible from '../../components/Collapsible.astro';
+import { getAuthor, getEducation, getExperience, getLanguages } from '../../data/author';
+import { absolute, breadcrumb, ids } from '../../utils/schema';
+import { pageTitle } from '../../utils/title';
+
+const author = getAuthor('pt');
+const experience = getExperience('pt');
+const education = getEducation('pt');
+const languages = getLanguages('pt');
+
+const title = pageTitle('Sobre: especialista em SEO e GEO');
+const description =
+	'Ana Carolina Gomes é especialista em SEO & GEO em Belo Horizonte, Brasil, com foco em link building, Digital PR e fluxos de SEO com IA.';
+const alternates = { en: '/about/', pt: '/pt/about/' };
+
+// Numbers row (phones)
+const numbers = [
+	{ value: '250–300', label: 'links / trimestre' },
+	{ value: '20+', label: 'parceiros' },
+	{ value: '25%', label: 'menor custo / link' },
+];
+
+// ProfilePage: this page is where the author lives. The Person itself is in every page's
+// graph (SchemaGraph.astro); here it is only referenced by @id.
+const pageUrl = absolute(Astro.site, '/pt/about/');
+const schema = [
+	{
+		'@type': 'ProfilePage',
+		'@id': pageUrl,
+		url: pageUrl,
+		inLanguage: 'pt-BR',
+		mainEntity: { '@id': ids(Astro.site).person },
+		isPartOf: { '@id': ids(Astro.site).website },
+	},
+	breadcrumb(Astro.site, [
+		['Início', '/pt/'],
+		['Sobre', '/pt/about/'],
+	]),
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<BaseHead title={title} description={description} schema={schema} alternates={alternates} />
+	</head>
+	<body>
+		<Header alternates={alternates} />
+		<main id="main" class="page">
+			<!-- The page's only H1. Reads "Sobre" on tablet and desktop, hidden visually on phones,
+			     where the profile name below takes its place. -->
+			<header class="page-intro about-intro">
+				<h1>Sobre<span class="sr-only"> Ana Carolina Gomes</span></h1>
+			</header>
+
+			<!-- Tablet and desktop -->
+			<div class="d-only">
+
+				<div class="layout">
+					<div class="story">
+						<p>
+							Comecei no marketing e encontrei o SEO através do conteúdo. Minha primeira experiência em
+							SEO envolveu escrever conteúdo otimizado de produto e rodar auditorias on-page para um
+							e-commerce de alto tráfego, o que me mostrou o quanto pequenos ajustes técnicos e uma
+							escrita clara impactam a visibilidade.
+						</p>
+						<p>
+							Desde 2023, foquei em SEO off-page: construindo parcerias de mídia, conduzindo outreach e
+							conquistando links de alta autoridade em mercados internacionais. Conquistei de 250 a 300
+							links por trimestre, gerenciei o relacionamento com mais de 20 parceiros de mídia e
+							afiliados e reduzi o custo médio por link em 25% por meio de um outreach e uma negociação
+							mais estratégicos.
+						</p>
+						<p>
+							Parte do trabalho que mais gosto fica entre SEO e operações. Construí um fluxo assistido por
+							IA com Claude Code e Python que transforma uma planilha em briefings de conteúdo prontos
+							para uso, enviando para as ferramentas de IA apenas os dados de que elas realmente precisam.
+						</p>
+						<p>
+							Atualmente, estou aprofundando meus conhecimentos em SEO técnico, análise de dados (SQL,
+							BigQuery e Looker Studio) e Generative Engine Optimization (GEO). Tenho maior interesse em
+							projetos que conectam o cenário completo, do conteúdo e SEO técnico à autoridade e busca
+							em IA.
+						</p>
+
+						<div class="actions">
+							<a class="btn btn-primary" href={author.cvUrl} download>Baixar currículo</a>
+							<a class="btn" href={author.linkedinUrl} rel="me">LinkedIn</a>
+						</div>
+					</div>
+
+					<aside class="facts">
+						<section>
+							<h2>Experiência</h2>
+							<ul class="timeline">
+								{
+									experience.map((job) => (
+										<li>
+											<span class="job-role">{job.role}</span>
+											<span class="job-meta">
+												{job.company}, {job.dates}
+											</span>
+										</li>
+									))
+								}
+							</ul>
+						</section>
+
+						<section>
+							<h2>Formação</h2>
+							<p class="fact">
+								<span class="job-role">{education.degree}</span>
+								<span class="job-meta">{education.school}, {education.dates}</span>
+							</p>
+						</section>
+
+						<section>
+							<h2>Idiomas</h2>
+							<p class="fact">{languages.map((l) => `${l.name} (${l.level})`).join(', ')}</p>
+						</section>
+					</aside>
+				</div>
+			</div>
+
+			<!-- Phones -->
+			<div class="m-only">
+				<div class="m-profile">
+					<Image
+						src={author.photo}
+						alt=""
+						width={80}
+						height={80}
+						densities={[1, 2, 3]}
+						loading="eager"
+					/>
+					<div class="m-profile-text">
+						<p class="m-name">{author.name}</p>
+						<span class="m-role">{author.jobTitle} · Belo Horizonte</span>
+					</div>
+				</div>
+
+				<p class="m-summary">
+					Quase quatro anos em SEO, com foco em off-page: parcerias de mídia, outreach e links de alta
+					autoridade em mercados internacionais.
+				</p>
+
+				<dl class="m-numbers">
+					{
+						numbers.map((n) => (
+							<div>
+								<dt>{n.label}</dt>
+								<dd>{n.value}</dd>
+							</div>
+						))
+					}
+				</dl>
+
+				<div class="m-buttons">
+					<a class="btn btn-primary" href={author.cvUrl} download>
+						<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+							<path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+						</svg>
+						Baixar CV<span class="sr-only"> (PDF)</span>
+					</a>
+					<a class="btn" href={author.linkedinUrl} target="_blank" rel="noopener noreferrer me">
+						LinkedIn<span class="sr-only"> (abre em uma nova aba)</span>
+					</a>
+				</div>
+
+				<div class="m-sections">
+					<Collapsible title="Minha história" open>
+						<div class="m-story">
+							<p>
+								Comecei no marketing e encontrei o SEO através do conteúdo. Minha primeira experiência em
+								SEO envolveu escrever conteúdo otimizado de produto e rodar auditorias on-page para um
+								e-commerce de alto tráfego, o que me mostrou o quanto pequenos ajustes técnicos e uma
+								escrita clara impactam a visibilidade.
+							</p>
+							<p>
+								Desde 2023, foquei em SEO off-page: construindo parcerias de mídia, conduzindo outreach e
+								conquistando links de alta autoridade em mercados internacionais.
+							</p>
+							<p>
+								Parte do trabalho que mais gosto fica entre SEO e operações, como um fluxo assistido por
+								IA com Claude Code e Python que transforma uma planilha em briefings de conteúdo prontos
+								para uso.
+							</p>
+							<p>
+								Atualmente, estou aprofundando meus conhecimentos em SEO técnico, análise de dados (SQL,
+								BigQuery e Looker Studio) e Generative Engine Optimization (GEO).
+							</p>
+						</div>
+					</Collapsible>
+
+					<Collapsible title="Experiência" summary="4 cargos · 2022 – 2026">
+						<ol class="m-list">
+							{
+								experience.map((job) => (
+									<li>
+										<span class="m-item">{job.role}</span>
+										<span class="m-item-meta">
+											{job.company} · {job.dates}
+										</span>
+									</li>
+								))
+							}
+						</ol>
+					</Collapsible>
+
+					<Collapsible title="Formação" summary="CST em Marketing · Estácio, 2022 – 2024">
+						<p class="m-edu">
+							<span class="m-item">{education.degree}</span>
+							<span class="m-item-meta">{education.school} · {education.dates}</span>
+						</p>
+					</Collapsible>
+
+					<Collapsible title="Idiomas" summary="Português, Inglês (C1), Espanhol (A1)">
+						<ul class="m-langs">
+							{languages.map((l) => <li>{l.name} ({l.level})</li>)}
+						</ul>
+					</Collapsible>
+				</div>
+			</div>
+		</main>
+		<Footer compact />
+	</body>
+</html>
+
+<style>
+	/* Page padding, the intro and the phone/desktop variants come from global.css */
+
+	/* ---------- Tablet and desktop ---------- */
+	.layout {
+		display: grid;
+		margin-top: 64px;
+		grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+		gap: clamp(2.5rem, 6vw, 6rem);
+		align-items: start;
+	}
+
+	.story {
+		max-width: var(--prose);
+	}
+
+	.story p {
+		margin-bottom: 1.3em;
+	}
+
+	.facts section + section {
+		margin-top: 2.5rem;
+	}
+
+	.facts h2 {
+		margin-bottom: 1rem;
+		padding-bottom: 0.6rem;
+		border-bottom: 1px solid var(--line);
+		font-size: 1rem;
+		letter-spacing: 0;
+	}
+
+	.timeline {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.timeline li + li {
+		margin-top: 1rem;
+	}
+
+	.job-role {
+		display: block;
+		color: var(--ink);
+		font-weight: 500;
+		line-height: 1.35;
+	}
+
+	.job-meta {
+		display: block;
+		color: var(--muted);
+		font-size: 0.85rem;
+	}
+
+	.fact {
+		margin: 0;
+	}
+
+	.actions {
+		margin-top: 2.25rem;
+	}
+
+	@media (max-width: 860px) {
+		.layout {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	/* ---------- Phones (<768px) ---------- */
+	@media (max-width: 767px) {
+		/* Profile */
+		.m-profile {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+		}
+
+		.m-profile :global(img) {
+			flex: none;
+			width: 80px;
+			height: 80px;
+			border-radius: 50%;
+			object-fit: cover;
+			object-position: 45% 30%;
+		}
+
+		.m-profile-text {
+			display: flex;
+			flex-direction: column;
+			gap: 2px;
+			min-width: 0;
+		}
+
+		.about-intro {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+
+		.m-profile .m-name {
+			margin: 0;
+			color: var(--ink);
+			font-size: 26px;
+			font-weight: 500;
+			letter-spacing: -0.02em;
+			line-height: 1.15;
+		}
+
+		.m-role {
+			color: var(--meta);
+			font-size: 14px;
+			line-height: 1.4;
+		}
+
+		.m-summary {
+			margin: 20px 0 0;
+			color: var(--ink-2);
+			font-size: 16px;
+			line-height: 1.5;
+		}
+
+		/* Numbers */
+		.m-numbers {
+			display: flex;
+			flex-wrap: nowrap;
+			gap: 20px;
+			margin: 20px 0 0;
+		}
+
+		.m-numbers div {
+			display: flex;
+			flex-direction: column-reverse; /* value above label; <dt> stays first in the HTML */
+			min-width: 0;
+		}
+
+		.m-numbers div + div {
+			padding-left: 20px;
+			border-left: 1px solid var(--line);
+		}
+
+		.m-numbers dd {
+			margin: 0;
+			color: var(--ink);
+			font-size: 24px;
+			font-weight: 500;
+			letter-spacing: -0.03em;
+			line-height: 1.2;
+			white-space: nowrap;
+		}
+
+		.m-numbers dt {
+			color: var(--meta);
+			font-size: 12px;
+			line-height: 1.4;
+		}
+
+		/* Buttons */
+		.m-buttons {
+			display: flex;
+			gap: 12px;
+			margin-top: 24px;
+		}
+
+		.m-buttons .btn {
+			flex: 1;
+			gap: 8px;
+			min-width: 0;
+			padding: 0 16px;
+			font-size: 15px;
+		}
+
+		.m-buttons svg {
+			flex: none;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 2;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+
+		/* Collapsible sections */
+		.m-sections {
+			margin-top: 40px;
+			border-top: 1px solid var(--line);
+		}
+
+		/* Content inside the Collapsible sections */
+		.m-list,
+		.m-langs,
+		.m-edu {
+			margin: 0;
+		}
+
+		.m-story {
+			display: flex;
+			flex-direction: column;
+			gap: 14px;
+		}
+
+		.m-story p {
+			margin: 0;
+			color: var(--muted);
+			font-size: 15px;
+			line-height: 1.55;
+		}
+
+		.m-list,
+		.m-langs {
+			padding-left: 0;
+			list-style: none;
+		}
+
+		.m-list li + li {
+			margin-top: 16px;
+		}
+
+		.m-item {
+			display: block;
+			color: var(--ink);
+			font-size: 16px;
+			font-weight: 500;
+			line-height: 1.35;
+		}
+
+		.m-item-meta {
+			display: block;
+			color: var(--meta);
+			font-size: 13px;
+			line-height: 1.4;
+		}
+
+		.m-langs li {
+			color: var(--ink);
+			font-size: 16px;
+			line-height: 1.6;
+		}
+	}
+</style>
