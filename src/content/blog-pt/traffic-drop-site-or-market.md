@@ -1,7 +1,7 @@
 ---
-title: 'Como saber se uma queda de tráfego é do seu site ou do mercado'
+title: 'Como saber se uma queda no tráfego é do seu site ou do mercado'
 seoTitle: 'Queda no site ou mercado? GA4 e Trends'
-description: 'Veja se uma queda no tráfego orgânico é falha do site ou menor demanda usando o Ask Advisor do Google Analytics, Search Console e Google Trends.'
+description: 'Descubra se a queda no tráfego orgânico está relacionada a problemas no site ou à redução da demanda. Veja como analisar dados do Google Analytics, Search Console e Google Trends.'
 pubDate: 2026-12-22
 category: 'Ferramentas de SEO'
 image: '../../assets/electronic-pin-header-connectors-white-background.jpg'
