@@ -1,13 +1,13 @@
 ---
-title: 'GreenSip: artigo otimizado para busca e IA em um tema YMYL'
-seoTitle: 'GreenSip: artigo YMYL para busca e IA'
-description: 'Estratégia de palavras-chave, redação assistida por IA e dados estruturados para o termo "green tea for weight loss" (mercado dos EUA). Projeto para uma marca fictícia de bem-estar, focado em conteúdo confiável para buscadores e ferramentas de IA.'
-metaDescription: 'Estratégia de palavras-chave, redação assistida por IA e dados estruturados para "green tea for weight loss" (EUA), em um projeto prático de SEO e GEO.'
+title: 'GreenSip: conteúdo otimizado para buscadores e IA em um tema YMYL'
+seoTitle: 'GreenSip: conteúdo YMYL para busca e IA'
+description: 'Projeto para uma marca fictícia do segmento de bem-estar, com foco no termo "green tea for weight loss", no mercado americano. O trabalho envolveu pesquisa de palavras-chave, produção de conteúdo com apoio de IA e implementação de dados estruturados, considerando tanto os mecanismos de busca tradicionais quanto as ferramentas de IA.'
+metaDescription: 'Pesquisa de palavras-chave, conteúdo com apoio de IA e dados estruturados para "green tea for weight loss" (EUA) em um projeto prático de SEO e GEO.'
 type: 'course'
 order: 3
 metric:
   value: '66,5 mil'
-  label: 'buscas mensais nos EUA em um cluster de 6 termos; schema sem erros'
+  label: 'buscas mensais nos EUA em um conjunto de seis termos relacionados; dados estruturados validados sem erros'
 pubDate: 2026-10-07
 report: '/GreenSip-Capstone-Report-Ana-Carolina-Gomes.pdf'
 tools: ['WordStream Keyword Tool', 'IA Generativa', 'TechnicalSEO.com Schema Generator', 'Schema.org Validator']
