@@ -1,6 +1,6 @@
 ---
 title: 'How to tell if a traffic drop is your site or the market'
-seoTitle: 'Is your traffic drop a market dip? Check with GA4 and Trends'
+seoTitle: 'Traffic drop or market dip? GA4 Trends'
 description: 'Check whether an organic traffic drop is a site issue or lower market demand using Google Analytics Ask Advisor, Search Console, and Google Trends.'
 pubDate: 2026-12-22
 category: 'SEO tools'
