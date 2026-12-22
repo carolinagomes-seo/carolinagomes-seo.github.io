@@ -11,7 +11,7 @@ interface Props {
 
 const { compact = false, mobileGap = 40 } = Astro.props;
 const year = new Date().getFullYear();
-const locale = Astro.currentLocale === 'pt' ? 'pt' : 'en';
+const locale = Astro.url.pathname.startsWith('/pt') ? 'pt' : 'en';
 
 const navAria = locale === 'pt' ? 'Rodapé' : 'Footer';
 const ptNavLabels: Record<string, string> = {
