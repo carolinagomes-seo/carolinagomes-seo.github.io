@@ -62,7 +62,7 @@ const ptCaseStudiesNode = {
 	...caseStudiesNode(Astro.site),
 	'@id': `${collectionUrl}#collection`,
 	url: collectionUrl,
-	name: 'Estudos de caso',
+	name: 'Projetos',
 	inLanguage: 'pt-BR',
 };
 
@@ -93,7 +93,7 @@ const schema = [
 	ptCaseStudiesNode,
 	breadcrumb(Astro.site, [
 		['Início', '/pt/'],
-		['Estudos de caso', '/pt/case-studies/'],
+		['Projetos', '/pt/case-studies/'],
 		[title, caseUrl(entry, 'pt')],
 	]),
 ];
@@ -120,7 +120,7 @@ const schema = [
 		<main id="main" class="case">
 			<nav class="crumbs" aria-label="Trilha de navegação">
 				<ol>
-					<li><a href="/pt/case-studies/">Estudos de caso</a></li>
+					<li><a href="/pt/case-studies/">Projetos</a></li>
 					<li><span aria-hidden="true">›</span> {type}</li>
 				</ol>
 			</nav>
@@ -161,7 +161,7 @@ const schema = [
 				report && (
 					<p class="report">
 						<a class="btn btn-primary" href={report} download>
-							Baixar o estudo de caso completo<span class="sr-only"> (PDF)</span>
+							Baixar relatório completo<span class="sr-only"> (PDF)</span>
 						</a>
 					</p>
 				)
