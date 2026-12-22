@@ -13,6 +13,11 @@ interface Props {
 const { nodes = [] } = Astro.props;
 const { person, website } = ids(Astro.site);
 
+const personSchema = {
+	...(await personNode(Astro.site)),
+	knowsLanguage: AUTHOR.knowsLanguage,
+};
+
 const graph = {
 	'@context': 'https://schema.org',
 	'@graph': [
@@ -22,10 +27,10 @@ const graph = {
 			url: new URL('/', website).href,
 			name: SITE_TITLE,
 			alternateName: AUTHOR.name,
-			inLanguage: 'en',
+			inLanguage: ['en', 'pt-BR'],
 			publisher: { '@id': person },
 		},
-		await personNode(Astro.site),
+		personSchema,
 		...nodes,
 	],
 };
