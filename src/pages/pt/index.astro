@@ -13,7 +13,7 @@ import { pageTitle } from '../../utils/title';
 const author = getAuthor('pt');
 const title = pageTitle('Especialista em SEO e visibilidade');
 const description =
-	'SEO para marcas serem encontradas, ganharem autoridade e aparecerem nas IAs. Cases e guias práticos de Ana Carolina Gomes, especialista em SEO e GEO.';
+	'SEO para marcas serem encontradas, ganharem autoridade e aparecerem nas IAs. Projetos e guias práticos de Ana Carolina Gomes, especialista em SEO e GEO.';
 const alternates = { en: '/', pt: '/pt/' };
 
 const EMAIL = author.email;
@@ -22,25 +22,25 @@ const LINKEDIN = author.linkedinUrl;
 const work = [
 	{
 		href: '/pt/case-studies/',
-		label: 'Experiência profissional',
+		label: 'Projeto profissional',
 		title: 'SEO em mercados internacionais de alta competitividade',
 		description:
-			'Link building e Digital PR no centro da estratégia: um programa de outreach e parcerias de mídia em mercados internacionais, equilibrando qualidade dos links e custo de aquisição. Em paralelo, atuação em conteúdo, SEO on-page e fluxos com IA criados com Claude Code e Python.',
+			'Link building e Digital PR no centro da estratégia: desenvolvimento e expansão de outreach e parcerias de mídia em mercados internacionais, equilibrando qualidade dos backlinks e custo de aquisição. Em paralelo, atuação em conteúdo, SEO on-page e automações com IA usando Claude Code e Python.',
 		// Shorter copy for phones
 		mobileDescription:
-			'Link building, Digital PR, conteúdo, SEO on-page e fluxos com IA em mercados competitivos.',
+			'Link building, Digital PR, conteúdo, SEO on-page e automações com IA em mercados competitivos.',
 		areas: 'Link building · Digital PR · Conteúdo · On-page · Fluxos com IA',
 		metric: '250+',
-		metricLabel: 'links por trimestre, custo por link 25% menor',
+		metricLabel: 'links conquistados por trimestre, com redução de 25% no custo médio por link',
 	},
 	{
 		href: '/pt/case-studies/greensip-mini-capstone/',
-		label: 'Projeto de estudo',
-		title: 'GreenSip: artigo otimizado para busca e IA em um tema YMYL',
+		label: 'Projeto acadêmico',
+		title: 'GreenSip: conteúdo otimizado para buscadores e IA em um tema YMYL',
 		description:
-			'Estratégia de palavras-chave, redação assistida por IA e dados estruturados para o termo "green tea for weight loss" (mercado dos EUA). Projeto para uma marca fictícia de bem-estar, focado em conteúdo confiável para buscadores e ferramentas de IA.',
+			'Pesquisa de palavras-chave, produção de conteúdo com apoio de IA e dados estruturados para o termo "green tea for weight loss", no mercado americano. Projeto para uma marca fictícia de bem-estar focado em buscadores tradicionais e ferramentas de IA.',
 		metric: '66,5 mil',
-		metricLabel: 'buscas mensais nos EUA em um cluster de 6 termos; schema sem erros',
+		metricLabel: 'buscas mensais nos EUA em um conjunto de seis termos relacionados; schema sem erros',
 	},
 ];
 
@@ -88,7 +88,7 @@ const latest = (await getPosts('pt')).slice(0, 2);
 						on-page, off-page e visibilidade em IA.
 					</p>
 					<div class="actions hero-actions">
-						<a class="btn btn-primary" href="/pt/case-studies/">Ver cases</a>
+						<a class="btn btn-primary" href="/pt/case-studies/">Ver projetos</a>
 						<a class="btn" href="/pt/blog/">Confira o blog</a>
 					</div>
 				</div>
@@ -153,13 +153,13 @@ const latest = (await getPosts('pt')).slice(0, 2);
 			<section class="container block work-block" aria-labelledby="work-title">
 				<div class="block-inner">
 					<div class="block-head">
-						<h2 id="work-title">Trabalhos em destaque</h2>
+						<h2 id="work-title">Projetos em destaque</h2>
 						<p class="d-only">
 							O que faço no dia a dia e um projeto dos meus estudos: o problema, o que foi feito e o
 							resultado.
 						</p>
 						<a class="m-head-link m-only" href="/pt/case-studies/">
-							Ver casos
+							Ver projetos
 							<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
 								<path d="M5 12h14M13 6l6 6-6 6" />
 							</svg>
@@ -191,7 +191,7 @@ const latest = (await getPosts('pt')).slice(0, 2);
 								))
 							}
 						</ul>
-						<a class="text-link d-only" href="/pt/case-studies/">Ver todos os cases</a>
+						<a class="text-link d-only" href="/pt/case-studies/">Ver todos os projetos</a>
 					</div>
 				</div>
 			</section>
