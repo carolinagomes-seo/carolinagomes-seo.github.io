@@ -98,4 +98,41 @@ export const LEARNING: SkillArea = {
 	items: ['Technical SEO', 'SQL', 'BigQuery', 'Looker Studio'],
 };
 
-const LEARNING_PT: SkillArea[] = undefined as never;
+const LEARNING_PT: SkillArea = {
+	title: 'Em aprofundamento',
+	description: 'Conhecimentos que estou aprofundando para expandir minhas habilidades em SEO técnico e análise de dados.',
+	items: ['SEO técnico', 'SQL', 'BigQuery', 'Looker Studio'],
+};
+
+export const CERTIFICATIONS_INTRO = {
+	title: 'Certifications',
+	description: 'Courses completed.',
+};
+
+const CERTIFICATIONS_INTRO_PT = {
+	title: 'Certificações e cursos',
+	description: 'Cursos e especializações que complementam minha experiência em SEO, Digital PR e inteligência artificial.',
+};
+
+export const CERTIFICATIONS: Certification[] = [
+	{
+		name: 'GenAI for SEO: A Hands-On Playbook',
+		issuer: 'IBM',
+		year: '2026',
+		url: 'https://www.coursera.org/account/accomplishments/verify/QT4B6JBXIM1C',
+	},
+	{ name: 'Mastering Digital PR with Brian Dean', issuer: 'Semrush', year: '2025' },
+	{ name: 'Content Optimization Masterclass', issuer: 'Surfer', year: '2025' },
+];
+
+export function getSkillAreas(locale: 'en' | 'pt' = 'en'): SkillArea[] {
+	return locale === 'pt' ? SKILL_AREAS_PT : SKILL_AREAS;
+}
+
+export function getLearning(locale: 'en' | 'pt' = 'en'): SkillArea {
+	return locale === 'pt' ? LEARNING_PT : LEARNING;
+}
+
+export function getCertificationsIntro(locale: 'en' | 'pt' = 'en') {
+	return locale === 'pt' ? CERTIFICATIONS_INTRO_PT : CERTIFICATIONS_INTRO;
+}
