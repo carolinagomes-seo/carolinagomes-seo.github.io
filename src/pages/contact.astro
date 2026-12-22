@@ -9,6 +9,7 @@ import { pageTitle } from '../utils/title';
 const title = pageTitle('Contact: SEO and GEO roles and projects');
 const description =
 	'Get in touch with Ana Carolina Gomes, SEO and GEO specialist, about SEO, Digital PR or brand visibility roles and projects, by email or LinkedIn.';
+const alternates = { en: '/contact/', pt: '/pt/contact/' };
 
 // Working languages: the ones at C1 or native level
 const working = LANGUAGES.filter((l) => l.level === 'native' || l.level === 'C1').map((l) => l.name);
@@ -25,10 +26,10 @@ const schema = [
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} schema={schema} />
+		<BaseHead title={title} description={description} schema={schema} alternates={alternates} />
 	</head>
 	<body>
-		<Header />
+		<Header alternates={alternates} />
 		<main id="main" class="page">
 			<header class="page-intro">
 				<h1>Let's talk</h1>
