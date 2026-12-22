@@ -8,9 +8,9 @@ import { pageTitle } from '../../../utils/title';
 
 const cases = await getCaseStudies('pt');
 
-const title = pageTitle('Cases de SEO e Digital PR');
+const title = pageTitle('Projetos de SEO, Digital PR e IA');
 const description =
-	'Cases de SEO por Ana Carolina Gomes: link building e Digital PR em mercados internacionais, fluxos com IA e projetos práticos.';
+	'Projetos profissionais, acadêmicos e pessoais de Ana Carolina Gomes em SEO, link building, Digital PR, dados estruturados e automação com IA.';
 const alternates = { en: '/case-studies/', pt: '/pt/case-studies/' };
 
 // Filter buttons, with counts from the data
@@ -27,7 +27,7 @@ const filters = [
 const schema = [
 	pageNode(Astro.site, {
 		path: '/pt/case-studies/',
-		name: 'Cases',
+		name: 'Projetos',
 		description,
 		type: 'CollectionPage',
 		extra: {
@@ -44,7 +44,7 @@ const schema = [
 	}),
 	breadcrumb(Astro.site, [
 		['Início', '/pt/'],
-		['Cases', '/pt/case-studies/'],
+		['Projetos', '/pt/case-studies/'],
 	]),
 ];
 ---
@@ -58,15 +58,16 @@ const schema = [
 		<Header alternates={alternates} />
 		<main id="main" class="page">
 			<header class="page-intro">
-				<h1>Cases</h1>
+				<h1>Projetos</h1>
 				<p>
-					Projetos profissionais, trabalhos de curso e iniciativas pessoais. Cada case mostra o
-					desafio, a estratégia, a execução e os resultados. Nomes de clientes e dados sensíveis são
-					omitidos quando necessário.
+					Projetos profissionais, acadêmicos e pessoais que mostram na prática meu trabalho com SEO,
+					conteúdo, dados e automação. Em cada projeto, compartilho o contexto, a estratégia adotada,
+					o que foi desenvolvido e os resultados alcançados. Nomes de clientes e informações
+					confidenciais são preservados quando necessário.
 				</p>
 			</header>
 
-			<div class="filters" role="group" aria-label="Filtrar cases">
+			<div class="filters" role="group" aria-label="Filtrar projetos">
 				{
 					filters.map((filter) => (
 						<button type="button" data-filter={filter.value} aria-pressed={filter.value === 'all' ? 'true' : 'false'}>
@@ -148,7 +149,7 @@ const schema = [
 				});
 				buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.filter === type)));
 				if (announce && status) {
-					status.textContent = `${shown} ${shown === 1 ? 'case exibido' : 'cases exibidos'}`;
+					status.textContent = `${shown} ${shown === 1 ? 'projeto exibido' : 'projetos exibidos'}`;
 				}
 			}
 
