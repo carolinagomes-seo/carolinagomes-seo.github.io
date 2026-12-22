@@ -1,13 +1,13 @@
 ---
 title: 'Nofollow, sponsored ou UGC? Um guia rápido sobre atributos rel de links'
 seoTitle: 'Nofollow, sponsored ou UGC? Guia rel'
-description: 'O que nofollow, sponsored e ugc sinalizam ao Google, quando usar cada um e por que links qualificados ainda trazem tráfego e visibilidade de marca.'
+description: 'O que nofollow, sponsored e ugc sinalizam ao Google, quando usar cada um e por que links com atributo rel ainda trazem tráfego e visibilidade de marca.'
 pubDate: 2026-12-22
 category: 'SEO off-page'
 image: '../../assets/blank-white-hang-tag-dark-gray-fabric.jpg'
 imageAlt: 'Etiqueta retangular branca em branco com cordão sobre tecido texturizado cinza-escuro'
 imageCredit: 'Andrzej Gdula no Unsplash'
-imageCreditUrl: '[https://unsplash.com/@andrzejgdula](https://unsplash.com/@andrzejgdula)'
+imageCreditUrl: 'https://unsplash.com/@andrzejgdula'
 translationSlug: 'link-rel-attributes-guide'
 draft: false
 ---
@@ -16,10 +16,10 @@ draft: false
 
 ## O que significa cada atributo de link?
 
-Quando um site linka para outro domínio, ele pode adicionar um valor de `rel` dentro da tag HTML de âncora para qualificar o link para os buscadores:
+Quando um site linka para outro domínio, ele pode adicionar um valor de `rel` dentro da tag HTML de âncora para classificar o link para os buscadores:
 
 ```html
-<a href="https://example.com/guide" rel="sponsored">Guia de exemplo</a>
+<a href="[https://example.com/guide](https://example.com/guide)" rel="sponsored">Guia de exemplo</a>
 ```
 
 | Atributo | O que sinaliza ao Google | Exemplos comuns | Transmite autoridade de ranqueamento? |
@@ -29,16 +29,16 @@ Quando um site linka para outro domínio, ele pode adicionar um valor de `rel` d
 | **`rel="ugc"`** | Adicionado por um usuário, não pelos editores do site | Comentários em blogs, tópicos de fóruns | Geralmente não |
 | **`rel="nofollow"`** | O site não quer avalizar a URL | Referências não confiáveis ou links que o editor não endossa | Geralmente não |
 
-Desde 2019, o Google trata `nofollow`, `sponsored` e `ugc` como **dicas** (*hints*), e não como regras rígidas para rastreamento, indexação e ranqueamento. Na prática, links com esses atributos geralmente não são seguidos e não transmitem crédito de ranqueamento, embora o Google ainda possa usá-los para entender melhor os padrões de links na web.
+Desde 2019, o Google trata `nofollow`, `sponsored` e `ugc` como **sinais** (*hints*), e não como regras rígidas para rastreamento, indexação e ranqueamento. Na prática, links com esses atributos geralmente não são seguidos e não transmitem crédito de ranqueamento, embora o Google ainda possa usá-los para entender melhor os padrões de links na web.
 
-## Por que links qualificados ainda importam?
+## Por que links com atributo rel ainda importam?
 
 Muitos profissionais de SEO descartam uma publicação no instante em que veem `rel="nofollow"` ou `rel="sponsored"`. Isso pode ser um erro se o site de origem tiver uma audiência real.
 
-Mesmo sem transferência direta de PageRank, links qualificados ainda podem gerar:
+Mesmo sem transferência direta de PageRank, links com esses atributos ainda podem gerar:
 
 - **Tráfego de referência:** leitores clicam em links úteis independentemente do que está no HTML.
-- **Perfil de links natural:** sites reais conquistam uma mistura de links padrão e qualificados. Um perfil feito 100% de links padrão com correspondência exata parece artificial.
+- **Perfil de links natural:** sites reais conquistam uma mistura de links editoriais padrão e links com atributo `rel`. Um perfil feito 100% de links padrão com correspondência exata parece artificial.
 - **Sinais de marca para GEO:** ser mencionado e linkado em publicações respeitadas pode ajudar ferramentas de IA como ChatGPT, Perplexity e Google AI Overviews a associar a sua marca ao seu tema.
 
 A chave é saber no que você está investindo. Links pagos devem conter `rel="sponsored"` (ou `rel="nofollow"`). Links pagos que transmitem crédito de ranqueamento violam as políticas de spam do Google (assunto abordado em [O que é link building e como funciona?](/pt/blog/what-is-link-building/)).
@@ -52,7 +52,7 @@ Você não precisa de uma ferramenta paga para conferir como um link foi publica
 3. Procure na tag `<a href="...">` do painel HTML por `rel="nofollow"`, `rel="sponsored"` ou `rel="ugc"`.
 4. Verifique regras em nível de página e redirecionamentos. Mesmo que o link em si não tenha um atributo `rel`, uma tag `<meta name="robots" content="nofollow">` ou um cabeçalho HTTP `X-Robots-Tag: nofollow` se aplica a todos os links da página. Também vale conferir se o link passa por uma cadeia de redirecionamentos.
 
-Fazer essa checagem logo depois que uma publicação vai ao ar é um hábito rápido para incluir em toda campanha, junto com as verificações mais amplas de [Ferramentas gratuitas de SEO em 2026: o stack que eu realmente uso](/pt/blog/free-seo-tools/).
+Fazer essa checagem logo depois que uma publicação vai ao ar é um hábito rápido para incluir em toda campanha, junto com as verificações mais amplas de [Ferramentas gratuitas de SEO em 2026: a stack que uso na prática](/pt/blog/free-seo-tools/).
 
 ## FAQ
 
@@ -69,6 +69,8 @@ Sim. Um site pode combinar valores na mesma tag, como `rel="ugc nofollow"` ou `r
 Não. Nenhum dos dois atributos impede um link de transmitir valor de SEO. No entanto, `rel="noreferrer"` oculta a origem de referência do site de destino, o que significa que cliques desse link podem aparecer como tráfego direto em vez de tráfego de referência no Google Analytics.
 
 ## Fontes
+
+*Os conteúdos de referência abaixo estão publicados em inglês.*
 
 - Google Search Central: [Qualify your outbound links to Google](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)
 - Google Search Central Blog: [Evolving "nofollow": new ways to identify the nature of links](https://developers.google.com/search/blog/2019/09/evolving-nofollow-new-ways-to-identify)
