@@ -21,7 +21,7 @@ const LINKEDIN = author.linkedinUrl;
 
 const work = [
 	{
-		href: '/case-studies/',
+		href: '/pt/case-studies/',
 		label: 'Experiência profissional',
 		title: 'SEO em mercados internacionais de alta competitividade',
 		description:
@@ -34,7 +34,7 @@ const work = [
 		metricLabel: 'links por trimestre, custo por link 25% menor',
 	},
 	{
-		href: '/case-studies/greensip-mini-capstone/',
+		href: '/pt/case-studies/greensip-mini-capstone/',
 		label: 'Projeto de estudo',
 		title: 'GreenSip: um artigo pronto para resposta em um tema YMYL',
 		description:
@@ -47,8 +47,8 @@ const work = [
 // This page, about the author (the Person entity itself is on the About page)
 const schema = [pageNode(Astro.site, { path: '/pt/', name: title, description })];
 
-// The two latest published posts (drafts excluded), on every breakpoint
-const latest = (await getPosts()).slice(0, 2);
+// The two latest published PT posts (drafts excluded), on every breakpoint
+const latest = (await getPosts('pt')).slice(0, 2);
 ---
 
 <!doctype html>
@@ -88,8 +88,8 @@ const latest = (await getPosts()).slice(0, 2);
 						off-page.
 					</p>
 					<div class="actions hero-actions">
-						<a class="btn btn-primary" href="/case-studies/">Ver meu trabalho</a>
-						<a class="btn" href="/blog/">Ler o blog</a>
+						<a class="btn btn-primary" href="/pt/case-studies/">Ver meu trabalho</a>
+						<a class="btn" href="/pt/blog/">Ler o blog</a>
 					</div>
 				</div>
 
@@ -113,7 +113,7 @@ const latest = (await getPosts()).slice(0, 2);
 					<section class="container m-blog m-only" aria-labelledby="m-blog-title">
 						<div class="m-head">
 							<h2 id="m-blog-title">Do blog</h2>
-							<a class="m-head-link" href="/blog/">
+							<a class="m-head-link" href="/pt/blog/">
 								Todos os artigos
 								<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
 									<path d="M5 12h14M13 6l6 6-6 6" />
@@ -137,7 +137,7 @@ const latest = (await getPosts()).slice(0, 2);
 												{post.data.category} ·{' '}
 												<time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate, 'short', 'pt')}</time>
 											</span>
-											<a class="m-post-title stretched-link" href={postUrl(post)}>
+											<a class="m-post-title stretched-link" href={postUrl(post, 'pt')}>
 												{post.data.title}
 											</a>
 										</span>
@@ -158,7 +158,7 @@ const latest = (await getPosts()).slice(0, 2);
 							O que faço no dia a dia e um projeto dos meus estudos: o problema, o que foi feito e o
 							resultado.
 						</p>
-						<a class="m-head-link m-only" href="/case-studies/">
+						<a class="m-head-link m-only" href="/pt/case-studies/">
 							Ver todos
 							<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
 								<path d="M5 12h14M13 6l6 6-6 6" />
@@ -191,7 +191,7 @@ const latest = (await getPosts()).slice(0, 2);
 								))
 							}
 						</ul>
-						<a class="text-link d-only" href="/case-studies/">Ver todos os trabalhos</a>
+						<a class="text-link d-only" href="/pt/case-studies/">Ver todos os trabalhos</a>
 					</div>
 				</div>
 			</section>
@@ -222,7 +222,7 @@ const latest = (await getPosts()).slice(0, 2);
 													<time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate, 'short', 'pt')}</time>
 												</span>
 												<h3 class="item-title">
-													<a class="stretched-link" href={postUrl(post)}>
+													<a class="stretched-link" href={postUrl(post, 'pt')}>
 														{post.data.title}
 													</a>
 												</h3>
@@ -233,7 +233,7 @@ const latest = (await getPosts()).slice(0, 2);
 								))
 							}
 						</ul>
-						<a class="text-link" href="/blog/">Todos os artigos</a>
+						<a class="text-link" href="/pt/blog/">Todos os artigos</a>
 					</div>
 				</div>
 			</section>
