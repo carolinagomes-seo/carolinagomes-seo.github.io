@@ -5,32 +5,79 @@
 import { NAV_LINKS } from '../consts';
 import { isActive } from '../utils/nav';
 
+interface Props {
+	// Paths of this page in each language, e.g. { en: '/about/', pt: '/pt/about/' }.
+	// When omitted, the switcher falls back to each language's home page.
+	alternates?: { en?: string; pt?: string };
+}
+
+const { alternates } = Astro.props;
+const locale = Astro.currentLocale === 'pt' ? 'pt' : 'en';
+
+const labels = {
+	en: {
+		navAria: 'Main',
+		contact: 'Contact',
+		openMenu: 'Open menu',
+		closeMenu: 'Close menu',
+		langAria: 'Language',
+	},
+	pt: {
+		navAria: 'Navegação principal',
+		contact: 'Contato',
+		openMenu: 'Abrir menu',
+		closeMenu: 'Fechar menu',
+		langAria: 'Idioma',
+	},
+}[locale];
+
+const ptNavLabels: Record<string, string> = {
+	'/about/': 'Sobre',
+	'/case-studies/': 'Estudos de caso',
+	'/skills/': 'Habilidades',
+	'/blog/': 'Blog',
+};
+
+const contactHref = locale === 'pt' ? '/pt/contact/' : '/contact/';
+const enHref = alternates?.en ?? '/';
+const ptHref = alternates?.pt ?? '/pt/';
+
 // Same pages and order as the desktop header; "Contact" becomes the dark last pill
-const links = NAV_LINKS.filter((link) => link.href !== '/contact/').map((link) => ({
-	href: link.href,
-	label: link.label,
-	current: isActive(Astro.url.pathname, link.href),
-}));
-const contactCurrent = isActive(Astro.url.pathname, '/contact/');
+const links = NAV_LINKS.filter((link) => link.href !== '/contact/').map((link) => {
+	const href = locale === 'pt' ? `/pt${link.href}` : link.href;
+	return {
+		href,
+		label: locale === 'pt' ? (ptNavLabels[link.href] ?? link.label) : link.label,
+		current: isActive(Astro.url.pathname, href),
+	};
+});
+const contactCurrent = isActive(Astro.url.pathname, contactHref);
 ---
 
 <div class="mnav" data-mnav data-open="false">
 	<div class="overlay" data-mnav-overlay></div>
 
-	<nav id="mobile-nav" class="panel" aria-label="Main">
+	<nav id="mobile-nav" class="panel" aria-label={labels.navAria}>
 		<ul>
+			<li style="--i: 0">
+				<div class="pill pill-lang" role="group" aria-label={labels.langAria}>
+					<a href={enHref} lang="en" aria-current={locale === 'en' ? 'true' : undefined}>EN</a>
+					<span class="lang-sep" aria-hidden="true">/</span>
+					<a href={ptHref} lang="pt-BR" aria-current={locale === 'pt' ? 'true' : undefined}>PT</a>
+				</div>
+			</li>
 			{
 				links.map((link, i) => (
-					<li style={`--i: ${i}`}>
+					<li style={`--i: ${i + 1}`}>
 						<a class="pill" href={link.href} aria-current={link.current ? 'page' : undefined}>
 							{link.label}
 						</a>
 					</li>
 				))
 			}
-			<li style={`--i: ${links.length}`}>
-				<a class="pill pill-cta" href="/contact/" aria-current={contactCurrent ? 'page' : undefined}>
-					Contact
+			<li style={`--i: ${links.length + 1}`}>
+				<a class="pill pill-cta" href={contactHref} aria-current={contactCurrent ? 'page' : undefined}>
+					{labels.contact}
 					<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
 						<path d="M5 12h14M13 6l6 6-6 6" />
 					</svg>
@@ -42,10 +89,12 @@ const contactCurrent = isActive(Astro.url.pathname, '/contact/');
 	<button
 		class="fab"
 		type="button"
-		aria-label="Open menu"
+		aria-label={labels.openMenu}
 		aria-expanded="false"
 		aria-controls="mobile-nav"
 		data-mnav-toggle
+		data-open-label={labels.openMenu}
+		data-close-label={labels.closeMenu}
 	>
 		<svg class="icon-menu" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
 			<path d="M4 8h16M4 16h16" />
@@ -63,12 +112,14 @@ const contactCurrent = isActive(Astro.url.pathname, '/contact/');
 	const links = Array.from(root?.querySelectorAll<HTMLAnchorElement>('.panel a') ?? []);
 
 	if (root && toggle && overlay && links.length > 0) {
+		const openLabel = toggle.dataset.openLabel ?? 'Open menu';
+		const closeLabel = toggle.dataset.closeLabel ?? 'Close menu';
 		const isOpen = () => root.dataset.open === 'true';
 
 		const open = () => {
 			root.dataset.open = 'true';
 			toggle.setAttribute('aria-expanded', 'true');
-			toggle.setAttribute('aria-label', 'Close menu');
+			toggle.setAttribute('aria-label', closeLabel);
 			document.documentElement.style.overflow = 'hidden'; // lock page scroll
 			links[0].focus(); // focus() recalculates styles, so the panel is already visible
 		};
@@ -76,7 +127,7 @@ const contactCurrent = isActive(Astro.url.pathname, '/contact/');
 		const close = (returnFocus = true) => {
 			root.dataset.open = 'false';
 			toggle.setAttribute('aria-expanded', 'false');
-			toggle.setAttribute('aria-label', 'Open menu');
+			toggle.setAttribute('aria-label', openLabel);
 			document.documentElement.style.overflow = '';
 			if (returnFocus) toggle.focus();
 		};
@@ -158,7 +209,7 @@ const contactCurrent = isActive(Astro.url.pathname, '/contact/');
 		list-style: none;
 	}
 
-	/* Fade and slide up, staggered: 5 pills x 25ms + 100ms = ~200ms in total */
+	/* Fade and slide up, staggered */
 	.panel li {
 		opacity: 0;
 		transform: translateY(8px);
@@ -189,6 +240,27 @@ const contactCurrent = isActive(Astro.url.pathname, '/contact/');
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.25em;
+	}
+
+	.pill-lang {
+		height: 44px;
+		padding: 0 18px;
+		font-size: 15px;
+		letter-spacing: 0.02em;
+	}
+
+	.pill-lang a {
+		color: var(--ink-2);
+		text-decoration: none;
+	}
+
+	.pill-lang a[aria-current='true'] {
+		color: var(--ink);
+		font-weight: 600;
+	}
+
+	.lang-sep {
+		color: var(--line-soft);
 	}
 
 	.pill-cta {
