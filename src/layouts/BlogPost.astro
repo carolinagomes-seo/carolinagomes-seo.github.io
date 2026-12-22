@@ -35,6 +35,7 @@ const author = getAuthor(locale);
 const htmlLang = locale === 'pt' ? 'pt-BR' : 'en';
 const homeHref = locale === 'pt' ? '/pt/' : '/';
 const blogHref = locale === 'pt' ? '/pt/blog/' : '/blog/';
+const contactHref = locale === 'pt' ? '/pt/contact/' : '/contact/';
 
 const labels = {
 	en: {
@@ -50,6 +51,8 @@ const labels = {
 		writtenBy: 'Written by',
 		aboutMe: 'About me',
 		caseStudies: 'Case studies',
+		contact: 'Get in touch',
+		ctaNote: 'Working on an SEO or brand visibility project? Let’s talk.',
 	},
 	pt: {
 		home: 'Início',
@@ -64,6 +67,8 @@ const labels = {
 		writtenBy: 'Escrito por',
 		aboutMe: 'Sobre mim',
 		caseStudies: 'Estudos de caso',
+		contact: 'Entrar em contato',
+		ctaNote: 'Precisa de apoio em um projeto de SEO, link building ou visibilidade em IA? Vamos conversar.',
 	},
 }[locale];
 
@@ -240,9 +245,11 @@ if (faq.length > 0) {
 					<p class="box-name">{author.name}</p>
 					<p class="box-role">{author.jobTitle} · {author.location}</p>
 					<p class="box-bio">{author.shortBio}</p>
+					<p class="box-cta">{labels.ctaNote}</p>
 					<p class="box-links">
-						<a href={author.aboutUrl}>{labels.aboutMe}</a>
+						<a href={contactHref}><strong>{labels.contact}</strong></a>
 						<a href={author.caseStudiesUrl}>{labels.caseStudies}</a>
+						<a href={author.aboutUrl}>{labels.aboutMe}</a>
 						<a href={author.linkedinUrl} rel="me">LinkedIn</a>
 					</p>
 				</div>
@@ -472,6 +479,14 @@ if (faq.length > 0) {
 		line-height: 1.5;
 	}
 
+	.box-text .box-cta {
+		margin-top: 4px;
+		color: var(--ink);
+		font-size: 15px;
+		font-weight: 500;
+		line-height: 1.5;
+	}
+	
 	.box-text .box-links {
 		display: flex;
 		flex-wrap: wrap;
