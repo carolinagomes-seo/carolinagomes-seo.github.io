@@ -1,8 +1,8 @@
 ---
-title: 'GreenSip: um artigo pronto para resposta em um tema YMYL'
+title: 'GreenSip: artigo otimizado para busca e IA em um tema YMYL'
 seoTitle: 'GreenSip: artigo YMYL para busca e IA'
-description: 'Estratégia de palavras-chave, redação assistida por IA e dados estruturados para "green tea for weight loss", criado para uma marca fictícia de bem-estar para praticar conteúdo confiável para buscadores e ferramentas de IA.'
-metaDescription: 'Estratégia de palavras-chave, redação assistida por IA e dados estruturados para "green tea for weight loss", feito para uma marca fictícia de bem-estar.'
+description: 'Estratégia de palavras-chave, redação assistida por IA e dados estruturados para o termo "green tea for weight loss" (mercado dos EUA). Projeto para uma marca fictícia de bem-estar, focado em conteúdo confiável para buscadores e ferramentas de IA.'
+metaDescription: 'Estratégia de palavras-chave, redação assistida por IA e dados estruturados para "green tea for weight loss" (EUA), em um projeto prático de SEO e GEO.'
 type: 'course'
 order: 3
 metric:
@@ -78,15 +78,15 @@ A IA também gerou o primeiro rascunho do artigo. Fiz a revisão manual em quatr
 - **Consistência:** títulos, subtítulos, FAQs e schema conversam entre si sem divergências.
 - **Qualidade técnica:** o schema foi montado e validado sem IA (veja a etapa 5).
 
-### 4. Estrutura pronta para resposta
+### 4. Estrutura otimizada para respostas diretas
 
 Para facilitar a leitura e a citação do conteúdo por sistemas de IA, adicionei três elementos:
 
-- **Uma answer capsule** (cápsula de resposta) de 40 a 60 palavras no topo do artigo, entregando a resposta completa em um único parágrafo.
+- **Uma cápsula de resposta (*answer capsule*)** de 40 a 60 palavras no topo do artigo, entregando a resposta completa em um único parágrafo.
 - **H2s em formato de pergunta**, como "Does green tea help you lose weight?" (O chá verde ajuda a emagrecer?) e "Which mistakes cancel the benefits?" (Quais erros anulam os benefícios?).
 - **Seis FAQs independentes**, cada uma abrindo com uma resposta direta seguida de detalhes específicos e cautelosos sobre dosagem, horário, resultados e segurança.
 
-A answer capsule original (em inglês, conforme testada no projeto):
+A cápsula de resposta original (em inglês, conforme testada no projeto):
 
 > Green tea may modestly support weight loss through its catechins, mainly EGCG, and caffeine, which slightly raise calorie and fat burning. Most studies used 2–4 cups a day, each with about 20–45 mg of caffeine. The effect is small and most useful alongside diet and exercise; pregnant people and caffeine-sensitive drinkers should limit intake.
 
@@ -99,7 +99,7 @@ O artigo traz sinais visíveis de confiança: uma autora com papel relevante (um
 - Um **cluster de 6 palavras-chave** cobrindo **mais de 66.500 buscas mensais combinadas** nos EUA, mapeado para uma única página com intenção clara.
 - Um plano on-page completo: título, meta description, estrutura de H1 a H3, alt text, links internos e FAQs.
 - Melhorias de **antes e depois** documentadas para cada elemento on-page principal.
-- Um artigo pronto para resposta com answer capsule, subtítulos em formato de pergunta e seis FAQs independentes.
+- Um artigo estruturado para busca e IA com cápsula de resposta, subtítulos em formato de pergunta e seis FAQs independentes.
 - **Schema BlogPosting e FAQPage validados com zero erros** no Schema.org Validator.
 
 Se a página fosse publicada, eu acompanharia tráfego orgânico e posicionamento do cluster, visibilidade em respostas geradas por IA, taxa de cliques (CTR) na busca e tempo na página, atualizando o conteúdo conforme pesquisas e comportamento de busca evoluíssem.
