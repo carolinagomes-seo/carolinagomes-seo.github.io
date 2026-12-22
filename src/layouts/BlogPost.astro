@@ -2,6 +2,7 @@
 // Layout for every blog post: breadcrumb, title, byline, cover, table of contents, author box
 // and the BlogPosting schema. Author details come from src/data/author.ts, so the visible
 // byline and the JSON-LD always match.
+// Bilingual: the language comes from the URL (/pt/... = Brazilian Portuguese, else English).
 import type { MarkdownHeading } from 'astro';
 import { Image, getImage } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
@@ -18,11 +19,52 @@ import { absolute, authorRef, blogNode, breadcrumb, ids } from '../utils/schema'
 interface Props {
 	post: Post;
 	headings?: MarkdownHeading[];
+	// Path of this post, e.g. '/pt/blog/meu-post/'. Defaults to postUrl(post).
+	path?: string;
+	// Paths of the same post in each language. Pass only when both versions exist.
+	alternates?: { en?: string; pt?: string };
 }
 
-const { post, headings = [] } = Astro.props;
+const { post, headings = [], path, alternates } = Astro.props;
 const { title, seoTitle, description, pubDate, updatedDate, category, tags, image, imageAlt, imageCredit, imageCreditUrl } =
 	post.data;
+
+// ---------- Language ----------
+const locale = Astro.currentLocale === 'pt' ? 'pt' : 'en';
+const htmlLang = locale === 'pt' ? 'pt-BR' : 'en';
+const homeHref = locale === 'pt' ? '/pt/' : '/';
+const blogHref = locale === 'pt' ? '/pt/blog/' : '/blog/';
+
+const labels = {
+	en: {
+		home: 'Home',
+		blog: 'Blog',
+		breadcrumb: 'Breadcrumb',
+		published: 'Published',
+		updated: 'Updated',
+		minRead: 'min read',
+		onThisPage: 'On this page',
+		photo: 'Photo',
+		aboutAuthor: 'About the author',
+		writtenBy: 'Written by',
+		aboutMe: 'About me',
+		caseStudies: 'Case studies',
+	},
+	pt: {
+		home: 'Início',
+		blog: 'Blog',
+		breadcrumb: 'Trilha de navegação',
+		published: 'Publicado em',
+		updated: 'Atualizado em',
+		minRead: 'min de leitura',
+		onThisPage: 'Neste artigo',
+		photo: 'Foto',
+		aboutAuthor: 'Sobre a autora',
+		writtenBy: 'Escrito por',
+		aboutMe: 'Sobre mim',
+		caseStudies: 'Estudos de caso',
+	},
+}[locale];
 
 const toc = headings.filter((h) => h.depth === 2);
 const minutes = readingTime(post.body);
@@ -32,7 +74,8 @@ const shareImage = await getImage({ src: image, width: 1200, format: 'jpg' });
 const shareWidth = Number(shareImage.attributes.width);
 const shareHeight = Number(shareImage.attributes.height);
 
-const pageUrl = absolute(Astro.site, postUrl(post));
+const postPath = path ?? postUrl(post);
+const pageUrl = absolute(Astro.site, postPath);
 const schema: Record<string, unknown>[] = [
 	{
 		'@type': 'BlogPosting',
@@ -55,13 +98,13 @@ const schema: Record<string, unknown>[] = [
 		...(tags?.length ? { keywords: tags } : {}),
 		wordCount: wordCount(post.body),
 		timeRequired: readingDuration(post.body),
-		inLanguage: 'en',
+		inLanguage: htmlLang,
 	},
 	blogNode(Astro.site),
 	breadcrumb(Astro.site, [
-		['Home', '/'],
-		['Blog', '/blog/'],
-		[title, postUrl(post)],
+		[labels.home, homeHref],
+		[labels.blog, blogHref],
+		[title, postPath],
 	]),
 ];
 
@@ -83,7 +126,7 @@ if (faq.length > 0) {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={htmlLang}>
 	<head>
 		<BaseHead
 			title={pageTitle(seoTitle ?? title)}
@@ -95,14 +138,15 @@ if (faq.length > 0) {
 			type="article"
 			article={{ publishedTime: pubDate, modifiedTime: updatedDate ?? pubDate }}
 			schema={schema}
+			alternates={alternates}
 		/>
 	</head>
 	<body>
 		<Header />
 		<main id="main" class="post">
-			<nav class="crumbs" aria-label="Breadcrumb">
+			<nav class="crumbs" aria-label={labels.breadcrumb}>
 				<ol>
-					<li><a href="/blog/">Blog</a></li>
+					<li><a href={blogHref}>{labels.blog}</a></li>
 					<li><span aria-hidden="true">›</span> {category}</li>
 				</ol>
 			</nav>
@@ -119,12 +163,12 @@ if (faq.length > 0) {
 					</span>
 				</a>
 				<p class="dates">
-					Published <time datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time> · {minutes} min read
+					{labels.published} <time datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time> · {minutes} {labels.minRead}
 					{
 						updatedDate && (
 							<>
 								{' '}
-								· Updated <time datetime={isoDate(updatedDate)}>{formatDate(updatedDate)}</time>
+								· {labels.updated} <time datetime={isoDate(updatedDate)}>{formatDate(updatedDate)}</time>
 							</>
 						)
 					}
@@ -143,7 +187,7 @@ if (faq.length > 0) {
 				{
 					imageCredit && (
 						<figcaption>
-							Photo: {imageCreditUrl ? <a href={imageCreditUrl}>{imageCredit}</a> : imageCredit}
+							{labels.photo}: {imageCreditUrl ? <a href={imageCreditUrl}>{imageCredit}</a> : imageCredit}
 						</figcaption>
 					)
 				}
@@ -153,7 +197,7 @@ if (faq.length > 0) {
 				{
 					toc.length > 2 && (
 						<details class="toc" open>
-							<summary>On this page</summary>
+							<summary>{labels.onThisPage}</summary>
 							<ol>
 								{toc.map((h) => (
 									<li>
@@ -177,16 +221,16 @@ if (faq.length > 0) {
 				</article>
 			</div>
 
-			<aside class="author-box" aria-label="About the author">
+			<aside class="author-box" aria-label={labels.aboutAuthor}>
 				<Image src={AUTHOR.photo} alt="" width={80} height={80} densities={[1, 2, 3]} />
 				<div class="box-text">
-					<p class="box-label">Written by</p>
+					<p class="box-label">{labels.writtenBy}</p>
 					<p class="box-name">{AUTHOR.name}</p>
 					<p class="box-role">{AUTHOR.jobTitle} · {AUTHOR.location}</p>
 					<p class="box-bio">{AUTHOR.shortBio}</p>
 					<p class="box-links">
-						<a href={AUTHOR.aboutUrl}>About me</a>
-						<a href={AUTHOR.caseStudiesUrl}>Case studies</a>
+						<a href={AUTHOR.aboutUrl}>{labels.aboutMe}</a>
+						<a href={AUTHOR.caseStudiesUrl}>{labels.caseStudies}</a>
 						<a href={AUTHOR.linkedinUrl} rel="me">LinkedIn</a>
 					</p>
 				</div>
