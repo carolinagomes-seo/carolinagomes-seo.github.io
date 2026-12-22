@@ -19,7 +19,7 @@ import { absolute, authorRef, blogNode, breadcrumb, ids } from '../utils/schema'
 interface Props {
 	post: Post;
 	headings?: MarkdownHeading[];
-	// Path of this post, e.g. '/pt/blog/meu-post/'. Defaults to postUrl(post).
+	// Path of this post, e.g. '/pt/blog/meu-post/'. Defaults to postUrl(post, locale).
 	path?: string;
 	// Paths of the same post in each language. Pass only when both versions exist.
 	alternates?: { en?: string; pt?: string };
@@ -30,7 +30,7 @@ const { title, seoTitle, description, pubDate, updatedDate, category, tags, imag
 	post.data;
 
 // ---------- Language ----------
-const locale = Astro.currentLocale === 'pt' ? 'pt' : 'en';
+const locale = (path ?? Astro.url.pathname).startsWith('/pt') ? 'pt' : 'en';
 const author = getAuthor(locale);
 const htmlLang = locale === 'pt' ? 'pt-BR' : 'en';
 const homeHref = locale === 'pt' ? '/pt/' : '/';
@@ -75,8 +75,19 @@ const shareImage = await getImage({ src: image, width: 1200, format: 'jpg' });
 const shareWidth = Number(shareImage.attributes.width);
 const shareHeight = Number(shareImage.attributes.height);
 
-const postPath = path ?? postUrl(post);
+const postPath = path ?? postUrl(post, locale);
 const pageUrl = absolute(Astro.site, postPath);
+const baseBlogNode = blogNode(Astro.site);
+const currentBlogNode =
+	locale === 'pt'
+		? {
+				...baseBlogNode,
+				'@id': `${absolute(Astro.site, '/pt/blog/')}#blog`,
+				url: absolute(Astro.site, '/pt/blog/'),
+				inLanguage: 'pt-BR',
+			}
+		: baseBlogNode;
+
 const schema: Record<string, unknown>[] = [
 	{
 		'@type': 'BlogPosting',
@@ -94,14 +105,14 @@ const schema: Record<string, unknown>[] = [
 		author: authorRef(Astro.site),
 		publisher: { '@id': ids(Astro.site).person },
 		mainEntityOfPage: pageUrl,
-		isPartOf: { '@id': ids(Astro.site).blog },
+		isPartOf: { '@id': currentBlogNode['@id'] },
 		articleSection: category,
 		...(tags?.length ? { keywords: tags } : {}),
 		wordCount: wordCount(post.body),
 		timeRequired: readingDuration(post.body),
 		inLanguage: htmlLang,
 	},
-	blogNode(Astro.site),
+	currentBlogNode,
 	breadcrumb(Astro.site, [
 		[labels.home, homeHref],
 		[labels.blog, blogHref],
