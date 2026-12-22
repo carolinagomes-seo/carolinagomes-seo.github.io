@@ -20,16 +20,18 @@ const certificationsIntro = getCertificationsIntro('pt');
 const areaSummary = (items: string[]) =>
 	items.slice(0, 3).join(', ') + (items.length > 3 ? ` +${items.length - 3}` : '');
 
-const title = pageTitle('Skills e ferramentas de SEO e GEO');
+const title = pageTitle('Habilidades e ferramentas de SEO e GEO');
 const description =
-	'Skills e ferramentas de Ana Carolina Gomes em SEO, GEO, link building, Digital PR e automação com IA, além das certificações da área.';
+	'Habilidades, estratégias, ferramentas e certificações de Ana Carolina Gomes em SEO, GEO, link building, Digital PR e automação com IA.';
 const alternates = { en: '/skills/', pt: '/pt/skills/' };
 
+// Page + breadcrumb. The skills and certifications themselves are on the Person
+// (knowsAbout, hasCredential), printed on the About page.
 const schema = [
-	pageNode(Astro.site, { path: '/pt/skills/', name: 'Skills e ferramentas', description }),
+	pageNode(Astro.site, { path: '/pt/skills/', name: 'Habilidades e ferramentas', description }),
 	breadcrumb(Astro.site, [
 		['Início', '/pt/'],
-		['Skills', '/pt/skills/'],
+		['Habilidades', '/pt/skills/'],
 	]),
 ];
 ---
@@ -43,14 +45,15 @@ const schema = [
 		<Header alternates={alternates} />
 		<main id="main" class="page">
 			<header class="page-intro">
-	<h1>Skills e ferramentas</h1>
-	<p>
-		Minhas principais frentes de atuação, organizadas por área.{' '}
-		<span class="d-only">Para ver como aplico esse trabalho na prática, confira os</span>
-		<span class="m-only">Veja na prática nos</span>{' '}
-		<a href="/pt/case-studies/">projetos de SEO</a>.
-	</p>
-</header>
+				<h1>Habilidades e ferramentas</h1>
+				<p>
+					Áreas em que atuo, com as principais estratégias, ferramentas e conhecimentos que fazem
+					parte do meu trabalho.{' '}
+					<span class="d-only">Para conhecer alguns exemplos práticos, veja meus</span>
+					<span class="m-only">Veja exemplos práticos nos meus</span>{' '}
+					<a href="/pt/case-studies/">projetos de SEO</a>.
+				</p>
+			</header>
 
 			<!-- Phones: the same data as collapsible sections -->
 			<div class="m-sections m-only">
