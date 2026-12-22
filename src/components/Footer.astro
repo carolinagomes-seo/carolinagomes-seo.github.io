@@ -11,13 +11,30 @@ interface Props {
 
 const { compact = false, mobileGap = 40 } = Astro.props;
 const year = new Date().getFullYear();
-const links = NAV_LINKS.filter((link) => link.href !== '/contact/');
+const locale = Astro.currentLocale === 'pt' ? 'pt' : 'en';
+
+const navAria = locale === 'pt' ? 'Rodapé' : 'Footer';
+const ptNavLabels: Record<string, string> = {
+	'/about/': 'Sobre',
+	'/case-studies/': 'Estudos de caso',
+	'/skills/': 'Habilidades',
+	'/blog/': 'Blog',
+};
+
+const links = NAV_LINKS.filter((link) => link.href !== '/contact/').map((link) =>
+	locale === 'pt'
+		? {
+				href: `/pt${link.href}`,
+				label: ptNavLabels[link.href] ?? link.label,
+			}
+		: link,
+);
 ---
 
 <footer class:list={['site-footer', 'container', { compact }]} style={`--footer-gap: ${mobileGap}px`}>
 	<div class="inner">
 		<p>&copy; {year} {AUTHOR.name}</p>
-		<nav aria-label="Footer">
+		<nav aria-label={navAria}>
 			<ul>
 				{
 					links.map((link) => (
