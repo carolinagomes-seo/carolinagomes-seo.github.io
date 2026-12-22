@@ -14,7 +14,7 @@ interface Props {
 
 const { alternates } = Astro.props;
 
-const locale = Astro.currentLocale === 'pt' ? 'pt' : 'en';
+const locale = Astro.url.pathname.startsWith('/pt') ? 'pt' : 'en';
 
 const labels = {
 	en: {
