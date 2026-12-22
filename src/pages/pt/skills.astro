@@ -20,18 +20,16 @@ const certificationsIntro = getCertificationsIntro('pt');
 const areaSummary = (items: string[]) =>
 	items.slice(0, 3).join(', ') + (items.length > 3 ? ` +${items.length - 3}` : '');
 
-const title = pageTitle('Habilidades em SEO, GEO e Digital PR');
+const title = pageTitle('Skills e ferramentas de SEO e GEO');
 const description =
-	'Especialidades de Ana Carolina Gomes em SEO, GEO, link building, Digital PR e automação com IA, além das ferramentas e certificações da área.';
+	'Skills e ferramentas de Ana Carolina Gomes em SEO, GEO, link building, Digital PR e automação com IA, além das certificações da área.';
 const alternates = { en: '/skills/', pt: '/pt/skills/' };
 
-// Page + breadcrumb. The skills and certifications themselves are on the Person
-// (knowsAbout, hasCredential), printed on the About page.
 const schema = [
-	pageNode(Astro.site, { path: '/pt/skills/', name: 'Habilidades', description }),
+	pageNode(Astro.site, { path: '/pt/skills/', name: 'Skills e ferramentas', description }),
 	breadcrumb(Astro.site, [
 		['Início', '/pt/'],
-		['Habilidades', '/pt/skills/'],
+		['Skills', '/pt/skills/'],
 	]),
 ];
 ---
