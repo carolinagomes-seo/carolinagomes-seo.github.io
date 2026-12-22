@@ -51,10 +51,21 @@ const lastmods = contentDates();
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://carolinagomes-seo.github.io',
+	i18n: {
+		defaultLocale: 'en',
+		locales: ['en', { path: 'pt', codes: ['pt-BR', 'pt'] }],
+		routing: { prefixDefaultLocale: false },
+	},
 	integrations: [
 		sitemap({
+			i18n: {
+				defaultLocale: 'en',
+				locales: { en: 'en-US', pt: 'pt-BR' },
+			},
 			serialize(item) {
-				const lastmod = lastmods.get(new URL(item.url).pathname);
+				// versões em português usam a mesma data do post equivalente
+				const path = new URL(item.url).pathname.replace(/^\/pt/, '');
+				const lastmod = lastmods.get(path);
 				return lastmod ? { ...item, lastmod } : item;
 			},
 		}),
