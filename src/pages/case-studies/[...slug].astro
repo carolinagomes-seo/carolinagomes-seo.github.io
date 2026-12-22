@@ -5,18 +5,41 @@ import { render } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import { CASE_TYPE_LONG, caseUrl, getCaseStudies, hasPage } from '../../utils/cases';
+import { CASE_TYPE_LONG, caseUrl, getCaseStudies, hasPage, type CaseStudy } from '../../utils/cases';
 import { formatDate, isoDate } from '../../utils/date';
 import { readingDuration, readingTime, wordCount } from '../../utils/readingTime';
 import { absolute, authorRef, breadcrumb, caseStudiesNode, ids } from '../../utils/schema';
 import { pageTitle } from '../../utils/title';
 
 export async function getStaticPaths() {
-	const cases = (await getCaseStudies()).filter(hasPage);
-	return cases.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+	const cases = (await getCaseStudies('en')).filter(hasPage);
+	const ptCases = (await getCaseStudies('pt')).filter(hasPage);
+	const ptIds = new Set(ptCases.map((entry) => entry.id));
+
+	return cases.map((entry) => {
+		const match =
+			(entry.data.translationSlug && ptIds.has(entry.data.translationSlug)
+				? entry.data.translationSlug
+				: undefined) ??
+			ptCases.find((p) => p.data.translationSlug === entry.id)?.id ??
+			(ptIds.has(entry.id) ? entry.id : undefined);
+
+		const enPath = caseUrl(entry, 'en');
+		const alternates = match ? { en: enPath, pt: `/pt/case-studies/${match}/` } : undefined;
+
+		return {
+			params: { slug: entry.id },
+			props: { entry, alternates },
+		};
+	});
 }
 
-const { entry } = Astro.props;
+interface Props {
+	entry: CaseStudy;
+	alternates?: { en?: string; pt?: string };
+}
+
+const { entry, alternates } = Astro.props;
 const { Content } = await render(entry);
 const { title, seoTitle, description, metaDescription = description, metric, status, tools, pubDate, updatedDate, image, imageAlt, report } = entry.data;
 const type = CASE_TYPE_LONG[entry.data.type];
@@ -33,7 +56,7 @@ const share = shareImage
 	: { src: '/og-default.png', width: 1200, height: 630 };
 
 // Article + breadcrumb, added to the site graph
-const pageUrl = absolute(Astro.site, caseUrl(entry));
+const pageUrl = absolute(Astro.site, caseUrl(entry, 'en'));
 const schema = [
 	{
 		'@type': 'Article',
@@ -62,7 +85,7 @@ const schema = [
 	breadcrumb(Astro.site, [
 		['Home', '/'],
 		['Case studies', '/case-studies/'],
-		[title, caseUrl(entry)],
+		[title, caseUrl(entry, 'en')],
 	]),
 ];
 ---
@@ -80,10 +103,11 @@ const schema = [
 			type="article"
 			article={{ publishedTime: pubDate, modifiedTime: updatedDate ?? pubDate }}
 			schema={schema}
+			alternates={alternates}
 		/>
 	</head>
 	<body>
-		<Header />
+		<Header alternates={alternates} />
 		<main id="main" class="case">
 			<nav class="crumbs" aria-label="Breadcrumb">
 				<ol>
