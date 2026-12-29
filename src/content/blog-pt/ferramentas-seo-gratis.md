@@ -111,7 +111,7 @@ Trabalho com link building desde 2023, e esta é a rotina gratuita que eu usaria
 3. Use o Ahrefs Backlink Checker em dois ou três sites parecidos para encontrar páginas de recursos e blogs que também possam linkar para você.
 4. Antes de entrar em contato, abra cada site e confirme se é real e relevante. Nenhuma métrica gratuita substitui essa etapa.
 
-Se você quiser o processo completo, explico em [*O que é link building e como funciona?*](/pt/blog/what-is-link-building/).
+Se você quiser o processo completo, explico em [*O que é link building e como funciona?*](/pt/blog/o-que-e-link-building/).
 
 ## Quais são as melhores ferramentas gratuitas para analytics e relatórios?
 
@@ -180,7 +180,7 @@ Quando um limite gratuito travar uma tarefa que você executa toda semana, como 
 
 Comece hoje com Google Search Console e Bing Webmaster Tools, adicione Google Analytics 4 e PageSpeed Insights nesta semana e salve suas primeiras pontuações como linha de base. Depois, adicione Ahrefs Webmaster Tools e Screaming Frog quando estiver pronto para sua primeira auditoria.
 
-Está começando em SEO? Leia primeiro [*O que é SEO? Um guia simples e completo para iniciantes*](/pt/blog/what-is-seo/). Para ver como configurei essas ferramentas em um site real, leia [*Como construí um portfólio de SEO gratuito com Astro e GitHub Pages*](/pt/blog/how-i-built-my-seo-portfolio-site/).
+Está começando em SEO? Leia primeiro [*O que é SEO? Um guia simples e completo para iniciantes*](/pt/blog/o-que-e-seo/). Para ver como configurei essas ferramentas em um site real, leia [*Como construí um portfólio de SEO gratuito com Astro e GitHub Pages*](/pt/blog/como-criei-meu-portfolio-seo/).
 
 ## Fontes
 

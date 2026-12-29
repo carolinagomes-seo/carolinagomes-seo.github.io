@@ -158,7 +158,7 @@ O redesign teve seus próprios erros, quase todos por exagero. Adicionei cartõe
 
 ## Como configurei o SEO técnico e o schema?
 
-O site segue o mesmo checklist técnico que eu recomendaria a um cliente: fácil de rastrear, claro sobre quem está por trás e rápido. Se esses termos são novos para você, [meu guia de SEO para iniciantes](/pt/blog/what-is-seo/) explica o básico.
+O site segue o mesmo checklist técnico que eu recomendaria a um cliente: fácil de rastrear, claro sobre quem está por trás e rápido. Se esses termos são novos para você, [meu guia de SEO para iniciantes](/pt/blog/o-que-e-seo/) explica o básico.
 
 **Rastreamento e indexação**
 
@@ -221,7 +221,7 @@ A maior lição: defina seu nome e seu endereço antes de escrever qualquer cód
 12. **Planeje a entidade de autora e o schema primeiro**, já que eles definem o que precisa estar visível em cada página.
 13. **Reúna provas enquanto trabalha**, como números de antes e depois e capturas de tela, em vez de tentar reconstruir tudo depois.
 
-Quer ver as ferramentas gratuitas que configurei neste site e o que cada uma mostrou? Leia [*Ferramentas gratuitas de SEO em 2026: o stack que eu realmente uso*](/pt/blog/free-seo-tools/). E se quiser conversar sobre trabalho de SEO ou GEO, [entre em contato](/pt/contact/) ou [conecte-se comigo no LinkedIn](https://www.linkedin.com/in/anacpsg).
+Quer ver as ferramentas gratuitas que configurei neste site e o que cada uma mostrou? Leia [*Ferramentas gratuitas de SEO em 2026: o stack que eu realmente uso*](/pt/blog/ferramentas-seo-gratis/). E se quiser conversar sobre trabalho de SEO ou GEO, [entre em contato](/pt/contact/) ou [conecte-se comigo no LinkedIn](https://www.linkedin.com/in/anacpsg).
 
 ## FAQ
 

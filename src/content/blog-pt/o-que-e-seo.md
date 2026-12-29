@@ -197,7 +197,7 @@ Um plano simples para a primeira semana:
 - Revise o básico: title tag, meta description, subtítulos, nome e alt text das imagens, links internos e externos.
 - Faça a mesma pergunta ao ChatGPT ou ao Perplexity e compare sua página com as fontes citadas.
 
-Estou seguindo esses mesmos passos neste site. Para conhecer as ferramentas gratuitas que uso em cada etapa, leia [*Ferramentas gratuitas de SEO em 2026: o stack que eu realmente uso*](/pt/blog/free-seo-tools/).
+Estou seguindo esses mesmos passos neste site. Para conhecer as ferramentas gratuitas que uso em cada etapa, leia [*Ferramentas gratuitas de SEO em 2026: o stack que eu realmente uso*](/pt/blog/ferramentas-seo-gratis/).
 
 ## FAQ
 

@@ -1,6 +1,6 @@
 ---
 title: 'Como avaliar uma oportunidade de backlink (além de DR e DA)'
-seoTitle: 'Como avaliar um backlink (além de DR e DA)'
+seoTitle: 'Como avaliar oportunidades de backlink'
 description: 'Checklist prático para avaliar backlinks além de DR e DA: relevância, tráfego real, padrões editoriais, indexação, posicionamento, página de destino e custo.'
 pubDate: 2026-12-21
 updatedDate: 2026-12-22
@@ -45,7 +45,7 @@ Use DR ou DA apenas para ordenar uma lista longa de prospectos. Assim que o site
 
 ## O que verificar antes de aceitar um backlink?
 
-Uma boa oportunidade de backlink conecta uma página relevante e confiável a uma página útil do seu próprio site, a um custo razoável. Se você ainda está começando a entender como o link building se encaixa em uma campanha maior, leia primeiro [O que é link building e como funciona?](/pt/blog/what-is-link-building/).
+Uma boa oportunidade de backlink conecta uma página relevante e confiável a uma página útil do seu próprio site, a um custo razoável. Se você ainda está começando a entender como o link building se encaixa em uma campanha maior, leia primeiro [O que é link building e como funciona?](/pt/blog/o-que-e-link-building/).
 
 Este é o checklist de 7 passos que uso para avaliar prospectos antes de investir tempo ou orçamento.
 
@@ -76,7 +76,7 @@ Abra o site e leia de três a cinco artigos recentes. Você consegue identificar
 Procure por:
 
 - **Conteúdo original e bem editado**, escrito para pessoas, não resumos rasos produzidos em massa só para abrigar links.
-- **Autores claros e identidade de marca:** assinaturas reais, página "Sobre", dados de contato e entidades consistentes. São os mesmos sinais de confiança que o Google avalia no E-E-A-T, que detalho em [O que é SEO? Um guia simples e completo para iniciantes](/pt/blog/what-is-seo/).
+- **Autores claros e identidade de marca:** assinaturas reais, página "Sobre", dados de contato e entidades consistentes. São os mesmos sinais de confiança que o Google avalia no E-E-A-T, que detalho em [O que é SEO? Um guia simples e completo para iniciantes](/pt/blog/o-que-e-seo/).
 - **Hábitos saudáveis de links externos:** sites normais linkam para fora para citar fontes, estudos ou ferramentas realmente úteis. Sites em que quase todo post linka para uma página comercial diferente com texto âncora de correspondência exata geralmente estão vendendo inserções.
 
 ### 4. Confira posicionamento do link, texto âncora e atributos rel
@@ -102,7 +102,7 @@ Avaliar links não é só olhar para o site de origem. Observe a página do seu 
 - Ela está indexável, rápida e alinhada ao contexto do artigo que linka?
 - Ela realmente responde à necessidade de quem clica?
 
-Como aprendi ao construir meu próprio site (veja [Como construí um portfólio de SEO gratuito com Astro e GitHub Pages](/pt/blog/how-i-built-my-seo-portfolio-site/)), estrutura limpa, entidades claras e conteúdo útil precisam vir primeiro. Se a página de destino estiver fraca, melhore-a antes de buscar links para ela.
+Como aprendi ao construir meu próprio site (veja [Como construí um portfólio de SEO gratuito com Astro e GitHub Pages](/pt/blog/como-criei-meu-portfolio-seo/)), estrutura limpa, entidades claras e conteúdo útil precisam vir primeiro. Se a página de destino estiver fraca, melhore-a antes de buscar links para ela.
 
 ### 7. Compare o custo de aquisição com o valor estratégico
 
@@ -143,7 +143,7 @@ Anotar os domínios rejeitados economiza horas ao longo de um trimestre, princip
 
 Sim. Você consegue rodar quase todo este checklist sem uma suíte paga de SEO, especialmente se estiver avaliando uma lista gerenciável de prospectos. Ferramentas pagas agilizam a filtragem em massa, mas a revisão manual pega o que as métricas deixam passar.
 
-Veja uma rotina gratuita rápida (para o stack completo, confira [Ferramentas gratuitas de SEO em 2026: o stack que eu realmente uso](/pt/blog/free-seo-tools/)):
+Veja uma rotina gratuita rápida (para o stack completo, confira [Ferramentas gratuitas de SEO em 2026: o stack que eu realmente uso](/pt/blog/ferramentas-seo-gratis/)):
 
 1. **Verifique a indexação no Google:** pesquise `site:example.com` para ver se os posts recentes estão indexados e quais temas dominam as páginas.
 2. **Faça uma checagem rápida de backlinks:** cole o domínio no Backlink Checker gratuito do Ahrefs para ver uma amostra de quem linka para ele e se a autoridade parece natural.
@@ -174,7 +174,7 @@ Quando você já tem um checklist, avaliar um site leva cerca de dois a cinco mi
 
 Comece montando uma folha simples de avaliação com os sete critérios acima e aplique-a nos seus próximos dez prospectos. Você vai notar rapidamente quantos sites de DR alto falham em checagens básicas de tráfego e qualidade editorial, e quantos sites menores e relevantes passam despercebidos.
 
-Se quiser ver como essa avaliação se encaixa em um fluxo completo de off-page, leia [O que é link building e como funciona?](/pt/blog/what-is-link-building/) ou [conecte-se comigo no LinkedIn](https://www.linkedin.com/in/anacpsg/) para trocar ideias.
+Se quiser ver como essa avaliação se encaixa em um fluxo completo de off-page, leia [O que é link building e como funciona?](/pt/blog/o-que-e-link-building/) ou [conecte-se comigo no LinkedIn](https://www.linkedin.com/in/anacpsg/) para trocar ideias.
 
 ## Fontes
 

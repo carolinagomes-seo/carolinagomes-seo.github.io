@@ -37,13 +37,13 @@ O recurso agiliza a verificação inicial, mas não substitui um diagnóstico co
 
 ## Como fazer a mesma verificação manualmente (e de graça)
 
-Se o Ask Advisor ainda não estiver disponível na sua conta, você pode seguir o fluxo recomendado pelo Google em cinco minutos usando as ferramentas gratuitas listadas em [Ferramentas gratuitas de SEO em 2026: o stack que eu realmente uso](/pt/blog/free-seo-tools/):
+Se o Ask Advisor ainda não estiver disponível na sua conta, você pode seguir o fluxo recomendado pelo Google em cinco minutos usando as ferramentas gratuitas listadas em [Ferramentas gratuitas de SEO em 2026: o stack que eu realmente uso](/pt/blog/ferramentas-seo-gratis/):
 
 1. Abra o Google Search Console e acesse o relatório de **Desempenho**.
 2. Ative a opção **Comparar** para comparar o período da queda com o período anterior (ou com o mesmo período do ano passado).
 3. Filtre pelas principais consultas que perderam cliques e impressões e confira a **posição média**. Uma posição média estável combinada com menos impressões geralmente aponta para menor demanda de busca; já uma queda na posição aponta para problema de ranqueamento ou do site.
 4. Pesquise exatamente essas consultas no **Google Trends**, definindo o país e o período desejados, para ver se o interesse geral foi na mesma direção.
-5. Se o interesse de busca se manteve estável ou subiu enquanto seu tráfego caiu, vá direto para uma auditoria técnica, de conteúdo ou de ranqueamento (veja [O que é SEO? Um guia simples e completo para iniciantes](/pt/blog/what-is-seo/)).
+5. Se o interesse de busca se manteve estável ou subiu enquanto seu tráfego caiu, vá direto para uma auditoria técnica, de conteúdo ou de ranqueamento (veja [O que é SEO? Um guia simples e completo para iniciantes](/pt/blog/o-que-e-seo/)).
 
 ## Por que isso importa
 

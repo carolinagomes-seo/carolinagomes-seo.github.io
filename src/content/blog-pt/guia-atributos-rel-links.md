@@ -1,6 +1,6 @@
 ---
 title: 'Nofollow, sponsored ou UGC? Um guia rápido sobre atributos rel de links'
-seoTitle: 'Nofollow, sponsored ou UGC: quando usar cada atributo'
+seoTitle: 'Quando usar cada atributo no SEO'
 description: 'Entenda o que nofollow, sponsored e ugc sinalizam ao Google, quando usar cada um e como esses links podem gerar tráfego e ampliar a visibilidade da marca.'
 pubDate: 2026-12-22
 updatedDate: 2026-12-22

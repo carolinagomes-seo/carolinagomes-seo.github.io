@@ -1,6 +1,6 @@
 // @ts-check
 
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,9 +34,12 @@ function contentDates() {
 	const dates = new Map();
 	for (const [folder, base] of [
 		['blog', '/blog/'],
+		['blog-pt', '/pt/blog/'],
 		['case-studies', '/case-studies/'],
+		['case-studies-pt', '/pt/case-studies/'],
 	]) {
 		const dir = new URL(`./src/content/${folder}/`, import.meta.url);
+		if (!existsSync(dir)) continue;
 		for (const file of readdirSync(dir).filter((f) => f.endsWith('.md'))) {
 			const frontmatter = readFileSync(new URL(file, dir), 'utf8').split(/^---\s*$/m)[1] ?? '';
 			const field = (/** @type {string} */ name) => frontmatter.match(new RegExp(`^${name}:\\s*['"]?([\\d-]+)`, 'm'))?.[1];
@@ -58,14 +61,9 @@ export default defineConfig({
 	},
 	integrations: [
 		sitemap({
-			i18n: {
-				defaultLocale: 'en',
-				locales: { en: 'en-US', pt: 'pt-BR' },
-			},
 			serialize(item) {
-				// versões em português usam a mesma data do post equivalente
-				const path = new URL(item.url).pathname.replace(/^\/pt/, '');
-				const lastmod = lastmods.get(path);
+				const pathname = new URL(item.url).pathname;
+				const lastmod = lastmods.get(pathname);
 				return lastmod ? { ...item, lastmod } : item;
 			},
 		}),

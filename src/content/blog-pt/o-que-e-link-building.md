@@ -27,7 +27,7 @@ translationSlug: 'what-is-link-building'
 
 Os links ajudam os buscadores a encontrar suas páginas, sinalizam que outras pessoas confiam em você, trazem visitantes reais e ajudam ferramentas de IA a conectar a sua marca ao seu tema. Conteúdo e SEO técnico deixam uma página boa. Os links são o jeito do restante da web confirmar isso.
 
-- **Descoberta.** Os crawlers dos buscadores navegam pela web seguindo links. Uma página nova sem nenhum link apontando para ela é difícil de encontrar. Se você está começando com rastreamento e indexação, vale começar por [*O que é SEO?*](/pt/blog/what-is-seo/).
+- **Descoberta.** Os crawlers dos buscadores navegam pela web seguindo links. Uma página nova sem nenhum link apontando para ela é difícil de encontrar. Se você está começando com rastreamento e indexação, vale começar por [*O que é SEO?*](/pt/blog/o-que-e-seo/).
 - **Confiança.** Um link de um site respeitado na sua área funciona como uma recomendação. É por isso que o Google trata links feitos apenas para manipular o ranqueamento como spam: links reais têm peso porque são conquistados.
 - **Tráfego.** Um link em um artigo popular leva leitores para o seu site, mesmo quando não transmite autoridade de ranqueamento.
 - **Sinais de marca para IA.** Ferramentas de IA montam respostas com base no que a web diz sobre um tema. Quando sites respeitados citam e linkam a sua marca, fica mais fácil para essas ferramentas associar o seu nome à sua especialidade.
@@ -143,7 +143,7 @@ Meça o link building em duas camadas: os próprios links e o que eles mudaram n
 | Tráfego de referência | Se as pessoas realmente clicam nos links | Google Analytics |
 | Menções à marca e citações em IA | Se a marca está entrando na conversa do setor | Verificações manuais em ferramentas de IA e alertas para o nome da marca |
 
-Você pode acompanhar a maioria dessas métricas com ferramentas gratuitas; explico como no [meu guia de ferramentas gratuitas de SEO](/pt/blog/free-seo-tools/).
+Você pode acompanhar a maioria dessas métricas com ferramentas gratuitas; explico como no [meu guia de ferramentas gratuitas de SEO](/pt/blog/ferramentas-seo-gratis/).
 
 Dê tempo ao processo. Links geralmente levam semanas ou meses para refletir no ranqueamento, então compare os resultados ao longo de um trimestre, não de uma semana. É também por isso que reviso o custo por link e a qualidade trimestralmente, e não a cada publicação.
 

@@ -35,13 +35,14 @@ export const pageNode = (
 	},
 ) => {
 	const url = absolute(site, path);
+	const inLanguage = path === '/pt' || path.startsWith('/pt/') ? 'pt-BR' : 'en';
 	return {
 		'@type': type,
 		'@id': `${url}#webpage`,
 		url,
 		name,
 		...(description ? { description } : {}),
-		inLanguage: 'en',
+		inLanguage,
 		isPartOf: { '@id': ids(site).website },
 		about: { '@id': ids(site).person },
 		...extra,
@@ -50,20 +51,27 @@ export const pageNode = (
 
 // The Blog, short form. Posts add it so their isPartOf resolves on the same page;
 // the blog index extends it with the description and the post list.
-export const blogNode = (site: URL | undefined) => ({
-	'@type': 'Blog',
-	'@id': ids(site).blog,
-	url: absolute(site, '/blog/'),
-	name: 'Blog',
-	inLanguage: 'en',
-	isPartOf: { '@id': ids(site).website },
-	author: { '@id': ids(site).person },
-	publisher: { '@id': ids(site).person },
-});
+export const blogNode = (site: URL | undefined, locale: 'en' | 'pt' = 'en') => {
+	const path = locale === 'pt' ? '/pt/blog/' : '/blog/';
+	return {
+		'@type': 'Blog',
+		'@id': locale === 'pt' ? `${absolute(site, path)}#blog` : ids(site).blog,
+		url: absolute(site, path),
+		name: 'Blog',
+		inLanguage: locale === 'pt' ? 'pt-BR' : 'en',
+		isPartOf: { '@id': ids(site).website },
+		author: { '@id': ids(site).person },
+		publisher: { '@id': ids(site).person },
+	};
+};
 
 // The case studies list page, short form, so a case study's isPartOf resolves on the same page
-export const caseStudiesNode = (site: URL | undefined) =>
-	pageNode(site, { path: '/case-studies/', name: 'Case studies', type: 'CollectionPage' });
+export const caseStudiesNode = (site: URL | undefined, locale: 'en' | 'pt' = 'en') =>
+	pageNode(site, {
+		path: locale === 'pt' ? '/pt/case-studies/' : '/case-studies/',
+		name: locale === 'pt' ? 'Projetos' : 'Case studies',
+		type: 'CollectionPage',
+	});
 
 // The full Person entity (printed once on every page by SchemaGraph.astro)
 export async function personNode(site: URL | undefined) {
