@@ -98,8 +98,8 @@ const latest = (await getPosts('en')).slice(0, 2);
 						alt="Ana Carolina Gomes, SEO & GEO Specialist"
 						width={456}
 						height={528}
-						widths={[416, 456, 768, 912, 1200]}
-						sizes="(max-width: 1023px) calc(100vw - 96px), (min-width: 1600px) 456px, (min-width: 1280px) 416px, 360px"
+						widths={[320, 416, 456, 720, 912]}
+						sizes="(max-width: 1023px) 320px, (min-width: 1600px) 456px, (min-width: 1280px) 416px, 360px"
 						loading="eager"
 						fetchpriority="high"
 					/>
@@ -689,15 +689,15 @@ const latest = (await getPosts('en')).slice(0, 2);
 	/* ---------- Tablet (768–1023px) ---------- */
 	@media (max-width: 1023px) {
 		.hero {
-			grid-template-columns: 1fr;
-			gap: 48px;
+			grid-template-columns: minmax(0, 1fr) clamp(240px, 32vw, 320px);
+			gap: 40px;
+			padding-top: 64px;
 		}
 
 		.portrait {
 			width: 100%;
 			height: auto;
-			aspect-ratio: 4 / 3;
-			max-height: 480px;
+			aspect-ratio: 5 / 6;
 		}
 
 		.block,
