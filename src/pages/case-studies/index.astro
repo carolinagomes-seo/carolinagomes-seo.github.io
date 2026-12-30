@@ -11,6 +11,7 @@ const cases = await getCaseStudies();
 const title = pageTitle('SEO and Digital PR case studies');
 const description =
 	'SEO case studies by Ana Carolina Gomes: link building and Digital PR across international markets, AI-assisted workflows, and course and personal projects.';
+const alternates = { en: '/case-studies/', pt: '/pt/case-studies/' };
 
 // Filter buttons, with counts from the data
 const filters = [
@@ -21,6 +22,7 @@ const filters = [
 		count: cases.filter((entry) => entry.data.type === value).length,
 	})),
 ];
+
 
 // CollectionPage listing the cases that have their own page, + breadcrumb
 const schema = [
@@ -51,10 +53,10 @@ const schema = [
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} schema={schema} />
+		<BaseHead title={title} description={description} schema={schema} alternates={alternates} />
 	</head>
 	<body>
-		<Header />
+		<Header alternates={alternates} />
 		<main id="main" class="page">
 			<header class="page-intro">
 				<h1>Case studies</h1>
