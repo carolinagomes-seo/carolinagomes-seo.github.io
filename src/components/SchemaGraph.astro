@@ -12,9 +12,10 @@ interface Props {
 
 const { nodes = [] } = Astro.props;
 const { person, website } = ids(Astro.site);
+const locale = Astro.url.pathname === '/pt' || Astro.url.pathname.startsWith('/pt/') ? 'pt' : 'en';
 
 const personSchema = {
-	...(await personNode(Astro.site)),
+	...(await personNode(Astro.site, locale)),
 	knowsLanguage: AUTHOR.knowsLanguage,
 };
 

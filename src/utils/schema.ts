@@ -1,5 +1,5 @@
 // Helpers for the JSON-LD graph printed by SchemaGraph.astro
-import { AUTHOR, BLOG_ID, EDUCATION, LANGUAGES, PERSON_ID, WEBSITE_ID } from '../data/author';
+import { BLOG_ID, PERSON_ID, WEBSITE_ID, getAuthor, getEducation, getLanguages, type Locale } from '../data/author';
 
 const FALLBACK_SITE = new URL('https://carolinagomes-seo.github.io');
 
@@ -74,28 +74,31 @@ export const caseStudiesNode = (site: URL | undefined, locale: 'en' | 'pt' = 'en
 	});
 
 // The full Person entity (printed once on every page by SchemaGraph.astro)
-export async function personNode(site: URL | undefined) {
+export async function personNode(site: URL | undefined, locale: Locale = 'en') {
+	const author = getAuthor(locale);
+	const education = getEducation(locale);
+	const languages = getLanguages(locale);
 	return {
 		'@type': 'Person',
 		'@id': ids(site).person,
-		name: AUTHOR.name,
-		alternateName: AUTHOR.alternateName,
-		url: absolute(site, AUTHOR.aboutUrl),
-		image: absolute(site, AUTHOR.photoUrl),
-		jobTitle: AUTHOR.jobTitle,
-		description: AUTHOR.shortBio,
-		address: { '@type': 'PostalAddress', ...AUTHOR.address },
+		name: author.name,
+		alternateName: author.alternateName,
+		url: absolute(site, author.aboutUrl),
+		image: absolute(site, author.photoUrl),
+		jobTitle: author.jobTitle,
+		description: author.shortBio,
+		address: { '@type': 'PostalAddress', ...author.address },
 		// Facts shown on the About page
-		alumniOf: { '@type': 'CollegeOrUniversity', name: EDUCATION.school },
-		knowsLanguage: LANGUAGES.map((language) => language.name),
-		knowsAbout: AUTHOR.knowsAbout,
-		hasCredential: AUTHOR.credentials.map((cert) => ({
+		alumniOf: { '@type': 'CollegeOrUniversity', name: education.school },
+		knowsLanguage: languages.map((language) => language.name),
+		knowsAbout: author.knowsAbout,
+		hasCredential: author.credentials.map((cert) => ({
 			'@type': 'EducationalOccupationalCredential',
 			name: cert.name,
 			...(cert.url ? { url: cert.url } : {}),
 			recognizedBy: { '@type': 'Organization', name: cert.issuer },
 		})),
-		sameAs: [AUTHOR.linkedinUrl],
+		sameAs: [author.linkedinUrl],
 	};
 }
 

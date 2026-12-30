@@ -180,12 +180,12 @@ if (faq.length > 0) {
 					</span>
 				</a>
 				<p class="dates">
-					{labels.published} <time datetime={isoDate(pubDate)}>{formatDate(pubDate, 'short', locale)}</time> · {minutes} {labels.minRead}
+					{labels.published} <time datetime={isoDate(pubDate)}>{formatDate(pubDate, locale === 'pt' ? 'long' : 'short', locale)}</time> · {minutes} {labels.minRead}
 					{
-						updatedDate && (
+						updatedDate && isoDate(updatedDate) !== isoDate(pubDate) && (
 							<>
 								{' '}
-								· {labels.updated} <time datetime={isoDate(updatedDate)}>{formatDate(updatedDate, 'short', locale)}</time>
+								· {labels.updated} <time datetime={isoDate(updatedDate)}>{formatDate(updatedDate, locale === 'pt' ? 'long' : 'short', locale)}</time>
 							</>
 						)
 					}

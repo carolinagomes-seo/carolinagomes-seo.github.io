@@ -7,7 +7,7 @@ category: 'Off-page SEO'
 image: '../../assets/blank-white-hang-tag-dark-gray-fabric.jpg'
 imageAlt: 'Blank white rectangular hang tag with string on dark gray textured fabric'
 imageCredit: 'Andrzej Gdula on Unsplash'
-imageCreditUrl: '[https://unsplash.com/@andrzejgdula](https://unsplash.com/@andrzejgdula)'
+imageCreditUrl: 'https://unsplash.com/@andrzejgdula'
 draft: false
 ---
 
@@ -17,9 +17,9 @@ draft: false
 
 When a website links out to another domain, it can add a `rel` value inside the HTML anchor tag to qualify the link for search engines:
 
-```html
+~~~html
 <a href="https://example.com/guide" rel="sponsored">Example guide</a>
-```
+~~~
 
 | Attribute | What it signals to Google | Common examples | Passes ranking value? |
 | --- | --- | --- | --- |

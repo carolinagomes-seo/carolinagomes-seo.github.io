@@ -1,6 +1,6 @@
 // The author: one source for the visible byline, author box and the Person schema
 import portrait from '../assets/ana-carolina-gomes-color.jpg';
-import { CERTIFICATIONS, SKILL_AREAS } from './skills';
+import { CERTIFICATIONS, SKILL_AREAS, getSkillAreas } from './skills';
 
 export type Locale = 'en' | 'pt';
 
@@ -32,9 +32,10 @@ const AUTHOR_PT = {
 	jobTitle: 'Especialista em SEO e GEO',
 	location: 'Belo Horizonte, Brasil',
 	shortBio:
-		'Quase quatro anos em SEO atuando com conteúdo, on-page e off-page, principalmente em mercados internacionais altamente competitivos, com foco em link building e Digital PR.',
+		'Quase quatro anos de experiência em SEO, atuando com conteúdo, on-page e off-page — principalmente em mercados internacionais altamente competitivos, com foco em link building e Digital PR.',
 	aboutUrl: '/pt/about/',
 	caseStudiesUrl: '/pt/case-studies/',
+	knowsAbout: [...new Set(getSkillAreas('pt').flatMap((area) => [area.title, ...area.items]))],
 };
 
 export function getAuthor(locale: Locale = 'en') {
