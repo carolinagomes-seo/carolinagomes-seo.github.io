@@ -76,7 +76,7 @@ const toc = headings.filter((h) => h.depth === 2);
 const minutes = readingTime(post.body);
 
 // Social / schema image: a 1200px JPG of the cover
-const shareImage = await getImage({ src: image, width: 1200, format: 'jpg' });
+const shareImage = await getImage({ src: image, width: 1200, format: 'jpg', quality: 78 });
 const shareWidth = Number(shareImage.attributes.width);
 const shareHeight = Number(shareImage.attributes.height);
 
@@ -196,8 +196,10 @@ if (faq.length > 0) {
 				<Image
 					src={image}
 					alt={imageAlt}
-					widths={[680, 1088, 1200, 1600, 2176]}
+					width={1200}
+					widths={[680, 1088, 1200, 1600]}
 					sizes="(min-width: 1600px) 1200px, (min-width: 1280px) 1088px, (min-width: 1024px) calc(100vw - 128px), (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)"
+					quality={78}
 					loading="eager"
 					fetchpriority="high"
 				/>
@@ -486,7 +488,7 @@ if (faq.length > 0) {
 		font-weight: 500;
 		line-height: 1.5;
 	}
-	
+
 	.box-text .box-links {
 		display: flex;
 		flex-wrap: wrap;

@@ -213,8 +213,10 @@ const latest = (await getPosts('pt')).slice(0, 2);
 												class="note-img"
 												src={post.data.image}
 												alt=""
+												width={208}
 												widths={[160, 208, 320, 416]}
 												sizes="(max-width: 1023px) 160px, 208px"
+												quality={80}
 												loading="lazy"
 											/>
 											<div class="note-text">

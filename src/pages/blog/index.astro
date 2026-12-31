@@ -111,8 +111,10 @@ const schema = [
 										class="post-img"
 										src={post.data.image}
 										alt=""
+										width={208}
 										widths={[88, 176, 208, 264, 416]}
 										sizes="(max-width: 767px) 88px, 208px"
+										quality={80}
 										loading={i === 0 ? 'eager' : 'lazy'}
 									/>
 									<div class="post-text">
