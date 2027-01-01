@@ -14,7 +14,10 @@ const plain = (markdown: string) =>
 		.trim();
 
 export function extractFaq(markdown = ''): FaqItem[] {
-	const section = markdown.match(/^##\s+(?:FAQ|Frequently asked questions)\s*$([\s\S]*?)(?=^##\s|$(?![\s\S]))/im);
+	const normalized = markdown.replace(/\r\n?/g, '\n');
+	const section = normalized.match(
+		/^##\s+(?:FAQ|Frequently asked questions|Perguntas frequentes)\s*$([\s\S]*?)(?=^##\s|^(?:---+|\*\*\*+|___+)\s*$|$(?![\s\S]))/im,
+	);
 	if (!section) return [];
 
 	return section[1]

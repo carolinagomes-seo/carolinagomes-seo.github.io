@@ -1,6 +1,6 @@
 ---
-// Layout for every blog post: breadcrumb, title, byline, cover, table of contents, author box
-// and the BlogPosting schema. Author details come from src/data/author.ts, so the visible
+// Layout for every blog post: breadcrumb, title, byline, cover, table of contents, related posts,
+// author box and the BlogPosting schema. Author details come from src/data/author.ts, so the visible
 // byline and the JSON-LD always match.
 // Bilingual: the language comes from the URL (/pt/... = Brazilian Portuguese, else English).
 import type { MarkdownHeading } from 'astro';
@@ -10,7 +10,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getAuthor } from '../data/author';
 import { formatDate, isoDate } from '../utils/date';
-import { postUrl, type Post } from '../utils/posts';
+import { getRelatedPosts, postUrl, type Post } from '../utils/posts';
 import { pageTitle } from '../utils/title';
 import { readingDuration, readingTime, wordCount } from '../utils/readingTime';
 import { extractFaq } from '../utils/faq';
@@ -47,6 +47,7 @@ const labels = {
 		minRead: 'min read',
 		onThisPage: 'On this page',
 		photo: 'Photo',
+		relatedPosts: 'Related articles',
 		aboutAuthor: 'About the author',
 		writtenBy: 'Written by',
 		aboutMe: 'About me',
@@ -63,6 +64,7 @@ const labels = {
 		minRead: 'min de leitura',
 		onThisPage: 'Neste artigo',
 		photo: 'Foto',
+		relatedPosts: 'Artigos relacionados',
 		aboutAuthor: 'Sobre a autora',
 		writtenBy: 'Escrito por',
 		aboutMe: 'Sobre mim',
@@ -74,6 +76,7 @@ const labels = {
 
 const toc = headings.filter((h) => h.depth === 2);
 const minutes = readingTime(post.body);
+const relatedPosts = await getRelatedPosts(post, locale, 3);
 
 // Social / schema image: a 1200px JPG of the cover
 const shareImage = await getImage({ src: image, width: 1200, format: 'jpg', quality: 78 });
@@ -239,6 +242,26 @@ if (faq.length > 0) {
 					<slot />
 				</article>
 			</div>
+
+			{
+				relatedPosts.length > 0 && (
+					<section class="related" aria-labelledby="related-heading">
+						<h2 id="related-heading">{labels.relatedPosts}</h2>
+						<ul>
+							{relatedPosts.map((item) => (
+								<li>
+									<a class="related-link" href={postUrl(item, locale)}>
+										<span class="related-meta">
+											{item.data.category} · {readingTime(item.body)} {labels.minRead}
+										</span>
+										<span class="related-title">{item.data.title}</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					</section>
+				)
+			}
 
 			<aside class="author-box" aria-label={labels.aboutAuthor}>
 				<Image src={author.photo} alt="" width={80} height={80} densities={[1, 2, 3]} />
@@ -427,13 +450,72 @@ if (faq.length > 0) {
 		text-decoration-thickness: 1px;
 	}
 
+	/* ---------- Related posts ---------- */
+	.related {
+		max-width: var(--prose);
+		margin: 64px auto 0;
+		padding-top: 32px;
+		border-top: 1px solid var(--line);
+	}
+
+	.related h2 {
+		margin: 0 0 16px;
+		color: var(--ink);
+		font-size: 20px;
+		font-weight: 500;
+		letter-spacing: -0.01em;
+	}
+
+	.related ul {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.related li {
+		border-bottom: 1px solid var(--line-soft);
+	}
+
+	.related li:last-child {
+		border-bottom: 0;
+	}
+
+	.related-link {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding: 16px 0;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.related-meta {
+		color: var(--meta);
+		font-size: 13px;
+		line-height: 1.4;
+	}
+
+	.related-title {
+		color: var(--ink);
+		font-size: 18px;
+		font-weight: 500;
+		line-height: 1.35;
+		text-underline-offset: 4px;
+	}
+
+	.related-link:hover .related-title {
+		text-decoration: underline;
+	}
+
 	/* ---------- Author box ---------- */
 	.author-box {
 		display: grid;
 		grid-template-columns: 80px minmax(0, 1fr);
 		gap: 24px;
 		max-width: var(--prose);
-		margin: 64px auto 0;
+		margin: 48px auto 0;
 		padding: 32px;
 		border-radius: 20px;
 		background: var(--surface);
@@ -507,6 +589,7 @@ if (faq.length > 0) {
 	@media (max-width: 1023px) {
 
 		.body,
+		.related,
 		.author-box {
 			max-width: none;
 		}
@@ -524,6 +607,10 @@ if (faq.length > 0) {
 		.cover :global(img) {
 			height: auto;
 			aspect-ratio: 16 / 10;
+		}
+
+		.related-title {
+			font-size: 16px;
 		}
 
 		.author-box {

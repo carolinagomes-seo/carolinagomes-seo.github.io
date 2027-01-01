@@ -3,7 +3,7 @@ title: 'SEO para pequenas empresas: o que priorizar para gerar clientes'
 seoTitle: 'SEO para pequenas empresas na prática'
 description: 'Aprenda o que priorizar em SEO para pequenas empresas no Brasil: base técnica, Google Perfil da Empresa, busca com IA e plano de 30 dias.'
 pubDate: 2026-12-31
-category: 'SEO'
+category: 'SEO básico'
 tags:
   - 'SEO para pequenas empresas'
   - 'SEO local'

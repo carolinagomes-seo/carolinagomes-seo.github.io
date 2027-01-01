@@ -3,7 +3,7 @@ title: 'SEO for Small Businesses: What Actually Moves the Needle'
 seoTitle: 'SEO for Small Businesses: Action Plan'
 description: 'Learn how SEO for small businesses works across Google and AI search: local SEO, technical basics, money pages, links, and a 30-day plan.'
 pubDate: 2026-12-31
-category: 'SEO'
+category: 'SEO basics'
 tags:
   - 'Small Business SEO'
   - 'Local SEO'
@@ -174,7 +174,3 @@ No—a local plumber, specialty dental clinic, or regional accounting firm can w
 ### Do I need a separate strategy for AI search and GEO?
 
 You do not need a separate playbook or specialized technical hacks. Focus on clear entity information, crawlable text, honest reviews, concrete details like pricing and process, and verifiable expertise—the exact foundations that already perform well in traditional search also make your business easier for AI search tools to understand and cite.
-
----
-
-*If you want a practical audit of your current site, local visibility, and AI search readiness without an enterprise retainer, you can [reach out through my contact page](/contact/) to discuss your priorities.*
