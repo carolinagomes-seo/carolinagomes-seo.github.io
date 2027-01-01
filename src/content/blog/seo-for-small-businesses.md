@@ -1,6 +1,6 @@
 ---
-title: 'SEO for Small Businesses: What Actually Moves the Needle'
-seoTitle: 'SEO for Small Businesses: Action Plan'
+title: 'SEO for small businesses: what actually moves the needle'
+seoTitle: 'SEO for small businesses: action plan'
 description: 'Learn how SEO for small businesses works across Google and AI search: local SEO, technical basics, money pages, links, and a 30-day plan.'
 pubDate: 2026-12-31
 category: 'SEO basics'

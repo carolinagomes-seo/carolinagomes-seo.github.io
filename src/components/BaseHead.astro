@@ -28,6 +28,8 @@ const locale = Astro.url.pathname.startsWith('/pt') ? 'pt' : 'en';
 const author = getAuthor(locale);
 const ogLocale = locale === 'pt' ? 'pt_BR' : 'en_US';
 const ogLocaleAlternate = locale === 'pt' ? 'en_US' : 'pt_BR';
+const rssHref = locale === 'pt' ? 'pt/rss.xml' : 'rss.xml';
+const rssTitle = locale === 'pt' ? `${SITE_TITLE} (PT-BR)` : SITE_TITLE;
 
 const DEFAULT_IMAGE = '/og-default.png';
 const {
@@ -96,7 +98,7 @@ const googleVerification = '3fV4GH4Urk2x1QbUafsUUqzSzxA3oyUl7zXSgfxMmOE';
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="sitemap" href="/sitemap-index.xml" />
-<link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL('rss.xml', site)} />
+<link rel="alternate" type="application/rss+xml" title={rssTitle} href={new URL(rssHref, site)} />
 
 <!-- Self-hosted font, preloaded -->
 <Font

@@ -31,14 +31,16 @@ export const GET: APIRoute = async ({ site }) => {
 		entries.push({ path: routeFromFile(file) });
 	}
 
-	// Blog posts and case studies: lastmod = updatedDate, else pubDate (YYYY-MM-DD).
+	// Blog posts and case studies (EN and PT-BR): lastmod = updatedDate, else pubDate (YYYY-MM-DD).
 	// Other pages get no lastmod rather than a made-up date.
-	for (const post of await getPosts()) {
-		entries.push({ path: postUrl(post), lastmod: isoDate(post.data.updatedDate ?? post.data.pubDate) });
-	}
-	// Only published cases with their own page (in-progress cases without a body have none)
-	for (const entry of (await getCaseStudies()).filter(hasPage)) {
-		entries.push({ path: caseUrl(entry), lastmod: isoDate(entry.data.updatedDate ?? entry.data.pubDate) });
+	for (const locale of ['en', 'pt'] as const) {
+		for (const post of await getPosts(locale)) {
+			entries.push({ path: postUrl(post, locale), lastmod: isoDate(post.data.updatedDate ?? post.data.pubDate) });
+		}
+		// Only published cases with their own page (in-progress cases without a body have none)
+		for (const entry of (await getCaseStudies(locale)).filter(hasPage)) {
+			entries.push({ path: caseUrl(entry, locale), lastmod: isoDate(entry.data.updatedDate ?? entry.data.pubDate) });
+		}
 	}
 
 	entries.sort((a, b) => a.path.localeCompare(b.path));

@@ -57,14 +57,7 @@ const share = shareImage
 
 // Article + breadcrumb, added to the site graph
 const pageUrl = absolute(Astro.site, caseUrl(entry, 'pt'));
-const collectionUrl = absolute(Astro.site, '/pt/case-studies/');
-const ptCaseStudiesNode = {
-	...caseStudiesNode(Astro.site),
-	'@id': `${collectionUrl}#collection`,
-	url: collectionUrl,
-	name: 'Projetos',
-	inLanguage: 'pt-BR',
-};
+const ptCaseStudiesNode = caseStudiesNode(Astro.site, 'pt');
 
 const schema = [
 	{

@@ -92,7 +92,7 @@ const schema = [
 			</div>
 
 			<!-- Opens inline (never over the posts). Hidden until opened or until ?topics= is set. -->
-			<div id="topics-panel" class="panel" role="group" aria-label="Filtrar artigos por tópico" hidden>
+			<div id="topics-panel" class="panel" role="group" aria-label="Filtrar artigos por categoria" hidden>
 				{
 					topics.map((topic) => (
 						<button class="topic" type="button" aria-pressed="false" data-topic={topic.slug}>
@@ -178,7 +178,7 @@ const schema = [
 					clearParts.forEach((el) => (el.hidden = selected.size === 0));
 					if (countLabel) {
 						countLabel.hidden = selected.size === 0;
-						countLabel.textContent = `(${selected.size} ${selected.size === 1 ? 'selecionado' : 'selecionados'})`;
+						countLabel.textContent = `(${selected.size} ${selected.size === 1 ? 'selecionada' : 'selecionadas'})`;
 					}
 					let shown = 0;
 					rows.forEach((row) => {

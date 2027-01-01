@@ -1,5 +1,5 @@
 // Helpers for the JSON-LD graph printed by SchemaGraph.astro
-import { BLOG_ID, PERSON_ID, WEBSITE_ID, getAuthor, getEducation, getLanguages, type Locale } from '../data/author';
+import { BLOG_ID, PERSON_ID, WEBSITE_ID, getAuthor, getEducation, type Locale } from '../data/author';
 
 const FALLBACK_SITE = new URL('https://carolinagomes-seo.github.io');
 
@@ -77,7 +77,6 @@ export const caseStudiesNode = (site: URL | undefined, locale: 'en' | 'pt' = 'en
 export async function personNode(site: URL | undefined, locale: Locale = 'en') {
 	const author = getAuthor(locale);
 	const education = getEducation(locale);
-	const languages = getLanguages(locale);
 	return {
 		'@type': 'Person',
 		'@id': ids(site).person,
@@ -90,7 +89,7 @@ export async function personNode(site: URL | undefined, locale: Locale = 'en') {
 		address: { '@type': 'PostalAddress', ...author.address },
 		// Facts shown on the About page
 		alumniOf: { '@type': 'CollegeOrUniversity', name: education.school },
-		knowsLanguage: languages.map((language) => language.name),
+		knowsLanguage: author.knowsLanguage,
 		knowsAbout: author.knowsAbout,
 		hasCredential: author.credentials.map((cert) => ({
 			'@type': 'EducationalOccupationalCredential',

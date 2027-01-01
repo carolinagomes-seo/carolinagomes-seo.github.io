@@ -14,11 +14,6 @@ const { nodes = [] } = Astro.props;
 const { person, website } = ids(Astro.site);
 const locale = Astro.url.pathname === '/pt' || Astro.url.pathname.startsWith('/pt/') ? 'pt' : 'en';
 
-const personSchema = {
-	...(await personNode(Astro.site, locale)),
-	knowsLanguage: AUTHOR.knowsLanguage,
-};
-
 const graph = {
 	'@context': 'https://schema.org',
 	'@graph': [
@@ -31,7 +26,7 @@ const graph = {
 			inLanguage: ['en', 'pt-BR'],
 			publisher: { '@id': person },
 		},
-		personSchema,
+		await personNode(Astro.site, locale),
 		...nodes,
 	],
 };
