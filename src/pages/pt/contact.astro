@@ -11,7 +11,7 @@ const languages = getLanguages('pt');
 
 const title = pageTitle('Contato: projetos em SEO e GEO');
 const description =
-	'Entre em contato com Ana Carolina Gomes, especialista em SEO e GEO, para projetos, parcerias e oportunidades profissionais por e-mail ou LinkedIn.';
+	'Entre em contato com Ana Carolina Gomes para projetos, consultoria ou parcerias em SEO, GEO e Digital PR por e-mail ou LinkedIn.';
 const alternates = { en: '/contact/', pt: '/pt/contact/' };
 
 // Working languages: the ones at C1 or native level
@@ -35,8 +35,11 @@ const schema = [
 		<Header alternates={alternates} />
 		<main id="main" class="page">
 			<header class="page-intro">
-				<h1>Conecte-se comigo</h1>
-				<p>Para projetos, parcerias e oportunidades profissionais, entre em contato por e-mail ou LinkedIn.</p>
+				<h1>Vamos conversar</h1>
+				<p>
+					Para projetos, parcerias ou para trocar ideias sobre SEO, Digital PR e busca com IA, fale comigo
+					por e-mail ou LinkedIn.
+				</p>
 			</header>
 
 			<dl class="channels">
@@ -61,10 +64,6 @@ const schema = [
 					<dd>{working.join(' e ')}</dd>
 				</div>
 			</dl>
-
-			<div class="actions">
-				<a class="btn" href={author.cvUrl} download>Baixar currículo<span class="sr-only"> (PDF)</span></a>
-			</div>
 		</main>
 		<Footer />
 	</body>
@@ -108,10 +107,6 @@ const schema = [
 		text-underline-offset: 4px;
 	}
 
-	.actions {
-		margin-top: 40px;
-	}
-
 	@media (max-width: 767px) {
 		.channels {
 			margin-top: 32px;
@@ -124,10 +119,6 @@ const schema = [
 
 		dd {
 			font-size: 17px;
-		}
-
-		.actions {
-			margin-top: 32px;
 		}
 	}
 </style>

@@ -12,7 +12,7 @@ export const AUTHOR = {
 	location: 'Belo Horizonte, Brazil',
 	address: { addressLocality: 'Belo Horizonte', addressRegion: 'Minas Gerais', addressCountry: 'BR' },
 	shortBio:
-		'Almost four years in SEO across content, on-page and off-page, mostly in international, high-competition markets, with a focus on link building and Digital PR.',
+		'Nearly four years of hands-on SEO across content, on-page, and off-page in competitive international markets—focused on link building, Digital PR, and AI search visibility.',
 	photo: portrait,
 	// Stable copy of the photo in public/ for the Person schema (the /_astro/ path changes with each build)
 	photoUrl: '/ana-carolina-gomes.jpg',
@@ -32,7 +32,7 @@ const AUTHOR_PT = {
 	jobTitle: 'Especialista em SEO e GEO',
 	location: 'Belo Horizonte, Brasil',
 	shortBio:
-		'Quase quatro anos de experiência em SEO, atuando com conteúdo, on-page e off-page — principalmente em mercados internacionais altamente competitivos, com foco em link building e Digital PR.',
+		'Quase quatro anos de atuação prática em SEO — passando por conteúdo, on-page e off-page em mercados internacionais competitivos, com foco em link building, Digital PR e visibilidade em busca com IA.',
 	aboutUrl: '/pt/about/',
 	caseStudiesUrl: '/pt/case-studies/',
 	knowsAbout: [...new Set(getSkillAreas('pt').flatMap((area) => [area.title, ...area.items]))],

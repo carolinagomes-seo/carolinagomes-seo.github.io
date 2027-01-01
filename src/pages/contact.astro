@@ -6,9 +6,9 @@ import { AUTHOR, LANGUAGES } from '../data/author';
 import { breadcrumb, pageNode } from '../utils/schema';
 import { pageTitle } from '../utils/title';
 
-const title = pageTitle('Contact: SEO and GEO roles and projects');
+const title = pageTitle('Contact: SEO and GEO projects');
 const description =
-	'Get in touch with Ana Carolina Gomes, SEO and GEO specialist, about SEO, Digital PR or brand visibility roles and projects, by email or LinkedIn.';
+	'Get in touch with Ana Carolina Gomes about SEO, GEO, Digital PR, and brand visibility projects or partnerships via email or LinkedIn.';
 const alternates = { en: '/contact/', pt: '/pt/contact/' };
 
 // Working languages: the ones at C1 or native level
@@ -33,7 +33,10 @@ const schema = [
 		<main id="main" class="page">
 			<header class="page-intro">
 				<h1>Let's talk</h1>
-				<p>I'm always happy to talk about projects where search, content and brand come together.</p>
+				<p>
+					Working on a project where search, content, and brand authority come together—or just want to
+					compare notes? Email or LinkedIn are the best ways to reach me.
+				</p>
 			</header>
 
 			<dl class="channels">
@@ -58,10 +61,6 @@ const schema = [
 					<dd>{working.join(' and ')}</dd>
 				</div>
 			</dl>
-
-			<div class="actions">
-				<a class="btn" href={AUTHOR.cvUrl} download>Download CV<span class="sr-only"> (PDF)</span></a>
-			</div>
 		</main>
 		<Footer />
 	</body>
@@ -105,10 +104,6 @@ const schema = [
 		text-underline-offset: 4px;
 	}
 
-	.actions {
-		margin-top: 40px;
-	}
-
 	@media (max-width: 767px) {
 		.channels {
 			margin-top: 32px;
@@ -121,10 +116,6 @@ const schema = [
 
 		dd {
 			font-size: 17px;
-		}
-
-		.actions {
-			margin-top: 32px;
 		}
 	}
 </style>

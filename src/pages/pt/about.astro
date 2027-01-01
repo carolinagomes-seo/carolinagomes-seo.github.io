@@ -15,7 +15,7 @@ const languages = getLanguages('pt');
 
 const title = pageTitle('Sobre: especialista em SEO e GEO');
 const description =
-	'Ana Carolina Gomes é especialista em SEO e GEO em Belo Horizonte, Brasil, com foco em link building, Digital PR e fluxos de SEO com IA.';
+	'Ana Carolina Gomes é especialista em SEO e GEO em Belo Horizonte, atuando na prática com link building, Digital PR e fluxos de SEO com IA.';
 const alternates = { en: '/about/', pt: '/pt/about/' };
 
 // Numbers row (phones)
@@ -52,48 +52,47 @@ const schema = [
 	<body>
 		<Header alternates={alternates} />
 		<main id="main" class="page">
-			<!-- The page's only H1. Reads "Sobre" on tablet and desktop, hidden visually on phones,
+			<!-- The page's only H1. Reads "Sobre mim" on tablet and desktop, hidden visually on phones,
 			     where the profile name below takes its place. -->
 			<header class="page-intro about-intro">
-	<h1>Sobre mim<span class="sr-only">: Ana Carolina Gomes</span></h1>
-</header>
+				<h1>Sobre mim<span class="sr-only">: Ana Carolina Gomes</span></h1>
+			</header>
 
 			<!-- Tablet and desktop -->
 			<div class="d-only">
 				<div class="layout">
 					<div class="story">
 						<p>
-							Minha trajetória no marketing começou com conteúdo e, naturalmente, me levou ao SEO. Na
-							minha primeira experiência na área, trabalhei na produção de textos otimizados para páginas
-							de produto e em auditorias on-page para um e-commerce de alto tráfego. Foi ali que vi, na
-							prática, como ajustes técnicos e conteúdo bem trabalhado fazem diferença na visibilidade
-							orgânica de um site.
+							Comecei no marketing trabalhando com conteúdo e cheguei ao SEO pela prática. Ainda no
+							início, produzindo páginas de produto otimizadas e rodando auditorias on-page em um
+							e-commerce de alto tráfego, vi de perto quanto uma boa base técnica e um texto claro pesam
+							na visibilidade orgânica.
 						</p>
 						<p>
-							Desde 2023, meu foco tem sido SEO off-page, especialmente em parcerias com veículos de
-							mídia, outreach e aquisição de backlinks em mercados internacionais. Nesse período,
-							conquistei entre 250 e 300 links por trimestre, gerenciei o relacionamento com mais de 20
-							parceiros de mídia e afiliados e reduzi o custo médio por link em 25%, tornando os processos
-							de prospecção e negociação mais eficientes.
+							Desde 2023, concentrei minha atuação em SEO off-page em mercados internacionais altamente
+							competitivos: parcerias com veículos de mídia, prospecção ativa e aquisição de backlinks
+							relevantes. Nesse ritmo, conquistei entre 250 e 300 links por trimestre, geri o
+							relacionamento com mais de 20 parceiros de mídia e afiliados e reduzi o custo médio por
+							link em 25% refinando critérios de avaliação e negociação.
 						</p>
 						<p>
-							Também gosto de explorar como tecnologia e automação dão mais agilidade à rotina de SEO.
-							Foi com esse objetivo que desenvolvi um fluxo com Claude Code e Python que transforma dados
-							de uma planilha em briefings de conteúdo prontos para uso, organizando e direcionando as
-							informações necessárias para cada etapa.
+							Boa parte do que faço hoje também cruza SEO com operação e automação. Desenvolvo fluxos
+							práticos com Claude Code e Python — como transformar planilhas de planejamento em briefings
+							de conteúdo prontos para uso, enviando para a IA apenas os dados de cada etapa — e uso este
+							site para testar e documentar estratégias de SEO técnico e GEO na prática.
 						</p>
 						<p>
-							Atualmente, venho aprofundando meus conhecimentos em SEO técnico, análise de dados (SQL,
-							BigQuery e Looker Studio) e Generative Engine Optimization (GEO). Gosto especialmente de
-							projetos que conectam diferentes frentes de SEO, do conteúdo e da parte técnica à
-							construção de autoridade e à presença das marcas nas respostas geradas por IA.
+							No dia a dia, conecto as peças que sustentam visibilidade orgânica: base técnica, conteúdo
+							útil, autoridade fora do domínio, análise de dados (SQL, BigQuery e Looker Studio) e
+							Generative Engine Optimization (GEO) para marcas aparecerem tanto no Google quanto na busca
+							com IA.
 						</p>
 
 						<div class="actions">
-							<a class="btn btn-primary" href={author.cvUrl} download>
-								Baixar currículo<span class="sr-only"> (PDF)</span>
+							<a class="btn btn-primary" href="/pt/contact/">Entrar em contato</a>
+							<a class="btn" href={author.linkedinUrl} target="_blank" rel="noopener noreferrer me">
+								LinkedIn<span class="sr-only"> (abre em uma nova aba)</span>
 							</a>
-							<a class="btn" href={author.linkedinUrl} rel="me">LinkedIn</a>
 						</div>
 					</div>
 
@@ -148,8 +147,8 @@ const schema = [
 				</div>
 
 				<p class="m-summary">
-					Quase quatro anos em SEO, com foco em off-page: parcerias de mídia, outreach e backlinks de
-					alta autoridade em mercados internacionais.
+					Quase quatro anos de atuação prática em SEO em mercados internacionais competitivos: estratégia
+					off-page, Digital PR, automações com IA e visibilidade em busca.
 				</p>
 
 				<dl class="m-numbers">
@@ -164,36 +163,30 @@ const schema = [
 				</dl>
 
 				<div class="m-buttons">
-					<a class="btn btn-primary" href={author.cvUrl} download>
-						<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-							<path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
-						</svg>
-						Baixar CV<span class="sr-only"> (PDF)</span>
-					</a>
+					<a class="btn btn-primary" href="/pt/contact/">Entrar em contato</a>
 					<a class="btn" href={author.linkedinUrl} target="_blank" rel="noopener noreferrer me">
 						LinkedIn<span class="sr-only"> (abre em uma nova aba)</span>
 					</a>
 				</div>
 
 				<div class="m-sections">
-					<Collapsible title="Minha trajetória" open>
+					<Collapsible title="Como trabalho" open>
 						<div class="m-story">
 							<p>
-								Minha trajetória no marketing começou com conteúdo e, naturalmente, me levou ao SEO. Na
-								minha primeira experiência na área, produzi textos otimizados para páginas de produto e
-								atuei em auditorias on-page para um e-commerce de alto tráfego.
+								Comecei no marketing com conteúdo e entrei no SEO pela prática, produzindo páginas de
+								produto otimizadas e rodando auditorias on-page em um e-commerce de alto tráfego.
 							</p>
 							<p>
-								Desde 2023, meu foco tem sido SEO off-page, com parcerias em veículos de mídia, outreach
-								e aquisição de backlinks em mercados internacionais.
+								Desde 2023, atuo com foco em SEO off-page em mercados internacionais competitivos:
+								parcerias de mídia, prospecção ativa, Digital PR e backlinks relevantes.
 							</p>
 							<p>
-								Também gosto de unir SEO, tecnologia e automação, como no fluxo com Claude Code e Python
-								que transforma planilhas em briefings de conteúdo prontos para uso.
+								Também crio fluxos práticos com Claude Code e Python — como transformar planilhas em
+								briefings de conteúdo prontos para uso — e documento testes de SEO técnico e GEO aqui.
 							</p>
 							<p>
-								Atualmente, venho aprofundando meus conhecimentos em SEO técnico, análise de dados (SQL,
-								BigQuery e Looker Studio) e Generative Engine Optimization (GEO).
+								No dia a dia, uno SEO técnico, conteúdo, autoridade de marca, análise de dados (SQL,
+								BigQuery e Looker Studio) e GEO para marcas aparecerem no Google e na busca com IA.
 							</p>
 						</div>
 					</Collapsible>
@@ -405,15 +398,6 @@ const schema = [
 			min-width: 0;
 			padding: 0 16px;
 			font-size: 15px;
-		}
-
-		.m-buttons svg {
-			flex: none;
-			fill: none;
-			stroke: currentColor;
-			stroke-width: 2;
-			stroke-linecap: round;
-			stroke-linejoin: round;
 		}
 
 		/* Collapsible sections */

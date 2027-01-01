@@ -10,7 +10,7 @@ import { pageTitle } from '../utils/title';
 
 const title = pageTitle('About: SEO and GEO specialist');
 const description =
-	'Ana Carolina Gomes is an SEO & GEO specialist in Belo Horizonte, Brazil, focused on link building, Digital PR and AI-assisted SEO workflows.';
+	'Ana Carolina Gomes is an SEO & GEO specialist in Belo Horizonte, Brazil, focused on link building, Digital PR, brand authority, and AI workflows.';
 const alternates = { en: '/about/', pt: '/pt/about/' };
 
 // Numbers row (phones)
@@ -54,34 +54,37 @@ const schema = [
 
 			<!-- Tablet and desktop -->
 			<div class="d-only">
-
 				<div class="layout">
 					<div class="story">
 						<p>
-							I started in marketing and found SEO through content. My first SEO role involved writing
-							optimized product content and running on-page audits for a high-traffic e-commerce site,
-							which taught me how much small technical fixes and clear writing can affect visibility.
+							I started in marketing and found my way into SEO through content. Early on, writing
+							optimized product pages and running on-page audits for a high-traffic e-commerce site
+							showed me how much clean technical structure and clear copy move the needle in search.
 						</p>
 						<p>
-							Since 2023, I’ve focused on off-page SEO: building media partnerships, running outreach and
-							earning high-authority links across international markets. I’ve secured 250–300 links per
-							quarter, managed relationships with more than 20 media and affiliate partners, and reduced
-							the average cost per link by 25% through better outreach and negotiation.
+							Since 2023, most of my hands-on work has been in off-page SEO across highly competitive
+							international markets: building media partnerships, running outreach, and earning
+							authoritative backlinks. Along the way, that meant securing 250–300 links per quarter,
+							managing relationships with 20+ media and affiliate partners, and cutting average cost per
+							link by 25% through stricter vetting and negotiation.
 						</p>
 						<p>
-							Some of my favorite work sits between SEO and operations. I built an AI-assisted workflow
-							with Claude Code and Python that turns a spreadsheet into ready-to-use content briefs,
-							sending AI tools only the data they actually need.
+							I also spend a lot of time where SEO meets operations. I build practical AI workflows with
+							Claude Code and Python—like turning planning spreadsheets into ready-to-use content briefs
+							while passing each step only the data it actually needs—and use this site to test technical
+							SEO and GEO ideas in the open.
 						</p>
 						<p>
-							Right now, I’m deepening my skills in technical SEO, data analysis (SQL, BigQuery and Looker
-							Studio) and Generative Engine Optimization. I’m most interested in work that connects the
-							full picture, from content and technical SEO to authority and AI search.
+							Day to day, I work across the full visibility picture: technical SEO, content, off-page
+							authority, data analysis (SQL, BigQuery, and Looker Studio), and Generative Engine
+							Optimization so brands get found and cited in both Google and AI search.
 						</p>
 
 						<div class="actions">
-							<a class="btn btn-primary" href={AUTHOR.cvUrl} download>Download CV</a>
-							<a class="btn" href={AUTHOR.linkedinUrl} rel="me">LinkedIn</a>
+							<a class="btn btn-primary" href="/contact/">Get in touch</a>
+							<a class="btn" href={AUTHOR.linkedinUrl} target="_blank" rel="noopener noreferrer me">
+								LinkedIn<span class="sr-only"> (opens in a new tab)</span>
+							</a>
 						</div>
 					</div>
 
@@ -136,8 +139,8 @@ const schema = [
 				</div>
 
 				<p class="m-summary">
-					Almost four years in SEO, focused on off-page: media partnerships, outreach and high-authority
-					links across international markets.
+					Nearly four years of hands-on SEO in competitive international markets: off-page strategy,
+					Digital PR, AI workflows, and search visibility.
 				</p>
 
 				<dl class="m-numbers">
@@ -152,36 +155,30 @@ const schema = [
 				</dl>
 
 				<div class="m-buttons">
-					<a class="btn btn-primary" href={AUTHOR.cvUrl} download>
-						<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-							<path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
-						</svg>
-						Download CV<span class="sr-only"> (PDF)</span>
-					</a>
+					<a class="btn btn-primary" href="/contact/">Get in touch</a>
 					<a class="btn" href={AUTHOR.linkedinUrl} target="_blank" rel="noopener noreferrer me">
 						LinkedIn<span class="sr-only"> (opens in a new tab)</span>
 					</a>
 				</div>
 
 				<div class="m-sections">
-					<Collapsible title="My story" open>
+					<Collapsible title="How I work" open>
 						<div class="m-story">
 							<p>
-								I started in marketing and found SEO through content. My first SEO role involved writing
-								optimized product content and running on-page audits for a high-traffic e-commerce site,
-								which taught me how much small technical fixes and clear writing can affect visibility.
+								I started in marketing and found SEO through content, writing optimized product pages
+								and running on-page audits for a high-traffic e-commerce site.
 							</p>
 							<p>
-								Since 2023, I've focused on off-page SEO: building media partnerships, running outreach
-								and earning high-authority links across international markets.
+								Since 2023, most of my work has focused on off-page SEO across international markets:
+								media partnerships, outreach, Digital PR, and authoritative backlinks.
 							</p>
 							<p>
-								Some of my favorite work sits between SEO and operations, like an AI-assisted workflow with
-								Claude Code and Python that turns a spreadsheet into ready-to-use content briefs.
+								I also build AI-assisted SEO workflows with Claude Code and Python—such as turning
+								planning spreadsheets into structured content briefs—and document experiments here.
 							</p>
 							<p>
-								Right now, I'm deepening my skills in technical SEO, data analysis (SQL, BigQuery and
-								Looker Studio) and Generative Engine Optimization.
+								Today, I connect technical SEO, content, off-page authority, data analysis (SQL,
+								BigQuery, Looker Studio), and GEO so brands show up in Google and AI search.
 							</p>
 						</div>
 					</Collapsible>
@@ -393,15 +390,6 @@ const schema = [
 			min-width: 0;
 			padding: 0 16px;
 			font-size: 15px;
-		}
-
-		.m-buttons svg {
-			flex: none;
-			fill: none;
-			stroke: currentColor;
-			stroke-width: 2;
-			stroke-linecap: round;
-			stroke-linejoin: round;
 		}
 
 		/* Collapsible sections */
