@@ -18,156 +18,165 @@ imageCreditUrl: 'https://unsplash.com/photos/GxbLBGVvb4s'
 translationSlug: 'o-que-e-link-building'
 ---
 
-Link building is the practice of earning links from other websites pointing to yours. Search engines treat those links as votes of trust: a link from a relevant, respected domain tells Google your page is worth surfacing. It's the core of off-page SEO, and today it also helps AI search tools like Google AI Overviews, AI Mode, ChatGPT, and Perplexity connect your brand to a topic.
+Link building is the practice of earning links from other websites pointing to yours. Search engines read those links as votes of trust: a link from a relevant, respected site tells Google your page is worth showing. It's the biggest part of off-page SEO, and today it also helps AI tools like ChatGPT, Perplexity, and Google's AI Overviews recognize your brand and connect it to your topic.
 
-I've worked in off-page SEO since 2023—running outreach, media partnerships, and link acquisition across competitive international markets. In this guide, I break down how the process works in plain English, including what delivers results and what creates avoidable risk.
+I've worked in link building since 2023, running outreach and media partnerships across international, high-competition markets and earning 250+ links per quarter. This guide explains how the process works in plain English, including what actually delivers results and what creates avoidable risk.
 
 > **Key takeaways**
 >
-> - A link acts as a vote of trust: one relevant editorial placement beats dozens of random links.
-> - Strong links come from real sites, inside relevant content, with natural surrounding context.
-> - Buying links that pass ranking credit without disclosure violates Google's spam policies.
-> - Link building works best as a repeatable system: vet targets, offer real value, and audit every live placement.
-> - Links and brand mentions also strengthen entity signals for AI search and GEO.
+> - A link is a vote of trust: one relevant editorial link beats dozens of random ones.
+> - Good links come from real sites, inside real content, about a related topic.
+> - Buying links that pass ranking value without disclosure violates Google's spam policies.
+> - Link building is a repeatable process: find the right sites, offer real value, and check every live placement.
+> - Links and brand mentions also help AI tools associate your name with your area of expertise.
 
 ## Why Do Links Matter for SEO and AI Search?
 
-Links help crawlers discover your pages, signal external trust, bring referral visitors, and give AI systems third-party context around your brand. Content and technical SEO make a page worth ranking; links are how the rest of the web corroborates it.
+Links help search engines find your pages, signal that other people trust your work, bring real visitors, and help AI tools connect your brand to your topic. Content and technical SEO make a page strong; links are how the rest of the web confirms it.
 
-- **Discovery.** Crawlers follow links across the web. A new page with no internal or external links pointing to it stays hard to find. If you're starting from scratch, read [What Is SEO? A Simple, Complete Guide for Beginners](/blog/what-is-seo/).
-- **Trust.** An editorial link from a credible source works like a peer recommendation. That's why manipulative link schemes are treated as spam: earned links matter because they're hard to fake.
-- **Referral traffic.** A link inside a well-read article sends qualified readers to your site even when it doesn't pass direct ranking credit.
-- **Brand signals for AI.** Answer engines synthesize responses from web sources and entity consensus. Consistent citations and links from trusted sites make it easier for AI tools to associate your name with your category.
+- **Discovery.** Search engine crawlers navigate the web by following links. A new page with no links pointing to it is hard to find. If you're new to crawling and indexing, start with [*What Is SEO? A Simple, Complete Guide for Beginners*](/blog/what-is-seo/).
+- **Trust.** A link from a respected site in your field works like a recommendation. That's why Google treats links created purely to manipulate rankings as spam: real links carry weight because they're earned.
+- **Traffic.** A link in a well-read article sends real readers to your site, even when it doesn't pass direct ranking value.
+- **Brand signals for AI.** AI tools synthesize answers from what the web says about a topic. When respected sites link to and mention your brand, it's much easier for those systems to connect your name to your category.
 
-One common trap is treating links as a substitute for everything else. A link pointing to a thin or misaligned page rarely saves it, so the destination page has to earn the click first.
+One mistake I see often is treating links as the whole of SEO. They aren't. A link pointing to a weak page rarely saves it, so the content has to be worth linking to first.
 
 ## What Makes a Good Backlink?
 
-A good link comes from a real, relevant publication, sits inside useful editorial copy, and makes sense to a human reader. If you'd feel good about a prospective buyer clicking that link, you're usually on the right track.
+A good link comes from a real, relevant site, sits inside useful content, and makes sense to a reader. If you'd be glad for a potential customer to find that link and click it, it's usually a good one.
 
-| Check | Good sign | Warning sign |
+These are the checks I run on every site before approving a placement (for a full 7-step scoring checklist, see [*How to Evaluate a Backlink Opportunity (Beyond DR and DA)*](/blog/how-to-evaluate-backlinks/)):
+
+| What to check | A good sign | A warning sign |
 | --- | --- | --- |
-| Relevance | The domain and article fit your topic | Covers everything from crypto and casinos to recipes |
-| Real audience | Steady organic traffic and engaged readers | Near-zero traffic or a sharp, unexplained drop |
-| Editorial context | Placed inside the body copy where it adds context | Buried in footers, sidebars, or link dumps |
-| Anchor text | Brand names, titles, or natural descriptive phrases | Exact-match commercial keywords across many sites |
-| Outbound links | Cites credible sources selectively | Almost every post links to an unrelated vendor |
-| Site quality | Original reporting, clear authors, real About page | Thin filler, no bylines, "write for us" banners everywhere |
+| Relevance | The site and the article cover your topic | The site writes about everything, from crypto to recipes |
+| Real audience | It gets organic traffic and has readers who comment or share | Traffic is close to zero, or dropped suddenly |
+| Editorial context | The link sits in the body of an article, where it helps the reader | The link is in a footer, sidebar, or a list of unrelated links |
+| Anchor text | Natural words, like your brand name or a short description | An exact-match commercial keyword repeated across many sites |
+| Outbound links | The site links out sparingly, to sources that make sense | Almost every post links to a different commercial business |
+| Site quality | Original content, clear authors, a real About page | Thin or copied posts, no author, "write for us" on every page |
 
-No single metric settles it. Third-party scores like DR or DA are useful for sorting long lists, but high scores don't guarantee real readers. Always open the site and read a few recent articles before approving a placement.
+No single metric decides this. Third-party scores like Domain Rating (DR) or Domain Authority (DA) are useful filters, but I've seen high-score sites with no real readers. I always open the site and read a few recent posts before saying yes.
 
-## What Types of Links Exist?
+## What Types of Links Are There?
 
-Links differ in two ways: the `rel` attribute in the HTML and how they were earned. The attribute describes the relationship for crawlers; the source determines whether the placement actually moves the needle.
+Links differ in two ways: the label in their HTML code (the `rel` attribute) and how they were earned. The label tells Google how much to trust the link; how it was earned decides whether it's worth pursuing.
 
-**By HTML attribute:** A standard editorial link has no `rel` restriction and can pass ranking value. Sites add `rel` attributes to qualify links, as documented in Google's guide to [qualifying outbound links](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links):
+**By label:** A normal editorial link has no `rel` attribute and can pass ranking value. Sites add a `rel` value when they want to describe the relationship to Google, as explained in Google's guide to [qualifying outbound links](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links):
 
-| Attribute | What it signals | Common examples | Passes ranking credit? |
-| --- | --- | --- | --- |
-| None (standard) | Editorial endorsement | Articles, citations, guides | Yes |
-| `rel="sponsored"` | Paid placement or commercial deal | Ads, sponsored posts, affiliate links | Generally no |
-| `rel="ugc"` | User-submitted content | Comments, forum threads | Generally no |
-| `rel="nofollow"` | No explicit endorsement | Untrusted references or strict no-link policies | Generally no |
+| Attribute | What it means | Where you'll see it |
+| --- | --- | --- |
+| No attribute | A normal link the site stands behind | Editorial links in articles |
+| `rel="sponsored"` | The link is an ad or a paid placement | Sponsored posts, affiliate links, ads |
+| `rel="ugc"` | The link was added by users | Comments, forum posts |
+| `rel="nofollow"` | The site doesn't want to vouch for the link | Sites that link out but don't endorse |
 
-Google treats `nofollow`, `sponsored`, and `ugc` as hints rather than rigid directives. For a deeper look at inspection and edge cases, see my [guide to link rel attributes](/blog/link-rel-attributes-guide/).
+Google says links with these attributes are generally not followed for ranking purposes, though they can still bring readers and brand visibility. For a closer look at how to inspect them, see my [guide to link rel attributes](/blog/link-rel-attributes-guide/).
 
-**By source:** Editorial links happen naturally when writers reference your work. The rest come from outreach, Digital PR, and partnerships—compared below.
+**By source:** Editorial links happen when a writer links to you because your page helps their article. The rest come from outreach, and the tactics table below compares the most common ways to earn them.
 
 ## How Does Link Building Work Step by Step?
 
-Link building is a repeatable workflow: pick target pages, identify relevant publishers, pitch something genuinely useful, verify every live URL, and track outcomes.
+Link building works as a repeatable process: choose which pages deserve links, find the right sites, offer something useful, and then verify and measure every placement. This is the workflow I follow every week.
 
-1. **Select pages worth linking to.** Start with high-value guides, original data, tools, or core service pages.
-2. **Map realistic link targets.** Review competitor referring domains, trade publications, newsletters, and resource hubs.
-3. **Vet every prospect.** Apply the checks above before investing outreach time or fees. Bad links often cost just as much to chase as good ones.
-4. **Pitch a specific angle.** Send concise, tailored outreach offering data, a quote, a useful resource, or a broken-link replacement.
-5. **Brief placements clearly.** For contributed pieces, align on topic, destination URL, and natural anchor text before drafting.
-6. **Audit the live link.** Confirm final URL, anchor text, `rel` attribute, indexability, and internal links to the host article.
-7. **Log and review.** Track date, domain, target page, cost/effort, and notes so quarterly reviews stay objective.
+1. **Pick the pages that deserve links.** Start with pages that are useful and matter to the business, like a guide, a tool, or a key service page.
+2. **Research who could link to you.** Look at which sites link to your competitors, which publications cover your topic, and which pages already rank for your keywords. Backlink tools, even free versions, make this much faster.
+3. **Vet every site.** Run the checks from the table above. In my experience, this step saves more budget than any other, because a bad link often costs the same to chase as a good one.
+4. **Reach out with something useful.** A short, personal email explaining why your content helps their readers works better than a generic template. Offer an article idea, a data point, or a fix for a broken link.
+5. **Brief the content.** If you're contributing a guest post, agree on the topic, the target page, and natural anchor text before anyone writes a word.
+6. **Check the live placement.** When the link goes live, confirm the URL, the anchor text, the `rel` attribute, and that the page can be indexed.
+7. **Track and report.** Record every link with its date, site, target page, and cost so you can see what actually worked.
 
-In higher-volume operations, two habits make the biggest difference: strict vetting (which helped cut average cost per link by around 25% in my past team work) and workflow automation—like the Claude Code and Python brief generator I built to standardize outreach specs and market compliance.
+**What this looks like at scale:** Two habits made the biggest difference. First, strict vetting: balancing link quality with acquisition cost brought the average cost per link down by about 25%. Second, automation: writing a brief for each placement by hand was slow and error-prone, so I built a workflow with Claude Code and Python that generates the briefs automatically.
 
 ## Which Link Building Tactics Work Today?
 
-Tactics that hold up give editors a concrete reason to cite you: proprietary data, a clear explanation, a timely angle, or a verified correction.
+The tactics that hold up today all give the linking site a real reason to link: better information, a fix, or a story. Here's how they compare from my experience:
 
-| Tactic | How it works | Effort | Best fit |
+| Tactic | How it works | Effort | Best for |
 | --- | --- | --- | --- |
-| Linkable assets | Publish benchmarks, calculators, tools, or deep guides worth citing | High upfront, compounds over time | Teams investing in flagship pages |
-| Digital PR | Pitch data stories, trends, or expert commentary to journalists | High | Brands with research, spokespeople, or news hooks |
-| Guest contributions | Write practical articles for relevant industry sites | Medium | Targeted niche authority |
-| Broken link building | Spot dead outbound links on relevant pages and suggest a replacement | Medium | Sites with established reference hubs |
-| Unlinked mentions | Ask publications already naming your brand to add a link | Low | Brands with existing press or reviews |
-| Resource pages | Request inclusion on curated directories or reading lists | Low to medium | Guides, templates, and tools |
+| Linkable assets | Create something people want to cite: original data, a free tool, or an in-depth guide | High at first, then links keep coming | Sites ready to invest in one strong piece |
+| Digital PR | Pitch a newsworthy story, study, or data angle to journalists | High | Brands with data, expertise, or a timely angle |
+| Guest posts | Write a useful article for a relevant publication | Medium | Building authority in a specific niche |
+| Broken link building | Find dead links on relevant pages and offer your page as a replacement | Medium | Sites with strong guides or resources |
+| Unlinked mentions | Ask sites that already name your brand to add a link | Low | Brands people already talk about |
+| Resource pages | Ask to be included in curated lists on your topic | Low to medium | Tools, templates, and in-depth guides |
 
-If you're starting lean, prioritize unlinked mentions and resource pages first, then build one citable asset that can earn links for months.
+If you're just getting started, begin with unlinked mentions and resource pages. They're the quickest wins. Then put your energy into one linkable asset, because strong assets keep earning links long after you publish them.
 
 ## What Should You Avoid?
 
-Avoid links engineered primarily to manipulate rankings. Google's [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) cover both traditional link spam and attempts to game generative AI answers in Search.
+Avoid any link created mainly to manipulate rankings. Google calls this link spam, and its [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) state that sites violating them may rank lower or disappear from results. The policy also covers attempts to manipulate generative AI responses in Google Search.
 
-Common traps to skip:
+Google's examples of link spam include:
 
-- Buying or trading links that pass ranking value without disclosure
-- Excessive reciprocal link swaps ("I'll link to you if you link to me")
-- Automated link-generation software or PBN networks
-- Keyword-stuffed sponsored posts, advertorials, or mass press-release syndication
-- Low-quality directories, bookmarking sites, or footer/widget link injections
-- Spammy forum or comment links with commercial anchors
+- Buying or selling links that pass ranking value, including paying with money, products, or services
+- Excessive link exchanges ("link to me and I'll link to you")
+- Using automated programs or services to create links
+- Paid articles, guest posts, or press releases with links that pass ranking value or use keyword-stuffed anchors
+- Low-quality directory and bookmark sites
+- Links hidden in widgets, footers, or templates spread across many sites
+- Forum comments with optimized links
 
-Advertising itself isn't banned—paid placements are expected to use `rel="sponsored"` or `rel="nofollow"`. My rule is simple: if you'd be embarrassed explaining how a link was earned to the publication's readers, pass on it.
+There's an important nuance. Google states that buying and selling links is a normal part of advertising and is allowed when the link carries `rel="sponsored"` or `rel="nofollow"`. The issue is paying for links that pass ranking value without disclosing it.
 
-## How Does Link Building Connect to Digital PR and AI Search?
+My rule of thumb: if a deal only makes sense because of what it promises for rankings, and you'd feel uncomfortable explaining it to the site's readers, don't do it.
 
-Digital PR and link building aren't rivals; they reinforce the same outcome—making your brand a credible, verifiable entity across search and AI answers.
+## How Is Link Building Connected to Digital PR and AI Search?
+
+Digital PR is one way to do link building, and both feed the same goal: making your brand a trusted name in your topic for both search engines and AI tools.
 
 | Dimension | Link building | Digital PR |
 | --- | --- | --- |
-| Primary goal | Links supporting rankings and discovery | Media coverage, authority, and brand demand |
-| Typical targets | Blogs, niche sites, resource hubs | Journalists, newsrooms, trade media |
-| Core hook | Useful resources, fixes, contributed guides | Original data, benchmarks, expert quotes |
-| Typical output | Targeted backlinks | Links plus unlinked mentions and reach |
+| Main goal | Links that improve rankings | Media coverage and brand awareness |
+| Typical targets | Blogs, niche sites, resource pages | News sites, journalists, industry media |
+| What you offer | Useful content, a fix, or a guest article | A story, original data, or an expert comment |
+| Main result | Backlinks to specific pages | Links plus brand mentions and reach |
 
-Combining both works well in practice: targeted outreach supports specific pages, while Digital PR earns coverage in outlets cold link pitches rarely crack. Because AI answer systems cross-check sources across the web, external authority is effectively the off-page half of GEO. For a full 2027 roadmap, read [Digital PR, Links, and Brand Authority in AI Search in 2027](/blog/digital-pr-brand-authority-ai-search/).
+In practice, I use both. Outreach and partnerships bring steady links to the pages that need them; Digital PR earns links from outlets that are hard to reach any other way.
+
+The AI side makes this connection even more strategic. Tools like ChatGPT, Perplexity, and Google's AI Overviews tend to cite sources that other trusted sites already reference. A brand that earns links and mentions across respected sites in its field has a much better chance of showing up in AI answers—which is why I treat links and mentions as the off-page half of GEO (Generative Engine Optimization). For a full 2027 roadmap, read [*Digital PR, Links, and Brand Authority in AI Search in 2027*](/blog/digital-pr-brand-authority-ai-search/).
 
 ## How Do You Measure Link Building Results?
 
-Measure both the placements themselves and what changes on the pages they support. Raw link counts only show activity, not impact.
+Measure link building in two layers: the links themselves, and what they changed for the pages they point to. Counting links alone only tells you how busy you were, not whether it worked.
 
-| Metric | What it shows | Where to check |
+| Metric | What it tells you | Where to find it |
 | --- | --- | --- |
-| New referring domains | Breadth of unique linking sites | Google Search Console, Ahrefs Webmaster Tools |
-| Placement quality | Real audience, relevance, and editorial context | Vetting notes and manual review |
-| Cost per link | Outreach and production efficiency | Tracking sheet |
-| Target page performance | Impressions, rankings, and organic conversions | Google Search Console, GA4 |
-| Referral traffic | Clicks and engagement from citing domains | GA4 |
-| Brand mentions & AI citations | Visibility in news, reviews, and AI answers | Google Alerts, Bing WMT, manual checks |
+| New referring domains | How many different sites link to you | Google Search Console (Links report), Ahrefs Webmaster Tools |
+| Link quality | Whether links come from relevant, real sites | Your own vetting notes |
+| Cost per link | How efficient your process is | Your link tracking sheet |
+| Rankings and impressions of target pages | Whether the links helped the pages you chose | Google Search Console |
+| Referral traffic | Whether people actually click the links | Google Analytics 4 |
+| Brand mentions and AI citations | Whether your brand is becoming part of the conversation | Manual checks in AI tools, alerts for your brand name |
 
-Give links time to compound—compare cohorts over quarters rather than reacting to week-to-week noise.
+You can track most of these with free tools; I walk through the setup in [*Free SEO Tools in 2026: The Stack I Actually Use*](/blog/free-seo-tools/).
+
+Give it time. Links usually take weeks or months to show an effect on rankings, so compare results over a quarter instead of week to week. That's also why I review cost per link and quality quarterly rather than placement by placement.
 
 ## Final Thoughts
 
-Link building rewards patience, selectivity, and clean execution over shortcuts. Pick one page worth citing, capture low-friction wins first, and document every placement from day one.
+Link building rewards patience and honesty more than shortcuts. Start with one page worth linking to, go after the quick wins first, and track every link from day one. Done consistently, it supports both your organic rankings and your visibility in AI answers.
 
-You can browse my [case studies](/case-studies/), check [how to evaluate backlinks](/blog/how-to-evaluate-backlinks/), or [get in touch](/contact/) to compare notes.
+You can see my link building work in my [case studies](/case-studies/), or [connect with me on LinkedIn](https://www.linkedin.com/in/anacpsg) to compare notes.
 
 ## FAQ
 
 ### Is Link Building Still Important?
 
-Yes. Editorial links still anchor discovery and trust in search, and strong link profiles support the underlying retrieval signals AI tools rely on—though quality and context now matter far more than volume.
+Yes. Links still help search engines judge which pages to trust, and strong backlink profiles support the web indexes AI tools draw from—but quality now matters far more than quantity.
 
 ### How Many Backlinks Do I Need?
 
-There's no universal target. Benchmark the referring domains of pages currently ranking for your query, then focus on relevance and authority rather than matching a raw count.
+There's no fixed number. Look at how many referring domains the pages ranking for your keyword have, and focus on earning relevant links rather than matching a raw count.
 
-### Do Nofollow Links Have Any Value?
+### Are Nofollow Links Worth Anything?
 
-Yes. Even without direct ranking credit, a `nofollow` link on a respected publication can send qualified traffic, build brand recognition, and support entity visibility.
+Yes. They usually don't pass ranking value, but a `nofollow` link on a popular, respected site still brings readers, brand recognition, and entity visibility. A natural link profile has a mix of both.
 
-### Can You Do Link Building Without a Paid Budget?
+### Can I Do Link Building Without a Budget?
 
-Yes. Unlinked brand mentions, partner/association listings, and original research take time and relationship work rather than media-buy budgets.
+Yes. Unlinked mentions, resource pages, and one piece of content worth citing cost more time than money.
 
 ## Sources
 
