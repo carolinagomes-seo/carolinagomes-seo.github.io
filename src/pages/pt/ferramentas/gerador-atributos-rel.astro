@@ -1,0 +1,137 @@
+---
+import BaseHead from '../../../components/BaseHead.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import RelAttributeBuilder from '../../../components/tools/RelAttributeBuilder.astro';
+import { absolute, authorRef, breadcrumb, pageNode } from '../../../utils/schema';
+import { pageTitle } from '../../../utils/title';
+
+const path = '/pt/ferramentas/gerador-atributos-rel/';
+const name = 'Gerador e validador de atributos rel';
+const description =
+	'Gere tags HTML de link com rel="sponsored", rel="ugc" e rel="nofollow" ou cole um trecho HTML para auditar atributos rel publicados.';
+const alternates = {
+	en: '/tools/rel-attribute-builder/',
+	pt: '/pt/ferramentas/gerador-atributos-rel/',
+};
+
+const pageUrl = absolute(Astro.site, path);
+
+const schema = [
+	{
+		...pageNode(Astro.site, { path, name, description }),
+		inLanguage: 'pt-BR',
+	},
+	{
+		'@type': 'WebApplication',
+		'@id': `${pageUrl}#app`,
+		name,
+		url: pageUrl,
+		description,
+		applicationCategory: 'UtilityApplication',
+		operatingSystem: 'Any',
+		browserRequirements: 'Requer JavaScript',
+		inLanguage: 'pt-BR',
+		author: authorRef(Astro.site),
+		offers: {
+			'@type': 'Offer',
+			price: '0',
+			priceCurrency: 'BRL',
+		},
+	},
+	breadcrumb(Astro.site, [
+		['Início', '/pt/'],
+		['Ferramentas', '/pt/ferramentas/'],
+		['Gerador de atributos rel', path],
+	]),
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<BaseHead
+			title={pageTitle('Gerador e validador de atributos rel')}
+			description={description}
+			schema={schema}
+			alternates={alternates}
+		/>
+	</head>
+	<body>
+		<Header alternates={alternates} />
+		<main id="main" class="page">
+			<nav class="crumbs" aria-label="Trilha de navegação">
+				<ol>
+					<li><a href="/pt/ferramentas/">Ferramentas</a></li>
+					<li><span aria-hidden="true">›</span> Gerador de atributos rel</li>
+				</ol>
+			</nav>
+
+			<header class="page-intro">
+				<h1>Gerador e validador de atributos rel</h1>
+				<p>
+					Monte tags HTML <code>&lt;a&gt;</code> com os atributos <code>rel</code> corretos — ou cole o HTML de uma
+					publicação no ar para conferir se há <code>sponsored</code>, <code>ugc</code>, <code>nofollow</code> ou tokens
+					inválidos. Todo o processamento ocorre localmente no navegador.
+				</p>
+			</header>
+
+			<RelAttributeBuilder locale="pt" />
+
+			<section class="notes prose" aria-labelledby="rel-notes-heading">
+				<h2 id="rel-notes-heading">Referência rápida para qualificar links de saída</h2>
+				<ul>
+					<li>
+						<strong>Links editoriais:</strong> não adicione restrições em <code>rel</code> (use apenas
+						<code>noopener</code> se abrir em nova aba com <code>target="_blank"</code>) quando houver endosso editorial.
+					</li>
+					<li>
+						<strong>Links pagos e de afiliados:</strong> use <code>rel="sponsored"</code> (ou
+						<code>rel="sponsored nofollow"</code>) para cumprir as políticas de spam do Google.
+					</li>
+					<li>
+						<strong>Links de usuários:</strong> aplique <code>rel="ugc"</code> em comentários, perfis e fóruns.
+					</li>
+					<li>
+						<strong><code>rel="dofollow"</code> não existe:</strong> navegadores e Google ignoram esse valor; basta
+						omitir qualificadores para ter um link editorial padrão.
+					</li>
+				</ul>
+				<p>
+					Guias relacionados: <a href="/pt/blog/guia-atributos-rel-links/">Nofollow, sponsored ou UGC? Um guia rápido sobre atributos rel de links</a>{' '}
+					e <a href="/pt/blog/como-avaliar-backlinks/">Como avaliar uma oportunidade de backlink (além de DR e DA)</a>.
+				</p>
+			</section>
+		</main>
+		<Footer compact />
+	</body>
+</html>
+
+<style>
+	.crumbs ol {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 0 0 20px;
+		padding: 0;
+		color: var(--meta);
+		font-size: 14px;
+		list-style: none;
+	}
+
+	.crumbs a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+
+	.notes {
+		margin-top: 64px;
+		padding-top: 40px;
+		border-top: 1px solid var(--line);
+	}
+
+	.notes h2 {
+		margin-top: 0;
+	}
+</style>

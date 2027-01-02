@@ -1,0 +1,138 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import SerpSimulator from '../../components/tools/SerpSimulator.astro';
+import { absolute, authorRef, breadcrumb, pageNode } from '../../utils/schema';
+import { pageTitle } from '../../utils/title';
+
+const path = '/tools/serp-simulator/';
+const name = 'Google SERP Snippet Simulator';
+const description =
+	'Preview how your title tag and meta description render in Google desktop and mobile search results with real pixel-width measurement.';
+const alternates = {
+	en: '/tools/serp-simulator/',
+	pt: '/pt/ferramentas/simulador-serp/',
+};
+
+const pageUrl = absolute(Astro.site, path);
+
+const schema = [
+	{
+		...pageNode(Astro.site, { path, name, description }),
+		inLanguage: 'en',
+	},
+	{
+		'@type': 'WebApplication',
+		'@id': `${pageUrl}#app`,
+		name,
+		url: pageUrl,
+		description,
+		applicationCategory: 'UtilityApplication',
+		operatingSystem: 'Any',
+		browserRequirements: 'Requires JavaScript',
+		inLanguage: 'en',
+		author: authorRef(Astro.site),
+		offers: {
+			'@type': 'Offer',
+			price: '0',
+			priceCurrency: 'USD',
+		},
+	},
+	breadcrumb(Astro.site, [
+		['Home', '/'],
+		['Tools', '/tools/'],
+		['SERP Simulator', path],
+	]),
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={pageTitle('SERP Snippet Simulator (Pixel Width)')} description={description} schema={schema} alternates={alternates} />
+	</head>
+	<body>
+		<Header alternates={alternates} />
+		<main id="main" class="page">
+			<nav class="crumbs" aria-label="Breadcrumb">
+				<ol>
+					<li><a href="/tools/">Tools</a></li>
+					<li><span aria-hidden="true">›</span> SERP Simulator</li>
+				</ol>
+			</nav>
+
+			<header class="page-intro">
+				<h1>Google SERP Snippet Simulator</h1>
+				<p>
+					Check pixel widths for your title tag and meta description across desktop and mobile before publishing. Runs
+					entirely in your browser—no data is sent to a server.
+				</p>
+			</header>
+
+			<SerpSimulator locale="en" />
+
+			<section class="notes prose" aria-labelledby="how-to-use-heading">
+				<h2 id="how-to-use-heading">Why pixel width matters more than character count</h2>
+				<p>
+					Google truncates search snippets based on rendered width in pixels, not a fixed character ceiling. Wide letters
+					like <code>W</code> and <code>M</code> take nearly three times the horizontal space of <code>i</code> or
+					<code>l</code>, so a 55-character title in uppercase can truncate while a 62-character title in sentence case
+					fits cleanly.
+				</p>
+				<ul>
+					<li>
+						<strong>Title tags:</strong> keeping titles under roughly 580 px generally avoids desktop truncation while
+						staying legible on mobile.
+					</li>
+					<li>
+						<strong>Meta descriptions:</strong> aim for roughly 700–920 px on desktop and keep the main value proposition
+						inside the first 680 px so mobile users see it without cutoff.
+					</li>
+					<li>
+						<strong>Publish dates:</strong> when Google prepends a date to an article snippet, that date uses part of
+						your description budget. Test with the date field filled in for blog posts.
+					</li>
+					<li>
+						<strong>Dynamic rewrites:</strong> Google frequently rewrites titles or generates custom snippets from page
+						body copy depending on the user's query. Clean, accurate tags still reduce unwanted rewrites.
+					</li>
+				</ul>
+				<p>
+					Related guides: <a href="/blog/what-is-seo/">What Is SEO? A Simple, Complete Guide for Beginners</a> and{' '}
+					<a href="/blog/free-seo-tools/">Free SEO Tools in 2026: The Stack I Actually Use</a>.
+				</p>
+			</section>
+		</main>
+		<Footer compact />
+	</body>
+</html>
+
+<style>
+	.crumbs ol {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 0 0 20px;
+		padding: 0;
+		color: var(--meta);
+		font-size: 14px;
+		list-style: none;
+	}
+
+	.crumbs a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+
+	.notes {
+		margin-top: 64px;
+		padding-top: 40px;
+		border-top: 1px solid var(--line);
+	}
+
+	.notes h2 {
+		margin-top: 0;
+	}
+</style>

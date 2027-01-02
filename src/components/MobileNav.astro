@@ -36,6 +36,11 @@ const ptNavLabels: Record<string, string> = {
 	'/case-studies/': 'Projetos',
 	'/skills/': 'Habilidades',
 	'/blog/': 'Blog',
+	'/tools/': 'Ferramentas',
+};
+
+const ptNavHrefs: Record<string, string> = {
+	'/tools/': '/pt/ferramentas/',
 };
 
 const contactHref = locale === 'pt' ? '/pt/contact/' : '/contact/';
@@ -44,7 +49,7 @@ const ptHref = alternates?.pt ?? '/pt/';
 
 // Same pages and order as the desktop header; "Contact" becomes the dark last pill
 const links = NAV_LINKS.filter((link) => link.href !== '/contact/').map((link) => {
-	const href = locale === 'pt' ? `/pt${link.href}` : link.href;
+	const href = locale === 'pt' ? (ptNavHrefs[link.href] ?? `/pt${link.href}`) : link.href;
 	return {
 		href,
 		label: locale === 'pt' ? (ptNavLabels[link.href] ?? link.label) : link.label,

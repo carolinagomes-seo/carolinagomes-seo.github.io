@@ -1,0 +1,140 @@
+---
+import BaseHead from '../../../components/BaseHead.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import AiReadinessScanner from '../../../components/tools/AiReadinessScanner.astro';
+import { absolute, authorRef, breadcrumb, pageNode } from '../../../utils/schema';
+import { pageTitle } from '../../../utils/title';
+
+const path = '/pt/ferramentas/scanner-prontidao-ia/';
+const name = 'Scanner de prontidão para IA e GEO';
+const description =
+	'Analise qualquer URL pública para busca com IA: regras do robots.txt para GPTBot, OAI-SearchBot, ClaudeBot e PerplexityBot, HTML, canonical e JSON-LD.';
+const alternates = {
+	en: '/tools/ai-readiness-scanner/',
+	pt: '/pt/ferramentas/scanner-prontidao-ia/',
+};
+
+const pageUrl = absolute(Astro.site, path);
+
+const schema = [
+	{
+		...pageNode(Astro.site, { path, name, description }),
+		inLanguage: 'pt-BR',
+	},
+	{
+		'@type': 'WebApplication',
+		'@id': `${pageUrl}#app`,
+		name,
+		url: pageUrl,
+		description,
+		applicationCategory: 'UtilityApplication',
+		operatingSystem: 'Any',
+		browserRequirements: 'Requer JavaScript',
+		inLanguage: 'pt-BR',
+		author: authorRef(Astro.site),
+		offers: {
+			'@type': 'Offer',
+			price: '0',
+			priceCurrency: 'BRL',
+		},
+	},
+	breadcrumb(Astro.site, [
+		['Início', '/pt/'],
+		['Ferramentas', '/pt/ferramentas/'],
+		['Scanner de prontidão para IA', path],
+	]),
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<BaseHead
+			title={pageTitle('Scanner de prontidão para IA e GEO')}
+			description={description}
+			schema={schema}
+			alternates={alternates}
+		/>
+	</head>
+	<body>
+		<Header alternates={alternates} />
+		<main id="main" class="page">
+			<nav class="crumbs" aria-label="Trilha de navegação">
+				<ol>
+					<li><a href="/pt/ferramentas/">Ferramentas</a></li>
+					<li><span aria-hidden="true">›</span> Scanner de prontidão para IA</li>
+				</ol>
+			</nav>
+
+			<header class="page-intro">
+				<h1>Scanner de prontidão para IA e GEO</h1>
+				<p>
+					Verifique se uma URL pública libera crawlers de busca com IA e entrega HTML inicial limpo, canonical,
+					hierarquia de headings e dados estruturados em JSON-LD.
+				</p>
+			</header>
+
+			<AiReadinessScanner locale="pt" />
+
+			<section class="notes prose" aria-labelledby="scanner-notes-heading">
+				<h2 id="scanner-notes-heading">O que este scanner verifica (e seus limites)</h2>
+				<ul>
+					<li>
+						<strong>Acesso de crawlers no <code>robots.txt</code>:</strong> separa bots voltados à busca/recuperação
+						(<code>OAI-SearchBot</code>, <code>PerplexityBot</code>, <code>Bingbot</code>) de bots de treinamento
+						(<code>GPTBot</code>, <code>Google-Extended</code>).
+					</li>
+					<li>
+						<strong>HTML renderizado no servidor:</strong> muitos coletores de IA não executam JavaScript pesado no
+						navegador. Se o HTML inicial trouxer apenas um container vazio de SPA, o conteúdo pode não ser lido.
+					</li>
+					<li>
+						<strong>Entidades e dados estruturados:</strong> valida a sintaxe dos blocos JSON-LD e lista os tipos
+						<code>@type</code> presentes (como <code>Organization</code>, <code>BlogPosting</code>,
+						<code>FAQPage</code> ou <code>LocalBusiness</code>).
+					</li>
+					<li>
+						<strong>Limite técnico:</strong> sites com firewall (WAF) ou proteção anti-bot rígida podem responder 403;
+						o scanner testa acessibilidade pública sem contornar barreiras de segurança ou login.
+					</li>
+				</ul>
+				<p>
+					Guias relacionados:{' '}
+					<a href="/pt/blog/digital-pr-autoridade-marca-busca-ia/">Digital PR, links e autoridade de marca na busca com IA em 2027</a>{' '}
+					e <a href="/pt/blog/ferramentas-seo-gratis/">Ferramentas gratuitas de SEO em 2026: o stack que eu uso na prática</a>.
+				</p>
+			</section>
+		</main>
+		<Footer compact />
+	</body>
+</html>
+
+<style>
+	.crumbs ol {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 0 0 20px;
+		padding: 0;
+		color: var(--meta);
+		font-size: 14px;
+		list-style: none;
+	}
+
+	.crumbs a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+
+	.notes {
+		margin-top: 64px;
+		padding-top: 40px;
+		border-top: 1px solid var(--line);
+	}
+
+	.notes h2 {
+		margin-top: 0;
+	}
+</style>

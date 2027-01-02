@@ -38,6 +38,11 @@ const ptNavLabels: Record<string, string> = {
 	'/case-studies/': 'Projetos',
 	'/skills/': 'Habilidades',
 	'/blog/': 'Blog',
+	'/tools/': 'Ferramentas',
+};
+
+const ptNavHrefs: Record<string, string> = {
+	'/tools/': '/pt/ferramentas/',
 };
 
 const homeHref = locale === 'pt' ? '/pt/' : '/';
@@ -46,7 +51,7 @@ const contactHref = locale === 'pt' ? '/pt/contact/' : '/contact/';
 const links = NAV_LINKS.filter((link) => link.href !== '/contact/').map((link) =>
 	locale === 'pt'
 		? {
-				href: `/pt${link.href}`,
+				href: ptNavHrefs[link.href] ?? `/pt${link.href}`,
 				label: ptNavLabels[link.href] ?? link.label,
 			}
 		: link,
@@ -172,13 +177,13 @@ const ptHref = alternates?.pt ?? '/pt/';
 	.nav {
 		display: flex;
 		align-items: center;
-		gap: 32px;
+		gap: 28px;
 	}
 
 	.links {
 		display: flex;
 		align-items: center;
-		gap: 32px;
+		gap: 28px;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -207,7 +212,7 @@ const ptHref = alternates?.pt ?? '/pt/';
 		align-items: center;
 		flex-shrink: 0;
 		gap: 6px;
-		padding-left: 20px;
+		padding-left: 18px;
 		border-left: 1px solid var(--line-soft);
 		font-size: 13px;
 		letter-spacing: 0.02em;
@@ -239,7 +244,7 @@ const ptHref = alternates?.pt ?? '/pt/';
 		align-items: center;
 		flex-shrink: 0;
 		height: 40px;
-		padding: 0 24px;
+		padding: 0 22px;
 		border-radius: 999px;
 		background: var(--ink);
 		color: #fafaf8;
@@ -254,22 +259,22 @@ const ptHref = alternates?.pt ?? '/pt/';
 		color: #fafaf8;
 	}
 
-	/* Medium desktop: tighten spacing slightly before hiding the brand descriptor */
-	@media (max-width: 1120px) {
+	/* Medium desktop: tighten spacing to keep 5 links in one row */
+	@media (max-width: 1200px) {
 		.nav,
 		.links {
-			gap: 24px;
+			gap: 20px;
 		}
 
 		.lang-switch {
-			padding-left: 16px;
+			padding-left: 14px;
 		}
 	}
 
 	/* Tablet / narrow desktop: keep desktop nav in one clean row down to 768px */
 	@media (min-width: 768px) and (max-width: 1023px) {
 		.inner {
-			gap: 16px;
+			gap: 12px;
 		}
 
 		.brand-tag {
@@ -278,21 +283,22 @@ const ptHref = alternates?.pt ?? '/pt/';
 
 		.nav,
 		.links {
-			gap: 16px;
+			gap: 12px;
 		}
 
 		.links a {
-			font-size: 14px;
+			font-size: 13.5px;
 		}
 
 		.lang-switch {
-			padding-left: 12px;
+			padding-left: 10px;
+			font-size: 12.5px;
 		}
 
 		.contact {
-			height: 36px;
-			padding: 0 16px;
-			font-size: 14px;
+			height: 34px;
+			padding: 0 14px;
+			font-size: 13.5px;
 		}
 	}
 

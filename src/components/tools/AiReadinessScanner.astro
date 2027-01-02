@@ -1,0 +1,809 @@
+---
+interface Props {
+	locale: 'en' | 'pt';
+}
+
+const { locale } = Astro.props;
+
+// Replace with your deployed Cloudflare Worker URL (no trailing slash)
+const WORKER_URL = 'https://ai-readiness-scanner.SEU-SUBDOMINIO.workers.dev';
+
+const copy = {
+	en: {
+		urlLabel: 'URL to scan',
+		urlPlaceholder: 'https://carolinagomes-seo.github.io/blog/what-is-seo/',
+		scanBtn: 'Run scan',
+		scanningBtn: 'Scanning...',
+		tryExample: 'Test this portfolio',
+		workerMissing:
+			'Scanner endpoint is not connected yet. Deploy the Cloudflare Worker and update WORKER_URL in AiReadinessScanner.astro.',
+		invalidUrl: 'Enter a valid http:// or https:// URL.',
+		networkError: 'Could not reach the scanner endpoint. Check the URL or try again shortly.',
+		scoreLabel: 'Readiness summary',
+		passedLabel: 'checks passed',
+		copyJson: 'Copy raw JSON',
+		copied: 'Copied',
+		secIndex: 'HTTP & indexability',
+		secBots: 'AI crawlers (robots.txt)',
+		secContent: 'HTML & content clarity',
+		secSchema: 'Structured data (JSON-LD)',
+		statusHttp: 'HTTP status',
+		finalUrl: 'Final URL',
+		indexable: 'Indexability',
+		canonical: 'Canonical tag',
+		htmlLang: 'HTML lang attribute',
+		llmsTxt: 'llms.txt (optional)',
+		titleTag: 'Title tag',
+		metaDesc: 'Meta description',
+		h1Tag: 'H1 heading',
+		h2Count: 'H2 subheadings',
+		visibleWords: 'Visible HTML words',
+		jsRender: 'Initial HTML content',
+		schemaBlocks: 'JSON-LD blocks',
+		schemaTypes: 'Detected @type values',
+		ok: 'Pass',
+		warn: 'Review',
+		fail: 'Issue',
+		info: 'Optional',
+		allowed: 'Allowed',
+		blocked: 'Blocked',
+		indexableYes: 'Indexable (no noindex detected)',
+		indexableNo: 'Blocked by noindex',
+		canonicalMatch: 'Self-referencing canonical matches URL',
+		canonicalOther: 'Points to a different URL:',
+		canonicalMissing: 'Missing canonical link tag',
+		missing: 'Missing',
+		found: 'Found',
+		notFound: 'Not found',
+		robotsNotFound: 'No robots.txt found (crawlers allowed by default)',
+		jsOk: 'Readable text present in server HTML',
+		jsWarn: 'Very thin initial HTML with SPA shell—AI crawlers that skip JS may miss content',
+		schemaInvalid: 'Invalid JSON-LD block(s) found',
+		schemaNone: 'No JSON-LD structured data detected',
+		exampleUrl: 'https://carolinagomes-seo.github.io/blog/what-is-seo/',
+	},
+	pt: {
+		urlLabel: 'URL para analisar',
+		urlPlaceholder: 'https://carolinagomes-seo.github.io/pt/blog/o-que-e-seo/',
+		scanBtn: 'Analisar URL',
+		scanningBtn: 'Analisando...',
+		tryExample: 'Testar este portfólio',
+		workerMissing:
+			'O endpoint do scanner ainda não foi conectado. Publique o Cloudflare Worker e atualize WORKER_URL em AiReadinessScanner.astro.',
+		invalidUrl: 'Informe uma URL válida com http:// ou https://.',
+		networkError: 'Não foi possível consultar o endpoint do scanner. Confira a URL ou tente novamente.',
+		scoreLabel: 'Resumo de prontidão',
+		passedLabel: 'verificações aprovadas',
+		copyJson: 'Copiar JSON bruto',
+		copied: 'Copiado',
+		secIndex: 'HTTP e indexabilidade',
+		secBots: 'Crawlers de IA (robots.txt)',
+		secContent: 'HTML e clareza de conteúdo',
+		secSchema: 'Dados estruturados (JSON-LD)',
+		statusHttp: 'Status HTTP',
+		finalUrl: 'URL final',
+		indexable: 'Indexabilidade',
+		canonical: 'Tag canonical',
+		htmlLang: 'Atributo lang do HTML',
+		llmsTxt: 'llms.txt (opcional)',
+		titleTag: 'Title tag',
+		metaDesc: 'Meta description',
+		h1Tag: 'Título H1',
+		h2Count: 'Subtítulos H2',
+		visibleWords: 'Palavras visíveis no HTML',
+		jsRender: 'HTML inicial',
+		schemaBlocks: 'Blocos JSON-LD',
+		schemaTypes: 'Tipos @type detectados',
+		ok: 'OK',
+		warn: 'Revisar',
+		fail: 'Atenção',
+		info: 'Opcional',
+		allowed: 'Liberado',
+		blocked: 'Bloqueado',
+		indexableYes: 'Indexável (sem noindex detectado)',
+		indexableNo: 'Bloqueada por noindex',
+		canonicalMatch: 'Canonical autorreferenciada bate com a URL',
+		canonicalOther: 'Aponta para outra URL:',
+		canonicalMissing: 'Tag canonical ausente',
+		missing: 'Ausente',
+		found: 'Encontrado',
+		notFound: 'Não encontrado',
+		robotsNotFound: 'robots.txt ausente (crawlers liberados por padrão)',
+		jsOk: 'Texto legível presente no HTML inicial',
+		jsWarn: 'HTML inicial quase vazio com container SPA — bots de IA sem JS podem não ler o conteúdo',
+		schemaInvalid: 'Bloco(s) JSON-LD com sintaxe inválida',
+		schemaNone: 'Nenhum dado estruturado JSON-LD detectado',
+		exampleUrl: 'https://carolinagomes-seo.github.io/pt/blog/o-que-e-seo/',
+	},
+}[locale];
+
+const clientConfig = JSON.stringify({
+	workerUrl: WORKER_URL,
+	...copy,
+});
+---
+
+<section class="scanner-tool" data-ai-scanner>
+	<script type="application/json" data-scanner-config set:html={clientConfig} />
+
+	<form class="scan-form" data-scan-form novalidate>
+		<div class="input-head">
+			<label for="scanner-url">{copy.urlLabel}</label>
+			<button type="button" class="link-btn" data-action="example">{copy.tryExample}</button>
+		</div>
+		<div class="input-row">
+			<input
+				id="scanner-url"
+				type="url"
+				placeholder={copy.urlPlaceholder}
+				autocomplete="url"
+				required
+				data-input="url"
+			/>
+			<button type="submit" class="btn btn-primary" data-submit>{copy.scanBtn}</button>
+		</div>
+		<p class="error-banner" role="alert" data-error hidden></p>
+	</form>
+
+	<div class="results-wrap" data-results hidden>
+		<div class="summary-bar">
+			<div>
+				<span class="summary-label">{copy.scoreLabel}</span>
+				<strong class="summary-score" data-score></strong>
+				<span class="summary-url" data-summary-url></span>
+			</div>
+			<button type="button" class="btn" data-action="copy-json">{copy.copyJson}</button>
+		</div>
+
+		<div class="results-grid">
+			<article class="result-card">
+				<h2>{copy.secIndex}</h2>
+				<dl class="check-list" data-list="index"></dl>
+			</article>
+
+			<article class="result-card">
+				<h2>{copy.secBots}</h2>
+				<p class="robots-note" data-robots-note></p>
+				<ul class="bot-list" data-list="bots"></ul>
+			</article>
+
+			<article class="result-card">
+				<h2>{copy.secContent}</h2>
+				<dl class="check-list" data-list="content"></dl>
+			</article>
+
+			<article class="result-card">
+				<h2>{copy.secSchema}</h2>
+				<dl class="check-list" data-list="schema"></dl>
+			</article>
+		</div>
+	</div>
+</section>
+
+<script>
+	interface BotCheck {
+		name: string;
+		owner: string;
+		status: 'allowed' | 'blocked';
+		matchedVia: string;
+		matchedRule: string | null;
+	}
+
+	interface ScanPayload {
+		inputUrl: string;
+		finalUrl: string;
+		redirected: boolean;
+		status: number;
+		contentType: string;
+		xRobotsTag: string | null;
+		hasNoindex: boolean;
+		robots: {
+			url: string;
+			found: boolean;
+			status: number | null;
+			bots: BotCheck[];
+		};
+		llmsTxt: {
+			url: string;
+			found: boolean;
+			status: number | null;
+		};
+		page: {
+			htmlLang: string | null;
+			title: string | null;
+			metaDescription: string | null;
+			metaRobots: string | null;
+			canonical: string | null;
+			canonicalMatches: boolean;
+			h1Count: number;
+			firstH1: string | null;
+			h2Count: number;
+			wordCount: number;
+			likelyJsDependent: boolean;
+			schema: {
+				validBlocks: number;
+				invalidBlocks: number;
+				types: string[];
+			};
+		} | null;
+		error?: string;
+	}
+
+	const root = document.querySelector<HTMLElement>('[data-ai-scanner]');
+	const configEl = root?.querySelector<HTMLScriptElement>('[data-scanner-config]');
+
+	if (root && configEl?.textContent) {
+		const cfg = JSON.parse(configEl.textContent) as Record<string, string>;
+
+		const form = root.querySelector<HTMLFormElement>('[data-scan-form]');
+		const urlInput = root.querySelector<HTMLInputElement>('[data-input="url"]');
+		const submitBtn = root.querySelector<HTMLButtonElement>('[data-submit]');
+		const exampleBtn = root.querySelector<HTMLButtonElement>('[data-action="example"]');
+		const errorBox = root.querySelector<HTMLElement>('[data-error]');
+
+		const resultsWrap = root.querySelector<HTMLElement>('[data-results]');
+		const scoreEl = root.querySelector<HTMLElement>('[data-score]');
+		const summaryUrlEl = root.querySelector<HTMLElement>('[data-summary-url]');
+		const copyJsonBtn = root.querySelector<HTMLButtonElement>('[data-action="copy-json"]');
+
+		const indexList = root.querySelector<HTMLElement>('[data-list="index"]');
+		const botsList = root.querySelector<HTMLElement>('[data-list="bots"]');
+		const robotsNote = root.querySelector<HTMLElement>('[data-robots-note]');
+		const contentList = root.querySelector<HTMLElement>('[data-list="content"]');
+		const schemaList = root.querySelector<HTMLElement>('[data-list="schema"]');
+
+		let lastPayload: ScanPayload | null = null;
+
+		const showError = (msg: string) => {
+			if (!errorBox) return;
+			errorBox.textContent = msg;
+			errorBox.hidden = false;
+		};
+
+		const clearError = () => {
+			if (!errorBox) return;
+			errorBox.textContent = '';
+			errorBox.hidden = true;
+		};
+
+		const addCheckRow = (
+			container: HTMLElement | null,
+			label: string,
+			value: string,
+			state: 'ok' | 'warn' | 'fail' | 'info',
+		) => {
+			if (!container) return;
+			const row = document.createElement('div');
+			row.className = 'check-row';
+
+			const top = document.createElement('div');
+			top.className = 'check-top';
+
+			const dt = document.createElement('dt');
+			dt.textContent = label;
+
+			const pill = document.createElement('span');
+			pill.className = 'pill';
+			pill.dataset.state = state;
+			pill.textContent = cfg[state] ?? state;
+
+			top.appendChild(dt);
+			top.appendChild(pill);
+
+			const dd = document.createElement('dd');
+			dd.textContent = value;
+
+			row.appendChild(top);
+			row.appendChild(dd);
+			container.appendChild(row);
+		};
+
+		const renderReport = (data: ScanPayload) => {
+			lastPayload = data;
+			if (indexList) indexList.textContent = '';
+			if (botsList) botsList.textContent = '';
+			if (contentList) contentList.textContent = '';
+			if (schemaList) schemaList.textContent = '';
+
+			let passed = 0;
+			let total = 0;
+			const track = (ok: boolean) => {
+				total += 1;
+				if (ok) passed += 1;
+			};
+
+			// 1. HTTP & Indexability
+			const httpOk = data.status >= 200 && data.status < 300;
+			track(httpOk);
+			addCheckRow(indexList, cfg.statusHttp, `${data.status}`, httpOk ? 'ok' : 'fail');
+
+			if (data.redirected) {
+				addCheckRow(indexList, cfg.finalUrl, data.finalUrl, 'info');
+			}
+
+			const indexable = !data.hasNoindex;
+			track(indexable);
+			const noindexDetail = [data.page?.metaRobots, data.xRobotsTag].filter(Boolean).join(' · ');
+			addCheckRow(
+				indexList,
+				cfg.indexable,
+				indexable ? cfg.indexableYes : `${cfg.indexableNo}${noindexDetail ? ` (${noindexDetail})` : ''}`,
+				indexable ? 'ok' : 'fail',
+			);
+
+			const hasCanonical = Boolean(data.page?.canonical);
+			const canonicalOk = Boolean(data.page?.canonicalMatches);
+			track(hasCanonical);
+			addCheckRow(
+				indexList,
+				cfg.canonical,
+				!hasCanonical
+					? cfg.canonicalMissing
+					: canonicalOk
+						? cfg.canonicalMatch
+						: `${cfg.canonicalOther} ${data.page?.canonical}`,
+				!hasCanonical ? 'warn' : canonicalOk ? 'ok' : 'warn',
+			);
+
+			const hasLang = Boolean(data.page?.htmlLang);
+			track(hasLang);
+			addCheckRow(indexList, cfg.htmlLang, data.page?.htmlLang || cfg.missing, hasLang ? 'ok' : 'warn');
+
+			addCheckRow(
+				indexList,
+				cfg.llmsTxt,
+				data.llmsTxt.found ? `${cfg.found} (${data.llmsTxt.url})` : cfg.notFound,
+				data.llmsTxt.found ? 'ok' : 'info',
+			);
+
+			// 2. AI Crawlers
+			if (robotsNote) {
+				robotsNote.textContent = data.robots.found ? data.robots.url : cfg.robotsNotFound;
+			}
+
+			const searchBots = ['OAI-SearchBot', 'PerplexityBot', 'Bingbot'];
+			const searchBotsAllowed = data.robots.bots
+				.filter((b) => searchBots.includes(b.name))
+				.every((b) => b.status === 'allowed');
+			track(searchBotsAllowed);
+
+			data.robots.bots.forEach((bot) => {
+				if (!botsList) return;
+				const li = document.createElement('li');
+				li.className = 'bot-item';
+
+				const left = document.createElement('div');
+				const nameEl = document.createElement('strong');
+				nameEl.textContent = bot.name;
+				const ownerEl = document.createElement('span');
+				ownerEl.className = 'bot-owner';
+				ownerEl.textContent = bot.matchedRule ? `${bot.owner} · ${bot.matchedRule}` : bot.owner;
+				left.appendChild(nameEl);
+				left.appendChild(ownerEl);
+
+				const badge = document.createElement('span');
+				badge.className = 'pill';
+				badge.dataset.state = bot.status === 'allowed' ? 'ok' : 'fail';
+				badge.textContent = bot.status === 'allowed' ? cfg.allowed : cfg.blocked;
+
+				li.appendChild(left);
+				li.appendChild(badge);
+				botsList.appendChild(li);
+			});
+
+			// 3. Content & HTML clarity
+			const p = data.page;
+			const titleOk = Boolean(p?.title && p.title.length >= 15);
+			track(titleOk);
+			addCheckRow(
+				contentList,
+				cfg.titleTag,
+				p?.title ? `${p.title} (${p.title.length} chars)` : cfg.missing,
+				titleOk ? 'ok' : 'warn',
+			);
+
+			const descOk = Boolean(p?.metaDescription && p.metaDescription.length >= 70);
+			track(descOk);
+			addCheckRow(
+				contentList,
+				cfg.metaDesc,
+				p?.metaDescription ? `${p.metaDescription} (${p.metaDescription.length} chars)` : cfg.missing,
+				descOk ? 'ok' : 'warn',
+			);
+
+			const h1Ok = p?.h1Count === 1;
+			track(h1Ok);
+			addCheckRow(
+				contentList,
+				cfg.h1Tag,
+				p?.firstH1 ? `${p.firstH1} (count: ${p.h1Count})` : `${cfg.missing} (0)`,
+				h1Ok ? 'ok' : 'warn',
+			);
+
+			addCheckRow(contentList, cfg.h2Count, `${p?.h2Count ?? 0}`, (p?.h2Count ?? 0) > 0 ? 'ok' : 'info');
+
+			const renderOk = Boolean(p && !p.likelyJsDependent && p.wordCount >= 50);
+			track(renderOk);
+			addCheckRow(
+				contentList,
+				cfg.jsRender,
+				p?.likelyJsDependent ? cfg.jsWarn : `${cfg.jsOk} (~${p?.wordCount ?? 0})`,
+				p?.likelyJsDependent ? 'fail' : (p?.wordCount ?? 0) >= 50 ? 'ok' : 'warn',
+			);
+
+			// 4. Structured Data
+			const validSchema = p?.schema.validBlocks ?? 0;
+			const invalidSchema = p?.schema.invalidBlocks ?? 0;
+			const schemaOk = validSchema > 0 && invalidSchema === 0;
+			track(schemaOk);
+
+			addCheckRow(
+				schemaList,
+				cfg.schemaBlocks,
+				invalidSchema > 0
+					? `${validSchema} valid · ${invalidSchema} ${cfg.schemaInvalid}`
+					: validSchema > 0
+						? `${validSchema}`
+						: cfg.schemaNone,
+				invalidSchema > 0 ? 'fail' : validSchema > 0 ? 'ok' : 'warn',
+			);
+
+			addCheckRow(
+				schemaList,
+				cfg.schemaTypes,
+				p?.schema.types.length ? p.schema.types.join(', ') : cfg.missing,
+				p?.schema.types.length ? 'ok' : 'warn',
+			);
+
+			if (scoreEl) scoreEl.textContent = `${passed} / ${total} ${cfg.passedLabel}`;
+			if (summaryUrlEl) summaryUrlEl.textContent = data.finalUrl;
+			if (resultsWrap) resultsWrap.hidden = false;
+		};
+
+		form?.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			clearError();
+
+			if (!cfg.workerUrl || cfg.workerUrl.includes('SEU-SUBDOMINIO')) {
+				showError(cfg.workerMissing);
+				return;
+			}
+
+			const raw = urlInput?.value.trim() ?? '';
+			if (!raw) {
+				showError(cfg.invalidUrl);
+				return;
+			}
+
+			const normalized = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+			try {
+				new URL(normalized);
+			} catch {
+				showError(cfg.invalidUrl);
+				return;
+			}
+
+			if (submitBtn) {
+				submitBtn.disabled = true;
+				submitBtn.textContent = cfg.scanningBtn;
+			}
+
+			try {
+				const endpoint = `${cfg.workerUrl.replace(/\/$/, '')}/?url=${encodeURIComponent(normalized)}`;
+				const res = await fetch(endpoint);
+				const data = (await res.json()) as ScanPayload;
+
+				if (!res.ok || data.error) {
+					showError(data.error || cfg.networkError);
+					if (resultsWrap) resultsWrap.hidden = true;
+					return;
+				}
+
+				renderReport(data);
+			} catch {
+				showError(cfg.networkError);
+			} finally {
+				if (submitBtn) {
+					submitBtn.disabled = false;
+					submitBtn.textContent = cfg.scanBtn;
+				}
+			}
+		});
+
+		exampleBtn?.addEventListener('click', () => {
+			if (urlInput) {
+				urlInput.value = cfg.exampleUrl;
+				urlInput.focus();
+			}
+		});
+
+		copyJsonBtn?.addEventListener('click', async () => {
+			if (!lastPayload) return;
+			try {
+				await navigator.clipboard.writeText(JSON.stringify(lastPayload, null, 2));
+				copyJsonBtn.textContent = cfg.copied;
+				window.setTimeout(() => {
+					copyJsonBtn.textContent = cfg.copyJson;
+				}, 1800);
+			} catch {
+				// Clipboard unavailable
+			}
+		});
+	}
+</script>
+
+<style>
+	.scanner-tool {
+		--danger: #b42318;
+		margin-top: 44px;
+	}
+
+	.scan-form {
+		padding: 28px;
+		border: 1px solid var(--line-soft);
+		border-radius: 16px;
+		background: var(--surface);
+	}
+
+	.input-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		margin-bottom: 8px;
+	}
+
+	label {
+		color: var(--ink);
+		font-size: 14px;
+		font-weight: 500;
+	}
+
+	.link-btn {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--meta);
+		font: inherit;
+		font-size: 13px;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		cursor: pointer;
+	}
+
+	.link-btn:hover {
+		color: var(--ink);
+	}
+
+	.input-row {
+		display: flex;
+		gap: 12px;
+	}
+
+	input[type='url'] {
+		flex: 1;
+		min-width: 0;
+		height: 48px;
+		padding: 0 16px;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		background: #ffffff;
+		color: var(--ink);
+		font: inherit;
+		font-size: 15px;
+	}
+
+	input[type='url']:focus {
+		outline: 2px solid var(--ink);
+		outline-offset: 1px;
+		border-color: var(--ink);
+	}
+
+	.btn:disabled {
+		opacity: 0.65;
+		cursor: wait;
+	}
+
+	.error-banner {
+		margin: 14px 0 0;
+		padding: 12px 14px;
+		border: 1px solid var(--danger);
+		border-radius: 10px;
+		background: #ffffff;
+		color: var(--danger);
+		font-size: 14px;
+	}
+
+	.results-wrap {
+		margin-top: 28px;
+	}
+
+	.summary-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 20px 24px;
+		margin-bottom: 20px;
+		border: 1px solid var(--line-soft);
+		border-radius: 16px;
+		background: var(--surface);
+	}
+
+	.summary-label {
+		display: block;
+		color: var(--meta);
+		font-size: 12.5px;
+	}
+
+	.summary-score {
+		display: block;
+		color: var(--ink);
+		font-size: 22px;
+		font-weight: 600;
+		line-height: 1.25;
+	}
+
+	.summary-url {
+		display: block;
+		margin-top: 4px;
+		color: var(--muted);
+		font-size: 13.5px;
+		word-break: break-all;
+	}
+
+	.results-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px;
+	}
+
+	.result-card {
+		padding: 24px;
+		border: 1px solid var(--line-soft);
+		border-radius: 16px;
+		background: var(--surface);
+	}
+
+	.result-card h2 {
+		margin: 0 0 16px;
+		padding-bottom: 12px;
+		border-bottom: 1px solid var(--line-soft);
+		color: var(--ink);
+		font-size: 18px;
+		font-weight: 500;
+	}
+
+	.robots-note {
+		margin: 0 0 12px;
+		color: var(--meta);
+		font-size: 13px;
+		word-break: break-all;
+	}
+
+	.check-list {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
+
+	.check-list :global(.check-row) {
+		padding-bottom: 12px;
+		border-bottom: 1px solid var(--line-soft);
+	}
+
+	.check-list :global(.check-row:last-child) {
+		padding-bottom: 0;
+		border-bottom: 0;
+	}
+
+	.check-list :global(.check-top) {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+		margin-bottom: 4px;
+	}
+
+	.check-list :global(dt) {
+		color: var(--ink);
+		font-size: 14px;
+		font-weight: 500;
+	}
+
+	.check-list :global(dd) {
+		margin: 0;
+		color: var(--muted);
+		font-size: 13.5px;
+		line-height: 1.45;
+		word-break: break-word;
+	}
+
+	.bot-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.bot-list :global(.bot-item) {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		padding-bottom: 10px;
+		border-bottom: 1px solid var(--line-soft);
+	}
+
+	.bot-list :global(.bot-item:last-child) {
+		padding-bottom: 0;
+		border-bottom: 0;
+	}
+
+	.bot-list :global(strong) {
+		display: block;
+		color: var(--ink);
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.bot-list :global(.bot-owner) {
+		display: block;
+		color: var(--meta);
+		font-size: 12.5px;
+	}
+
+	.scanner-tool :global(.pill) {
+		flex: none;
+		padding: 2px 9px;
+		border-radius: 999px;
+		border: 1px solid var(--chip-border);
+		font-size: 11.5px;
+		font-weight: 600;
+		line-height: 1.45;
+	}
+
+	.scanner-tool :global(.pill[data-state='ok']) {
+		border-color: var(--success);
+		color: var(--success);
+	}
+
+	.scanner-tool :global(.pill[data-state='warn']) {
+		border-color: var(--progress);
+		color: var(--progress);
+	}
+
+	.scanner-tool :global(.pill[data-state='fail']) {
+		border-color: var(--danger);
+		color: var(--danger);
+	}
+
+	.scanner-tool :global(.pill[data-state='info']) {
+		color: var(--meta);
+	}
+
+	@media (max-width: 960px) {
+		.results-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 767px) {
+		.scanner-tool {
+			margin-top: 28px;
+		}
+
+		.scan-form,
+		.result-card {
+			padding: 20px;
+		}
+
+		.input-row {
+			flex-direction: column;
+		}
+	}
+</style>

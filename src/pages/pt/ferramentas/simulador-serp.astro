@@ -1,0 +1,138 @@
+---
+import BaseHead from '../../../components/BaseHead.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import SerpSimulator from '../../../components/tools/SerpSimulator.astro';
+import { absolute, authorRef, breadcrumb, pageNode } from '../../../utils/schema';
+import { pageTitle } from '../../../utils/title';
+
+const path = '/pt/ferramentas/simulador-serp/';
+const name = 'Simulador de SERP do Google';
+const description =
+	'Pré-visualize como sua title tag e meta description aparecem no Google desktop e mobile com medição real de largura em pixels.';
+const alternates = {
+	en: '/tools/serp-simulator/',
+	pt: '/pt/ferramentas/simulador-serp/',
+};
+
+const pageUrl = absolute(Astro.site, path);
+
+const schema = [
+	{
+		...pageNode(Astro.site, { path, name, description }),
+		inLanguage: 'pt-BR',
+	},
+	{
+		'@type': 'WebApplication',
+		'@id': `${pageUrl}#app`,
+		name,
+		url: pageUrl,
+		description,
+		applicationCategory: 'UtilityApplication',
+		operatingSystem: 'Any',
+		browserRequirements: 'Requer JavaScript',
+		inLanguage: 'pt-BR',
+		author: authorRef(Astro.site),
+		offers: {
+			'@type': 'Offer',
+			price: '0',
+			priceCurrency: 'BRL',
+		},
+	},
+	breadcrumb(Astro.site, [
+		['Início', '/pt/'],
+		['Ferramentas', '/pt/ferramentas/'],
+		['Simulador de SERP', path],
+	]),
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<BaseHead title={pageTitle('Simulador de SERP (Largura em Pixels)')} description={description} schema={schema} alternates={alternates} />
+	</head>
+	<body>
+		<Header alternates={alternates} />
+		<main id="main" class="page">
+			<nav class="crumbs" aria-label="Trilha de navegação">
+				<ol>
+					<li><a href="/pt/ferramentas/">Ferramentas</a></li>
+					<li><span aria-hidden="true">›</span> Simulador de SERP</li>
+				</ol>
+			</nav>
+
+			<header class="page-intro">
+				<h1>Simulador de SERP do Google</h1>
+				<p>
+					Confira a largura em pixels da title tag e da meta description no desktop e no celular antes de publicar. Todo
+					o cálculo roda localmente no navegador, sem envio de dados a servidores externos.
+				</p>
+			</header>
+
+			<SerpSimulator locale="pt" />
+
+			<section class="notes prose" aria-labelledby="how-to-use-heading">
+				<h2 id="how-to-use-heading">Por que a largura em pixels importa mais que o número de caracteres</h2>
+				<p>
+					O Google corta títulos e descrições conforme o espaço horizontal ocupado em pixels, não por uma contagem fixa
+					de caracteres. Letras largas como <code>W</code> e <code>M</code> ocupam quase três vezes o espaço de
+					<code>i</code> ou <code>l</code>, fazendo um título curto em caixa alta ser cortado antes de um título maior
+					em caixa mista.
+				</p>
+				<ul>
+					<li>
+						<strong>Title tags:</strong> manter o título abaixo de aproximadamente 580 px geralmente evita cortes no
+						desktop e preserva boa leitura no celular.
+					</li>
+					<li>
+						<strong>Meta descriptions:</strong> mire entre 700 e 920 px no desktop e concentre o argumento principal nos
+						primeiros 680 px para evitar cortes no mobile.
+					</li>
+					<li>
+						<strong>Datas de publicação:</strong> quando o Google exibe a data antes do resumo de um artigo, ela consome
+						parte do limite da descrição. Preencha o campo de data ao testar posts de blog.
+					</li>
+					<li>
+						<strong>Reescritas dinâmicas:</strong> o Google pode reescrever títulos ou montar trechos direto do corpo da
+						página conforme a busca do usuário. Tags claras e fiéis ao conteúdo reduzem reescritas indesejadas.
+					</li>
+				</ul>
+				<p>
+					Guias relacionados: <a href="/pt/blog/o-que-e-seo/">O que é SEO? Um guia simples e completo para iniciantes</a> e{' '}
+					<a href="/pt/blog/ferramentas-seo-gratis/">Ferramentas gratuitas de SEO em 2026: o stack que eu uso na prática</a>.
+				</p>
+			</section>
+		</main>
+		<Footer compact />
+	</body>
+</html>
+
+<style>
+	.crumbs ol {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 0 0 20px;
+		padding: 0;
+		color: var(--meta);
+		font-size: 14px;
+		list-style: none;
+	}
+
+	.crumbs a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+
+	.notes {
+		margin-top: 64px;
+		padding-top: 40px;
+		border-top: 1px solid var(--line);
+	}
+
+	.notes h2 {
+		margin-top: 0;
+	}
+</style>

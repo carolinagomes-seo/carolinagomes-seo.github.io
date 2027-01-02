@@ -1,0 +1,1093 @@
+---
+interface Props {
+	locale: 'en' | 'pt';
+}
+
+const { locale } = Astro.props;
+
+const copy = {
+	en: {
+		tabBuilder: 'Build link tag',
+		tabValidator: 'Validate HTML',
+		modeAria: 'Tool mode',
+		inputsHeading: 'Link configuration',
+		outputHeading: 'Generated HTML & interpretation',
+		urlLabel: 'Destination URL',
+		urlPlaceholder: 'https://example.com/guide/',
+		anchorLabel: 'Anchor text',
+		anchorPlaceholder: 'Complete link building guide',
+		typeLegend: 'Relationship with destination page',
+		types: {
+			editorial: {
+				label: 'Editorial endorsement (standard link)',
+				desc: 'Organic citation, source, or resource you vouch for. No SEO qualifier needed.',
+			},
+			sponsored: {
+				label: 'Paid, sponsored, or affiliate placement',
+				desc: 'Adds rel="sponsored" to comply with Google spam policies.',
+			},
+			ugc: {
+				label: 'User-generated content (comments, forums)',
+				desc: 'Adds rel="ugc" for links submitted by users without editorial vetting.',
+			},
+			nofollow: {
+				label: 'No endorsement / untrusted reference',
+				desc: 'Adds rel="nofollow" when you want to link without vouching for the target.',
+			},
+		},
+		optionsLegend: 'Additional attributes',
+		newTabLabel: 'Open in a new tab (target="_blank" + rel="noopener")',
+		nofollowFallbackLabel: 'Also include nofollow (e.g. rel="sponsored nofollow")',
+		noreferrerLabel: 'Strip HTTP referrer (adds rel="noreferrer")',
+		noreferrerHint: 'Note: noreferrer hides referral source in Google Analytics (clicks may appear as Direct).',
+		copyHtml: 'Copy HTML tag',
+		copied: 'Copied',
+		loadExample: 'Load example',
+		clear: 'Clear',
+		signalLabel: 'Google signal',
+		creditLabel: 'Direct ranking credit',
+		analyticsLabel: 'Analytics referral',
+		signalEditorial: 'Editorial endorsement (no rel restriction)',
+		signalSponsored: 'Commercial / paid hint (sponsored)',
+		signalUgc: 'User-submitted hint (ugc)',
+		signalNofollow: 'Unendorsed hint (nofollow)',
+		creditYes: 'Eligible to pass credit',
+		creditNo: 'Generally not passed (hint)',
+		analyticsNormal: 'Standard referral header sent',
+		analyticsStripped: 'Referrer stripped (may show as Direct in GA4)',
+		validatorHeading: 'Paste HTML containing <a> tags',
+		validatorPlaceholder: '<a href="https://example.com/promo" rel="sponsored noopener" target="_blank">Partner offer</a>',
+		validatorResultsHeading: 'Audit results',
+		validatorEmpty: 'Paste one or more HTML <a> tags to inspect their rel attributes.',
+		validatorNoLinks: 'No <a> elements found in the pasted HTML.',
+		linksFound: 'links found',
+		linkFound: 'link found',
+		colAnchor: 'Anchor & URL',
+		colRel: 'Rel tokens',
+		colAssessment: 'SEO assessment',
+		none: 'None (standard editorial link)',
+		noHref: 'Missing href attribute',
+		emptyAnchor: '(no anchor text)',
+		warnDofollow: 'Invalid token "dofollow": not a real HTML or Google attribute—remove it.',
+		warnNoreferrer: 'Includes "noreferrer": does not hurt SEO, but strips referral data in analytics.',
+		warnTargetBlank: 'Uses target="_blank" without "noopener": add noopener for older browser safety.',
+		warnRedundantExternal: 'Informational: "external" is valid HTML but ignored by Google for ranking qualification.',
+		warnUnknownPrefix: 'Unrecognized or non-standard rel token:',
+		assessEditorial: 'Editorial endorsement (eligible to pass ranking credit)',
+		assessSponsored: 'Qualified as paid/sponsored (generally no direct ranking credit)',
+		assessUgc: 'Qualified as user-generated content (generally no direct ranking credit)',
+		assessNofollow: 'Qualified as nofollow (generally no direct ranking credit)',
+		exampleBuilder: {
+			url: 'https://example.com/partner-offer/',
+			anchor: 'Partner pricing overview',
+			type: 'sponsored',
+		},
+		exampleHtml: `<a href="https://example.com/study/">Original industry study</a>\n<a href="https://partner.example.com/" rel="sponsored nofollow noopener" target="_blank">Sponsored review</a>\n<a href="https://forum.example.com/u/12" rel="ugc noreferrer">Community comment</a>\n<a href="https://blog.example.com/" rel="dofollow" target="_blank">Guest post link</a>`,
+	},
+	pt: {
+		tabBuilder: 'Gerar tag de link',
+		tabValidator: 'Validar HTML',
+		modeAria: 'Modo da ferramenta',
+		inputsHeading: 'Configuração do link',
+		outputHeading: 'HTML gerado e interpretação',
+		urlLabel: 'URL de destino',
+		urlPlaceholder: 'https://exemplo.com.br/guia/',
+		anchorLabel: 'Texto âncora',
+		anchorPlaceholder: 'Guia completo de link building',
+		typeLegend: 'Relação com a página de destino',
+		types: {
+			editorial: {
+				label: 'Endosso editorial (link padrão)',
+				desc: 'Citação orgânica, fonte ou recurso que você endossa. Não precisa de qualificador de SEO.',
+			},
+			sponsored: {
+				label: 'Inserção paga, publipost ou afiliado',
+				desc: 'Adiciona rel="sponsored" para cumprir as políticas de spam do Google.',
+			},
+			ugc: {
+				label: 'Conteúdo gerado por usuários (comentários, fóruns)',
+				desc: 'Adiciona rel="ugc" para links enviados por terceiros sem revisão editorial.',
+			},
+			nofollow: {
+				label: 'Sem endosso / referência não avalizada',
+				desc: 'Adiciona rel="nofollow" quando você quer linkar sem endossar o destino.',
+			},
+		},
+		optionsLegend: 'Atributos adicionais',
+		newTabLabel: 'Abrir em nova aba (target="_blank" + rel="noopener")',
+		nofollowFallbackLabel: 'Incluir também nofollow (ex.: rel="sponsored nofollow")',
+		noreferrerLabel: 'Ocultar HTTP referrer (adiciona rel="noreferrer")',
+		noreferrerHint: 'Atenção: noreferrer remove a origem do clique no Google Analytics (pode aparecer como Direct).',
+		copyHtml: 'Copiar tag HTML',
+		copied: 'Copiado',
+		loadExample: 'Carregar exemplo',
+		clear: 'Limpar',
+		signalLabel: 'Sinal ao Google',
+		creditLabel: 'Transferência direta de autoridade',
+		analyticsLabel: 'Referência no analytics',
+		signalEditorial: 'Endosso editorial (sem restrição de rel)',
+		signalSponsored: 'Sinal comercial / pago (sponsored)',
+		signalUgc: 'Sinal de conteúdo de usuário (ugc)',
+		signalNofollow: 'Sinal sem endosso (nofollow)',
+		creditYes: 'Elegível para repassar autoridade',
+		creditNo: 'Em geral, não repassada (sinal/hint)',
+		analyticsNormal: 'Cabeçalho referrer enviado normalmente',
+		analyticsStripped: 'Referrer removido (pode aparecer como Direct no GA4)',
+		validatorHeading: 'Cole um trecho HTML com tags <a>',
+		validatorPlaceholder: '<a href="https://exemplo.com.br/oferta" rel="sponsored noopener" target="_blank">Oferta parceira</a>',
+		validatorResultsHeading: 'Resultado da auditoria',
+		validatorEmpty: 'Cole uma ou mais tags HTML <a> para inspecionar os atributos rel.',
+		validatorNoLinks: 'Nenhum elemento <a> encontrado no HTML colado.',
+		linksFound: 'links encontrados',
+		linkFound: 'link encontrado',
+		colAnchor: 'Âncora e URL',
+		colRel: 'Atributos rel',
+		colAssessment: 'Leitura de SEO',
+		none: 'Nenhum (link editorial padrão)',
+		noHref: 'Atributo href ausente',
+		emptyAnchor: '(sem texto âncora)',
+		warnDofollow: 'Token inválido "dofollow": não é um atributo HTML nem reconhecido pelo Google — remova.',
+		warnNoreferrer: 'Contém "noreferrer": não prejudica o SEO, mas oculta a origem do clique no analytics.',
+		warnTargetBlank: 'Usa target="_blank" sem "noopener": adicione noopener para compatibilidade e segurança.',
+		warnRedundantExternal: 'Informativo: "external" é válido em HTML, mas ignorado pelo Google para qualificação de SEO.',
+		warnUnknownPrefix: 'Token rel não padrão ou incomum:',
+		assessEditorial: 'Endosso editorial (elegível para repassar autoridade)',
+		assessSponsored: 'Qualificado como pago/patrocinado (em geral, sem repasse direto)',
+		assessUgc: 'Qualificado como conteúdo de usuário (em geral, sem repasse direto)',
+		assessNofollow: 'Qualificado como nofollow (em geral, sem repasse direto)',
+		exampleBuilder: {
+			url: 'https://exemplo.com.br/parceiro/',
+			anchor: 'Condições do parceiro',
+			type: 'sponsored',
+		},
+		exampleHtml: `<a href="https://exemplo.com.br/estudo/">Estudo original do setor</a>\n<a href="https://parceiro.exemplo.com.br/" rel="sponsored nofollow noopener" target="_blank">Publipost patrocinado</a>\n<a href="https://forum.exemplo.com.br/u/12" rel="ugc noreferrer">Comentário da comunidade</a>\n<a href="https://blog.exemplo.com.br/" rel="dofollow" target="_blank">Link de guest post</a>`,
+	},
+}[locale];
+
+const clientConfig = JSON.stringify({
+	copyHtml: copy.copyHtml,
+	copied: copy.copied,
+	signalEditorial: copy.signalEditorial,
+	signalSponsored: copy.signalSponsored,
+	signalUgc: copy.signalUgc,
+	signalNofollow: copy.signalNofollow,
+	creditYes: copy.creditYes,
+	creditNo: copy.creditNo,
+	analyticsNormal: copy.analyticsNormal,
+	analyticsStripped: copy.analyticsStripped,
+	validatorEmpty: copy.validatorEmpty,
+	validatorNoLinks: copy.validatorNoLinks,
+	linksFound: copy.linksFound,
+	linkFound: copy.linkFound,
+	none: copy.none,
+	noHref: copy.noHref,
+	emptyAnchor: copy.emptyAnchor,
+	warnDofollow: copy.warnDofollow,
+	warnNoreferrer: copy.warnNoreferrer,
+	warnTargetBlank: copy.warnTargetBlank,
+	warnRedundantExternal: copy.warnRedundantExternal,
+	warnUnknownPrefix: copy.warnUnknownPrefix,
+	assessEditorial: copy.assessEditorial,
+	assessSponsored: copy.assessSponsored,
+	assessUgc: copy.assessUgc,
+	assessNofollow: copy.assessNofollow,
+	exampleBuilder: copy.exampleBuilder,
+	exampleHtml: copy.exampleHtml,
+});
+---
+
+<section class="rel-tool" data-rel-tool>
+	<script type="application/json" data-rel-config set:html={clientConfig} />
+
+	<div class="mode-bar" role="tablist" aria-label={copy.modeAria}>
+		<button type="button" class="mode-btn" role="tab" aria-selected="true" data-tab="builder">
+			{copy.tabBuilder}
+		</button>
+		<button type="button" class="mode-btn" role="tab" aria-selected="false" data-tab="validator">
+			{copy.tabValidator}
+		</button>
+	</div>
+
+	<!-- Mode 1: Builder -->
+	<div class="tab-panel" data-panel="builder">
+		<div class="tool-grid">
+			<div class="panel">
+				<div class="panel-head">
+					<h2>{copy.inputsHeading}</h2>
+					<div class="quick-actions">
+						<button type="button" class="link-btn" data-action="builder-example">{copy.loadExample}</button>
+						<button type="button" class="link-btn" data-action="builder-clear">{copy.clear}</button>
+					</div>
+				</div>
+
+				<div class="field">
+					<label for="rel-url">{copy.urlLabel}</label>
+					<input
+						id="rel-url"
+						type="url"
+						value={copy.exampleBuilder.url}
+						placeholder={copy.urlPlaceholder}
+						data-input="url"
+					/>
+				</div>
+
+				<div class="field">
+					<label for="rel-anchor">{copy.anchorLabel}</label>
+					<input
+						id="rel-anchor"
+						type="text"
+						value={copy.exampleBuilder.anchor}
+						placeholder={copy.anchorPlaceholder}
+						data-input="anchor"
+					/>
+				</div>
+
+				<fieldset class="fieldset">
+					<legend>{copy.typeLegend}</legend>
+					<div class="radio-list">
+						<label class="option-card">
+							<input type="radio" name="rel-type" value="editorial" />
+							<span>
+								<strong>{copy.types.editorial.label}</strong>
+								<small>{copy.types.editorial.desc}</small>
+							</span>
+						</label>
+						<label class="option-card">
+							<input type="radio" name="rel-type" value="sponsored" checked />
+							<span>
+								<strong>{copy.types.sponsored.label}</strong>
+								<small>{copy.types.sponsored.desc}</small>
+							</span>
+						</label>
+						<label class="option-card">
+							<input type="radio" name="rel-type" value="ugc" />
+							<span>
+								<strong>{copy.types.ugc.label}</strong>
+								<small>{copy.types.ugc.desc}</small>
+							</span>
+						</label>
+						<label class="option-card">
+							<input type="radio" name="rel-type" value="nofollow" />
+							<span>
+								<strong>{copy.types.nofollow.label}</strong>
+								<small>{copy.types.nofollow.desc}</small>
+							</span>
+						</label>
+					</div>
+				</fieldset>
+
+				<fieldset class="fieldset">
+					<legend>{copy.optionsLegend}</legend>
+					<div class="check-list">
+						<label class="check-row">
+							<input type="checkbox" data-input="newTab" checked />
+							<span>{copy.newTabLabel}</span>
+						</label>
+						<label class="check-row" data-fallback-wrap>
+							<input type="checkbox" data-input="nofollowFallback" />
+							<span>{copy.nofollowFallbackLabel}</span>
+						</label>
+						<label class="check-row">
+							<input type="checkbox" data-input="noreferrer" />
+							<span>{copy.noreferrerLabel}</span>
+						</label>
+					</div>
+					<p class="hint">{copy.noreferrerHint}</p>
+				</fieldset>
+			</div>
+
+			<div class="panel">
+				<div class="panel-head">
+					<h2>{copy.outputHeading}</h2>
+				</div>
+
+				<pre class="code-output"><code data-output="html"></code></pre>
+
+				<div class="actions output-actions">
+					<button type="button" class="btn btn-primary" data-action="copy-html">{copy.copyHtml}</button>
+				</div>
+
+				<dl class="summary-list">
+					<div>
+						<dt>{copy.signalLabel}</dt>
+						<dd data-output="signal"></dd>
+					</div>
+					<div>
+						<dt>{copy.creditLabel}</dt>
+						<dd data-output="credit"></dd>
+					</div>
+					<div>
+						<dt>{copy.analyticsLabel}</dt>
+						<dd data-output="analytics"></dd>
+					</div>
+				</dl>
+			</div>
+		</div>
+	</div>
+
+	<!-- Mode 2: Validator -->
+	<div class="tab-panel" data-panel="validator" hidden>
+		<div class="panel">
+			<div class="panel-head">
+				<h2>{copy.validatorHeading}</h2>
+				<div class="quick-actions">
+					<button type="button" class="link-btn" data-action="validator-example">{copy.loadExample}</button>
+					<button type="button" class="link-btn" data-action="validator-clear">{copy.clear}</button>
+				</div>
+			</div>
+
+			<div class="field">
+				<label class="sr-only" for="rel-html-input">{copy.validatorHeading}</label>
+				<textarea
+					id="rel-html-input"
+					rows="6"
+					placeholder={copy.validatorPlaceholder}
+					data-input="rawHtml"
+				>{copy.exampleHtml}</textarea>
+			</div>
+
+			<div class="audit-header">
+				<h3>{copy.validatorResultsHeading}</h3>
+				<span class="audit-count" data-output="count"></span>
+			</div>
+
+			<div class="audit-results" data-output="results"></div>
+		</div>
+	</div>
+</section>
+
+<script>
+	interface RelConfig {
+		copyHtml: string;
+		copied: string;
+		signalEditorial: string;
+		signalSponsored: string;
+		signalUgc: string;
+		signalNofollow: string;
+		creditYes: string;
+		creditNo: string;
+		analyticsNormal: string;
+		analyticsStripped: string;
+		validatorEmpty: string;
+		validatorNoLinks: string;
+		linksFound: string;
+		linkFound: string;
+		none: string;
+		noHref: string;
+		emptyAnchor: string;
+		warnDofollow: string;
+		warnNoreferrer: string;
+		warnTargetBlank: string;
+		warnRedundantExternal: string;
+		warnUnknownPrefix: string;
+		assessEditorial: string;
+		assessSponsored: string;
+		assessUgc: string;
+		assessNofollow: string;
+		exampleBuilder: { url: string; anchor: string; type: string };
+		exampleHtml: string;
+	}
+
+	const root = document.querySelector<HTMLElement>('[data-rel-tool]');
+	const configEl = root?.querySelector<HTMLScriptElement>('[data-rel-config]');
+
+	if (root && configEl?.textContent) {
+		const cfg: RelConfig = JSON.parse(configEl.textContent);
+
+		const tabButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-tab]'));
+		const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-panel]'));
+
+		const urlInput = root.querySelector<HTMLInputElement>('[data-input="url"]');
+		const anchorInput = root.querySelector<HTMLInputElement>('[data-input="anchor"]');
+		const typeRadios = Array.from(root.querySelectorAll<HTMLInputElement>('input[name="rel-type"]'));
+		const newTabInput = root.querySelector<HTMLInputElement>('[data-input="newTab"]');
+		const fallbackWrap = root.querySelector<HTMLElement>('[data-fallback-wrap]');
+		const fallbackInput = root.querySelector<HTMLInputElement>('[data-input="nofollowFallback"]');
+		const noreferrerInput = root.querySelector<HTMLInputElement>('[data-input="noreferrer"]');
+
+		const htmlOut = root.querySelector<HTMLElement>('[data-output="html"]');
+		const signalOut = root.querySelector<HTMLElement>('[data-output="signal"]');
+		const creditOut = root.querySelector<HTMLElement>('[data-output="credit"]');
+		const analyticsOut = root.querySelector<HTMLElement>('[data-output="analytics"]');
+
+		const copyBtn = root.querySelector<HTMLButtonElement>('[data-action="copy-html"]');
+		const builderExampleBtn = root.querySelector<HTMLButtonElement>('[data-action="builder-example"]');
+		const builderClearBtn = root.querySelector<HTMLButtonElement>('[data-action="builder-clear"]');
+
+		const rawHtmlInput = root.querySelector<HTMLTextAreaElement>('[data-input="rawHtml"]');
+		const countOut = root.querySelector<HTMLElement>('[data-output="count"]');
+		const resultsOut = root.querySelector<HTMLElement>('[data-output="results"]');
+		const validatorExampleBtn = root.querySelector<HTMLButtonElement>('[data-action="validator-example"]');
+		const validatorClearBtn = root.querySelector<HTMLButtonElement>('[data-action="validator-clear"]');
+
+		const KNOWN_SAFE_TOKENS = new Set([
+			'nofollow',
+			'sponsored',
+			'ugc',
+			'noopener',
+			'noreferrer',
+			'external',
+			'me',
+			'author',
+			'bookmark',
+			'help',
+			'license',
+			'next',
+			'prev',
+			'tag',
+		]);
+
+		const escapeHtml = (value: string): string =>
+			value
+				.replace(/&/g, '&amp;')
+				.replace(/</g, '&lt;')
+				.replace(/>/g, '&gt;')
+				.replace(/"/g, '&quot;');
+
+		const getSelectedType = (): string =>
+			typeRadios.find((r) => r.checked)?.value ?? 'editorial';
+
+		const updateBuilder = () => {
+			const url = urlInput?.value.trim() || 'https://example.com/';
+			const anchor = anchorInput?.value.trim() || 'Example link';
+			const type = getSelectedType();
+			const openNewTab = Boolean(newTabInput?.checked);
+			const useFallback = Boolean(fallbackInput?.checked);
+			const useNoreferrer = Boolean(noreferrerInput?.checked);
+
+			const showFallback = type === 'sponsored' || type === 'ugc';
+			if (fallbackWrap) fallbackWrap.hidden = !showFallback;
+
+			const relTokens: string[] = [];
+			if (type === 'sponsored') relTokens.push('sponsored');
+			if (type === 'ugc') relTokens.push('ugc');
+			if (type === 'nofollow' || (showFallback && useFallback)) relTokens.push('nofollow');
+			if (openNewTab) relTokens.push('noopener');
+			if (useNoreferrer) relTokens.push('noreferrer');
+
+			const attrs = [`href="${escapeHtml(url)}"`];
+			if (relTokens.length > 0) attrs.push(`rel="${relTokens.join(' ')}"`);
+			if (openNewTab) attrs.push('target="_blank"');
+
+			if (htmlOut) {
+				htmlOut.textContent = `<a ${attrs.join(' ')}>${escapeHtml(anchor)}</a>`;
+			}
+
+			if (signalOut) {
+				const signalMap: Record<string, string> = {
+					editorial: cfg.signalEditorial,
+					sponsored: cfg.signalSponsored,
+					ugc: cfg.signalUgc,
+					nofollow: cfg.signalNofollow,
+				};
+				signalOut.textContent = signalMap[type] ?? cfg.signalEditorial;
+			}
+
+			if (creditOut) {
+				const passes = type === 'editorial';
+				creditOut.textContent = passes ? cfg.creditYes : cfg.creditNo;
+				creditOut.dataset.state = passes ? 'good' : 'neutral';
+			}
+
+			if (analyticsOut) {
+				analyticsOut.textContent = useNoreferrer ? cfg.analyticsStripped : cfg.analyticsNormal;
+				analyticsOut.dataset.state = useNoreferrer ? 'warn' : 'good';
+			}
+		};
+
+		const renderValidator = () => {
+			if (!resultsOut || !countOut) return;
+			const raw = rawHtmlInput?.value.trim() ?? '';
+			resultsOut.textContent = '';
+
+			if (!raw) {
+				countOut.textContent = '';
+				const p = document.createElement('p');
+				p.className = 'empty-msg';
+				p.textContent = cfg.validatorEmpty;
+				resultsOut.appendChild(p);
+				return;
+			}
+
+			const parser = new DOMParser();
+			const doc = parser.parseFromString(raw, 'text/html');
+			const anchors = Array.from(doc.querySelectorAll('a'));
+
+			if (anchors.length === 0) {
+				countOut.textContent = '';
+				const p = document.createElement('p');
+				p.className = 'empty-msg';
+				p.textContent = cfg.validatorNoLinks;
+				resultsOut.appendChild(p);
+				return;
+			}
+
+			countOut.textContent = `${anchors.length} ${anchors.length === 1 ? cfg.linkFound : cfg.linksFound}`;
+
+			anchors.forEach((a) => {
+				const href = a.getAttribute('href')?.trim() ?? '';
+				const anchorText = a.textContent?.trim() || cfg.emptyAnchor;
+				const target = (a.getAttribute('target') ?? '').trim().toLowerCase();
+				const relRaw = (a.getAttribute('rel') ?? '').trim();
+				const tokens = relRaw ? Array.from(new Set(relRaw.toLowerCase().split(/\s+/).filter(Boolean))) : [];
+
+				const card = document.createElement('article');
+				card.className = 'audit-card';
+
+				const top = document.createElement('div');
+				top.className = 'audit-top';
+
+				const titleWrap = document.createElement('div');
+				const anchorEl = document.createElement('div');
+				anchorEl.className = 'audit-anchor';
+				anchorEl.textContent = anchorText;
+
+				const hrefEl = document.createElement('div');
+				hrefEl.className = 'audit-href';
+				hrefEl.textContent = href || cfg.noHref;
+
+				titleWrap.appendChild(anchorEl);
+				titleWrap.appendChild(hrefEl);
+
+				const badgeWrap = document.createElement('div');
+				badgeWrap.className = 'token-list';
+
+				if (tokens.length === 0) {
+					const badge = document.createElement('span');
+					badge.className = 'token-pill';
+					badge.dataset.kind = 'editorial';
+					badge.textContent = cfg.none;
+					badgeWrap.appendChild(badge);
+				} else {
+					tokens.forEach((token) => {
+						const badge = document.createElement('span');
+						badge.className = 'token-pill';
+						if (token === 'dofollow' || !KNOWN_SAFE_TOKENS.has(token)) {
+							badge.dataset.kind = 'danger';
+						} else if (token === 'sponsored' || token === 'ugc' || token === 'nofollow') {
+							badge.dataset.kind = 'seo';
+						} else {
+							badge.dataset.kind = 'neutral';
+						}
+						badge.textContent = token;
+						badgeWrap.appendChild(badge);
+					});
+				}
+
+				top.appendChild(titleWrap);
+				top.appendChild(badgeWrap);
+				card.appendChild(top);
+
+				const assess = document.createElement('p');
+				assess.className = 'audit-assess';
+				if (tokens.includes('sponsored')) {
+					assess.textContent = cfg.assessSponsored;
+				} else if (tokens.includes('ugc')) {
+					assess.textContent = cfg.assessUgc;
+				} else if (tokens.includes('nofollow')) {
+					assess.textContent = cfg.assessNofollow;
+				} else {
+					assess.textContent = cfg.assessEditorial;
+				}
+				card.appendChild(assess);
+
+				const warnings: Array<{ text: string; level: 'danger' | 'warn' }> = [];
+				if (tokens.includes('dofollow')) {
+					warnings.push({ text: cfg.warnDofollow, level: 'danger' });
+				}
+				if (tokens.includes('noreferrer')) {
+					warnings.push({ text: cfg.warnNoreferrer, level: 'warn' });
+				}
+				if (target === '_blank' && !tokens.includes('noopener') && !tokens.includes('noreferrer')) {
+					warnings.push({ text: cfg.warnTargetBlank, level: 'warn' });
+				}
+				if (tokens.includes('external')) {
+					warnings.push({ text: cfg.warnRedundantExternal, level: 'warn' });
+				}
+				tokens.forEach((token) => {
+					if (token !== 'dofollow' && !KNOWN_SAFE_TOKENS.has(token)) {
+						warnings.push({ text: `${cfg.warnUnknownPrefix} "${token}"`, level: 'danger' });
+					}
+				});
+
+				if (warnings.length > 0) {
+					const ul = document.createElement('ul');
+					ul.className = 'warn-list';
+					warnings.forEach((w) => {
+						const li = document.createElement('li');
+						li.dataset.level = w.level;
+						li.textContent = w.text;
+						ul.appendChild(li);
+					});
+					card.appendChild(ul);
+				}
+
+				resultsOut.appendChild(card);
+			});
+		};
+
+		tabButtons.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const targetTab = btn.dataset.tab;
+				tabButtons.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+				panels.forEach((p) => {
+					p.hidden = p.dataset.panel !== targetTab;
+				});
+			});
+		});
+
+		[urlInput, anchorInput, newTabInput, fallbackInput, noreferrerInput, ...typeRadios].forEach((el) => {
+			el?.addEventListener('input', updateBuilder);
+			el?.addEventListener('change', updateBuilder);
+		});
+
+		rawHtmlInput?.addEventListener('input', renderValidator);
+
+		copyBtn?.addEventListener('click', async () => {
+			const snippet = htmlOut?.textContent ?? '';
+			if (!snippet) return;
+			try {
+				await navigator.clipboard.writeText(snippet);
+				copyBtn.textContent = cfg.copied;
+				window.setTimeout(() => {
+					copyBtn.textContent = cfg.copyHtml;
+				}, 1800);
+			} catch {
+				// Clipboard unavailable
+			}
+		});
+
+		builderExampleBtn?.addEventListener('click', () => {
+			if (urlInput) urlInput.value = cfg.exampleBuilder.url;
+			if (anchorInput) anchorInput.value = cfg.exampleBuilder.anchor;
+			typeRadios.forEach((r) => {
+				r.checked = r.value === cfg.exampleBuilder.type;
+			});
+			if (newTabInput) newTabInput.checked = true;
+			if (fallbackInput) fallbackInput.checked = false;
+			if (noreferrerInput) noreferrerInput.checked = false;
+			updateBuilder();
+		});
+
+		builderClearBtn?.addEventListener('click', () => {
+			if (urlInput) urlInput.value = '';
+			if (anchorInput) anchorInput.value = '';
+			typeRadios.forEach((r) => {
+				r.checked = r.value === 'editorial';
+			});
+			if (newTabInput) newTabInput.checked = false;
+			if (fallbackInput) fallbackInput.checked = false;
+			if (noreferrerInput) noreferrerInput.checked = false;
+			updateBuilder();
+		});
+
+		validatorExampleBtn?.addEventListener('click', () => {
+			if (rawHtmlInput) rawHtmlInput.value = cfg.exampleHtml;
+			renderValidator();
+		});
+
+		validatorClearBtn?.addEventListener('click', () => {
+			if (rawHtmlInput) rawHtmlInput.value = '';
+			renderValidator();
+		});
+
+		updateBuilder();
+		renderValidator();
+	}
+</script>
+
+<style>
+	.rel-tool {
+		--danger: #b42318;
+		margin-top: 44px;
+	}
+
+	.mode-bar {
+		display: inline-flex;
+		padding: 4px;
+		margin-bottom: 24px;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		background: var(--surface);
+	}
+
+	.mode-btn {
+		padding: 9px 18px;
+		border: 0;
+		border-radius: 999px;
+		background: transparent;
+		color: var(--ink-2);
+		font: inherit;
+		font-size: 14px;
+		font-weight: 500;
+		cursor: pointer;
+	}
+
+	.mode-btn[aria-selected='true'] {
+		background: var(--ink);
+		color: #fafaf8;
+	}
+
+	.tool-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+		gap: 24px;
+		align-items: start;
+	}
+
+	.panel {
+		padding: 28px;
+		border: 1px solid var(--line-soft);
+		border-radius: 16px;
+		background: var(--surface);
+	}
+
+	.panel-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		margin-bottom: 22px;
+		padding-bottom: 14px;
+		border-bottom: 1px solid var(--line-soft);
+	}
+
+	.panel-head h2 {
+		margin: 0;
+		color: var(--ink);
+		font-size: 19px;
+		font-weight: 500;
+	}
+
+	.quick-actions {
+		display: flex;
+		gap: 14px;
+	}
+
+	.link-btn {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--meta);
+		font: inherit;
+		font-size: 13px;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		cursor: pointer;
+	}
+
+	.link-btn:hover {
+		color: var(--ink);
+	}
+
+	.field {
+		margin-bottom: 18px;
+	}
+
+	label {
+		display: block;
+		margin-bottom: 6px;
+		color: var(--ink);
+		font-size: 14px;
+		font-weight: 500;
+	}
+
+	input[type='text'],
+	input[type='url'],
+	textarea {
+		width: 100%;
+		padding: 11px 14px;
+		border: 1px solid var(--line);
+		border-radius: 10px;
+		background: #ffffff;
+		color: var(--ink);
+		font: inherit;
+		font-size: 15px;
+		line-height: 1.45;
+	}
+
+	textarea {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 13.5px;
+		resize: vertical;
+	}
+
+	input:focus,
+	textarea:focus {
+		outline: 2px solid var(--ink);
+		outline-offset: 1px;
+		border-color: var(--ink);
+	}
+
+	.fieldset {
+		margin: 0 0 20px;
+		padding: 0;
+		border: 0;
+	}
+
+	.fieldset:last-child {
+		margin-bottom: 0;
+	}
+
+	legend {
+		margin-bottom: 10px;
+		color: var(--ink);
+		font-size: 14px;
+		font-weight: 500;
+	}
+
+	.radio-list {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.option-card {
+		display: grid;
+		grid-template-columns: 18px minmax(0, 1fr);
+		gap: 10px;
+		align-items: start;
+		margin: 0;
+		padding: 12px 14px;
+		border: 1px solid var(--line-soft);
+		border-radius: 10px;
+		background: #ffffff;
+		cursor: pointer;
+	}
+
+	.option-card:has(input:checked) {
+		border-color: var(--ink);
+	}
+
+	.option-card input {
+		margin-top: 3px;
+		accent-color: var(--ink);
+	}
+
+	.option-card strong {
+		display: block;
+		color: var(--ink);
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.option-card small {
+		display: block;
+		margin-top: 2px;
+		color: var(--muted);
+		font-size: 13px;
+		font-weight: 400;
+		line-height: 1.4;
+	}
+
+	.check-list {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.check-row {
+		display: flex;
+		align-items: flex-start;
+		gap: 10px;
+		margin: 0;
+		font-weight: 400;
+		font-size: 14px;
+		color: var(--ink-2);
+		cursor: pointer;
+	}
+
+	.check-row[hidden] {
+		display: none;
+	}
+
+	.check-row input {
+		margin-top: 4px;
+		accent-color: var(--ink);
+	}
+
+	.hint {
+		margin: 10px 0 0;
+		color: var(--meta);
+		font-size: 12.5px;
+		line-height: 1.45;
+	}
+
+	.code-output {
+		margin: 0;
+		padding: 16px;
+		border: 1px solid var(--line-soft);
+		border-radius: 10px;
+		background: var(--bg);
+		color: var(--ink);
+		font-size: 13.5px;
+		line-height: 1.55;
+		white-space: pre-wrap;
+		word-break: break-word;
+	}
+
+	.output-actions {
+		margin-top: 16px;
+	}
+
+	.summary-list {
+		margin: 24px 0 0;
+		padding-top: 18px;
+		border-top: 1px solid var(--line-soft);
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
+
+	.summary-list dt {
+		color: var(--meta);
+		font-size: 12.5px;
+		margin-bottom: 2px;
+	}
+
+	.summary-list dd {
+		margin: 0;
+		color: var(--ink);
+		font-size: 14.5px;
+		font-weight: 500;
+	}
+
+	.summary-list dd[data-state='good'] {
+		color: var(--success);
+	}
+
+	.summary-list dd[data-state='warn'] {
+		color: var(--progress);
+	}
+
+	/* Validator */
+	.audit-header {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 12px;
+		margin: 24px 0 14px;
+	}
+
+	.audit-header h3 {
+		margin: 0;
+		font-size: 17px;
+		font-weight: 500;
+	}
+
+	.audit-count {
+		color: var(--meta);
+		font-size: 13.5px;
+	}
+
+	.audit-results {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.audit-results :global(.empty-msg) {
+		margin: 0;
+		color: var(--meta);
+		font-size: 14.5px;
+	}
+
+	.audit-results :global(.audit-card) {
+		padding: 16px 18px;
+		border: 1px solid var(--line-soft);
+		border-radius: 12px;
+		background: #ffffff;
+	}
+
+	.audit-results :global(.audit-top) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 12px;
+	}
+
+	.audit-results :global(.audit-anchor) {
+		color: var(--ink);
+		font-size: 15px;
+		font-weight: 600;
+	}
+
+	.audit-results :global(.audit-href) {
+		margin-top: 2px;
+		color: var(--meta);
+		font-size: 13px;
+		word-break: break-all;
+	}
+
+	.audit-results :global(.token-list) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+
+	.audit-results :global(.token-pill) {
+		padding: 3px 10px;
+		border-radius: 999px;
+		border: 1px solid var(--chip-border);
+		background: var(--surface);
+		color: var(--ink);
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 12px;
+	}
+
+	.audit-results :global(.token-pill[data-kind='editorial']) {
+		border-color: var(--success);
+		color: var(--success);
+		font-family: var(--font);
+	}
+
+	.audit-results :global(.token-pill[data-kind='seo']) {
+		border-color: var(--ink);
+		background: var(--ink);
+		color: #fafaf8;
+	}
+
+	.audit-results :global(.token-pill[data-kind='danger']) {
+		border-color: var(--danger);
+		color: var(--danger);
+	}
+
+	.audit-results :global(.audit-assess) {
+		margin: 10px 0 0;
+		color: var(--ink-2);
+		font-size: 14px;
+	}
+
+	.audit-results :global(.warn-list) {
+		margin: 10px 0 0;
+		padding-left: 18px;
+		font-size: 13.5px;
+		line-height: 1.45;
+	}
+
+	.audit-results :global(.warn-list li[data-level='warn']) {
+		color: var(--progress);
+	}
+
+	.audit-results :global(.warn-list li[data-level='danger']) {
+		color: var(--danger);
+	}
+
+	@media (max-width: 1023px) {
+		.tool-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 767px) {
+		.rel-tool {
+			margin-top: 28px;
+		}
+
+		.panel {
+			padding: 20px;
+		}
+	}
+</style>

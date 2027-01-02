@@ -10,6 +10,7 @@ export const NAV_LINKS = [
 	{ href: '/case-studies/', label: 'Case Studies' },
 	{ href: '/skills/', label: 'Skills' },
 	{ href: '/blog/', label: 'Blog' },
+	{ label: 'Tools', href: '/tools/' },
 	{ href: '/contact/', label: 'Contact' },
 ];
 

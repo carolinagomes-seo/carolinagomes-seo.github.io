@@ -1,0 +1,137 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import RelAttributeBuilder from '../../components/tools/RelAttributeBuilder.astro';
+import { absolute, authorRef, breadcrumb, pageNode } from '../../utils/schema';
+import { pageTitle } from '../../utils/title';
+
+const path = '/tools/rel-attribute-builder/';
+const name = 'Link Rel Attribute Builder & Validator';
+const description =
+	'Generate compliant rel="sponsored", rel="ugc", and rel="nofollow" HTML link tags, or paste live HTML to inspect existing link attributes.';
+const alternates = {
+	en: '/tools/rel-attribute-builder/',
+	pt: '/pt/ferramentas/gerador-atributos-rel/',
+};
+
+const pageUrl = absolute(Astro.site, path);
+
+const schema = [
+	{
+		...pageNode(Astro.site, { path, name, description }),
+		inLanguage: 'en',
+	},
+	{
+		'@type': 'WebApplication',
+		'@id': `${pageUrl}#app`,
+		name,
+		url: pageUrl,
+		description,
+		applicationCategory: 'UtilityApplication',
+		operatingSystem: 'Any',
+		browserRequirements: 'Requires JavaScript',
+		inLanguage: 'en',
+		author: authorRef(Astro.site),
+		offers: {
+			'@type': 'Offer',
+			price: '0',
+			priceCurrency: 'USD',
+		},
+	},
+	breadcrumb(Astro.site, [
+		['Home', '/'],
+		['Tools', '/tools/'],
+		['Rel Attribute Builder', path],
+	]),
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={pageTitle('Link Rel Attribute Builder & Validator')}
+			description={description}
+			schema={schema}
+			alternates={alternates}
+		/>
+	</head>
+	<body>
+		<Header alternates={alternates} />
+		<main id="main" class="page">
+			<nav class="crumbs" aria-label="Breadcrumb">
+				<ol>
+					<li><a href="/tools/">Tools</a></li>
+					<li><span aria-hidden="true">›</span> Rel Attribute Builder</li>
+				</ol>
+			</nav>
+
+			<header class="page-intro">
+				<h1>Link Rel Attribute Builder &amp; Validator</h1>
+				<p>
+					Build clean HTML link tags with the right <code>rel</code> attributes—or paste HTML from a live placement to
+					verify whether it uses <code>sponsored</code>, <code>ugc</code>, <code>nofollow</code>, or invalid tokens.
+					Everything runs locally in your browser.
+				</p>
+			</header>
+
+			<RelAttributeBuilder locale="en" />
+
+			<section class="notes prose" aria-labelledby="rel-notes-heading">
+				<h2 id="rel-notes-heading">Quick reference for outbound link qualification</h2>
+				<ul>
+					<li>
+						<strong>Editorial links:</strong> leave <code>rel</code> out (or use only <code>noopener</code> with
+						<code>target="_blank"</code>) when you genuinely vouch for the destination page.
+					</li>
+					<li>
+						<strong>Paid and affiliate links:</strong> use <code>rel="sponsored"</code> (or
+						<code>rel="sponsored nofollow"</code>) to stay aligned with Google's spam policies.
+					</li>
+					<li>
+						<strong>User-generated links:</strong> apply <code>rel="ugc"</code> to comments, profiles, and forum posts.
+					</li>
+					<li>
+						<strong>No such thing as <code>rel="dofollow"</code>:</strong> browsers and Google ignore it; removing
+						qualifiers is what makes a link standard.
+					</li>
+				</ul>
+				<p>
+					Related guides: <a href="/blog/link-rel-attributes-guide/">Nofollow, Sponsored, or UGC? A Quick Guide to Link Rel Attributes</a>{' '}
+					and <a href="/blog/how-to-evaluate-backlinks/">How to Evaluate a Backlink Opportunity (Beyond DR and DA)</a>.
+				</p>
+			</section>
+		</main>
+		<Footer compact />
+	</body>
+</html>
+
+<style>
+	.crumbs ol {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 0 0 20px;
+		padding: 0;
+		color: var(--meta);
+		font-size: 14px;
+		list-style: none;
+	}
+
+	.crumbs a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+
+	.notes {
+		margin-top: 64px;
+		padding-top: 40px;
+		border-top: 1px solid var(--line);
+	}
+
+	.notes h2 {
+		margin-top: 0;
+	}
+</style>

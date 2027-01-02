@@ -19,12 +19,17 @@ const ptNavLabels: Record<string, string> = {
 	'/case-studies/': 'Projetos',
 	'/skills/': 'Habilidades',
 	'/blog/': 'Blog',
+	'/tools/': 'Ferramentas',
+};
+
+const ptNavHrefs: Record<string, string> = {
+	'/tools/': '/pt/ferramentas/',
 };
 
 const links = NAV_LINKS.filter((link) => link.href !== '/contact/').map((link) =>
 	locale === 'pt'
 		? {
-				href: `/pt${link.href}`,
+				href: ptNavHrefs[link.href] ?? `/pt${link.href}`,
 				label: ptNavLabels[link.href] ?? link.label,
 			}
 		: link,
