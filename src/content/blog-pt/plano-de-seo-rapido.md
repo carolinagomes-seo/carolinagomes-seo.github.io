@@ -1,9 +1,16 @@
 ---
 title: 'Monte um plano de SEO rápido em 2 minutos'
 seoTitle: 'Plano de SEO rápido e checklist'
-description: 'Escolha seu objetivo, o estágio do site e o tempo disponível por semana para gerar um plano de SEO de 4 semanas, com checklist grátis em PDF.'
+description: 'Escolha objetivo, estágio do site e horas semanais para gerar um plano de SEO de 4 semanas, com checklist grátis em PDF.'
 pubDate: 2026-12-28
+updatedDate: 2027-01-01
 category: 'SEO básico'
+tags:
+  - 'SEO básico'
+  - 'Planejamento de SEO'
+  - 'SEO técnico'
+  - 'Conteúdo'
+  - 'GEO'
 image: '../../assets/pen-and-paper-on-table.jpg'
 imageAlt: 'Foto em preto e branco de uma caneta-tinteiro sobre uma pilha de papéis em uma mesa'
 imageCredit: 'Andres Vera no Unsplash'
@@ -12,72 +19,70 @@ translationSlug: 'quick-seo-plan-builder'
 draft: false
 ---
 
-**Para montar um plano de SEO rápido, defina seu objetivo, o estágio do site e o tempo disponível por semana, e siga quatro semanas de tarefas: base técnica, palavras-chave, conteúdo útil e autoridade com medição.** O gerador de plano abaixo organiza essa sequência para você em cerca de dois minutos.
-
-> **Sobre a autora:** Sou Ana Carolina Gomes, especialista em SEO e GEO, atuando com SEO off-page e link building desde 2023. Montei este plano seguindo a mesma ordem de prioridades que uso no meu trabalho: primeiro corrigir a base, depois publicar conteúdo útil e, por fim, construir autoridade.
+Para montar um plano de SEO rápido, defina objetivo, estágio do site e disponibilidade semanal e siga quatro semanas: base técnica, palavras-chave e páginas-chave, conteúdo útil e autoridade com medição. O gerador abaixo organiza essa ordem em cerca de dois minutos.
 
 > **Principais pontos**
 >
-> - Comece pela base técnica: páginas que os buscadores não encontram ou não indexam não conseguem ranquear.
-> - Alinhe as tarefas ao seu objetivo. Um negócio local, uma loja virtual e uma marca pessoal exigem próximos passos diferentes.
-> - Um plano enxuto que você executa vale mais do que um plano perfeito que nunca sai do papel.
-> - Anote seus números iniciais na semana 4 para acompanhar a evolução real no mês seguinte.
+> - Comece pela base técnica: páginas sem rastreamento ou indexação não entram no jogo.
+> - Ajuste as prioridades ao objetivo — negócios locais, lojas e marcas pessoais pedem focos distintos.
+> - Um plano enxuto executado toda semana supera um cronograma perfeito parado.
+> - Registre os números iniciais na semana 4 para comparar a evolução real no mês seguinte.
 
 ## Como funciona o gerador de plano de SEO?
 
-Escolha uma opção em cada um dos três passos abaixo e clique em **Montar meu plano**. Você pode marcar as tarefas conforme avança, copiar o plano para as suas anotações e mudar as respostas quando quiser para gerar outra versão.
+Escolha uma opção em cada etapa e clique em **Montar meu plano**. Dá para marcar tarefas, copiar o plano para suas anotações e alterar as escolhas quando quiser.
 
 <div id="seo-plan-builder"></div>
-<noscript>O gerador de plano precisa de JavaScript para funcionar. Você ainda pode usar o <a href="/downloads/checklist-seo-rapida.pdf">checklist de SEO grátis (PDF)</a>.</noscript>
+<noscript>O gerador de plano precisa de JavaScript. Você ainda pode usar o <a href="/downloads/checklist-seo-rapida.pdf">checklist de SEO grátis (PDF)</a>.</noscript>
 <script src="/seo-plan-builder.js" defer></script>
 
 ## Por que o plano segue essas quatro semanas?
 
-A ordem importa mais do que a quantidade de tarefas. Cada semana prepara o terreno para a seguinte.
+A ordem pesa mais que a quantidade de itens; cada semana prepara a seguinte.
 
 ### Semana 1: montar a base
 
-Os buscadores só ranqueiam páginas que conseguem encontrar. Por isso, comece verificando o site no Google Search Console e no Bing Webmaster Tools, enviando o sitemap e corrigindo problemas de indexação. Sem isso, o restante não funciona. Se precisar de ferramentas para essa etapa, veja o guia de [ferramentas gratuitas de SEO](/pt/blog/ferramentas-seo-gratis/).
+Buscadores só ranqueiam URLs acessíveis. Verifique o site no Google Search Console e no Bing Webmaster Tools, envie o sitemap e resolva bloqueios de indexação antes de tudo (veja [Ferramentas gratuitas de SEO em 2026: o stack que eu uso na prática](/pt/blog/ferramentas-seo-gratis/)).
 
 ### Semana 2: escolher palavras-chave e ajustar as páginas principais
 
-Depois, defina pelo que cada página importante deve ser encontrada. Uma palavra-chave principal por página, uma title tag clara e uma meta description útil são ajustes simples que costumam trazer resultado mais rápido. Se o básico ainda parece confuso, comece por [o que é SEO](/pt/blog/o-que-e-seo/).
+Defina um tema principal por página relevante, escreva títulos e descrições únicos e alinhe à intenção de busca. Se precisar rever o básico, comece por [O que é SEO? Um guia simples e completo para iniciantes](/pt/blog/o-que-e-seo/).
 
 ### Semana 3: publicar conteúdo útil
 
-Agora é hora de adicionar páginas que respondem a dúvidas reais. O Google valoriza conteúdo que resolve um problema, e as ferramentas de busca com IA procuram a mesma coisa: fontes claras e confiáveis para citar.
+Publique páginas respondendo a dúvidas reais de compra ou pesquisa. Tanto o Google quanto ferramentas de IA priorizam fontes claras e verificáveis.
 
 ### Semana 4: ganhar confiança e medir
 
-Links, menções e perfis consistentes mostram que existe uma pessoa ou empresa de verdade por trás do site. Anotar seus números iniciais permite enxergar progresso no mês seguinte em vez de trabalhar no achismo. Para se aprofundar em links, leia [o que é link building e como funciona](/pt/blog/o-que-e-link-building/).
+Links, menções e perfis coerentes mostram que existe uma operação real por trás do domínio. Para prioridades off-page, leia [O que é link building e como funciona?](/pt/blog/o-que-e-link-building/) e [Digital PR, links e autoridade de marca na busca com IA em 2027](/pt/blog/digital-pr-autoridade-marca-busca-ia/).
 
 ## Onde baixar o checklist de SEO grátis?
 
-O checklist reúne o mesmo básico em uma única página: base técnica, on-page, conteúdo, autoridade e medição. Você pode imprimir ou deixá-lo aberto no navegador e marcar as caixas direto no PDF.
+O PDF de uma página reúne a mesma sequência — base, on-page, conteúdo, autoridade e medição — para imprimir ou marcar no navegador.
 
 <p><a href="/downloads/checklist-seo-rapida.pdf" download><strong>Baixar o checklist de SEO rápido (PDF)</strong></a></p>
-
-## Considerações finais
-
-Comece hoje pela semana 1: verifique seu site no Google Search Console e no Bing Webmaster Tools. Leva poucos minutos e libera os dados de que você precisa para todas as etapas seguintes. Se quiser trocar ideias sobre o seu plano, [conecte-se comigo no LinkedIn](https://www.linkedin.com/in/anacpsg/).
 
 ## FAQ
 
 ### Quanto tempo o SEO leva para dar resultado?
 
-A maioria dos sites precisa de alguns meses para ver resultados consistentes, e sites novos costumam levar um pouco mais. Ajustes técnicos aparecem no Search Console em poucas semanas, mas posições e tráfego crescem de forma gradual.
+A maioria dos sites leva alguns meses para ganhar tração consistente, e domínios novos costumam exigir mais tempo; correções técnicas aparecem antes no Search Console.
 
 ### Quantas horas por semana preciso dedicar ao SEO?
 
-Uma hora por semana cobre o essencial. Três horas permitem ajustar páginas e publicar conteúdo em um bom ritmo. Cinco horas ou mais possibilitam executar o plano completo a cada semana.
+Uma hora cobre manutenção mínima, três horas permitem ajustes e publicações constantes, e cinco horas ou mais viabilizam executar o plano completo.
 
 ### Preciso pagar por ferramentas de SEO?
 
-Não. Google Search Console, Bing Webmaster Tools, PageSpeed Insights e o autocompletar do Google resolvem quase todo este plano de graça. Para ver mais opções, confira o guia de [ferramentas gratuitas de SEO](/pt/blog/ferramentas-seo-gratis/).
+Não. Google Search Console, Bing Webmaster Tools, PageSpeed Insights e autocompletar cobrem quase todo o roteiro sem custo.
 
 ### O que fazer depois das quatro semanas?
 
-Use o gerador novamente com mais horas disponíveis ou repita as semanas 2 e 3 com novas páginas e temas. Revise seus números no Search Console uma vez por mês e escolha uma melhoria principal como prioridade.
+Gere outro plano com mais horas ou repita as semanas 2 e 3 com novas páginas, escolhendo um gargalo mensal no Search Console.
+
+## Considerações finais
+
+Comece pela semana 1 hoje: valide Search Console e Bing Webmaster Tools para tomar as próximas decisões com dados reais. Para negócios locais ou enxutos, veja [SEO para pequenas empresas: o que priorizar para gerar clientes](/pt/blog/seo-para-pequenas-empresas/) ou [entre em contato](/pt/contact/).
 
 ## Fontes
 
